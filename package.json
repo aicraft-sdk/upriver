@@ -1,0 +1,28 @@
+{
+  "name": "upriver",
+  "version": "0.1.0",
+  "description": "Watch the AI resources you own and borrow from (skills, agents, plugins, MCP), detect changes even without releases, and get a daily digest.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "upriver": "src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "scan": "node src/cli.ts scan",
+    "list": "node src/cli.ts list",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

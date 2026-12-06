@@ -1,0 +1,52 @@
+name: upriver daily scan
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 07:00 CET / 08:00 CEST
+  workflow_dispatch:
+    inputs:
+      notify_empty:
+        description: "Send the digest even when nothing changed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # commit state/upriver-state.json back
+  issues: write # post the digest as an issue
+
+concurrency:
+  group: upriver-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Scan sources and send digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Fine-grained PAT or GitHub App token with read access to private sources (optional for public ones)
+          UPRIVER_GITHUB_TOKEN: ${{ secrets.UPRIVER_GITHUB_TOKEN }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node src/cli.ts scan ${{ inputs.notify_empty && '--notify-empty' || '' }}
+      - name: Commit state
+        run: |
+          git config user.name "upriver[bot]"
+          git config user.email "upriver-bot@users.noreply.github.com"
+          git add state/upriver-state.json
+          git diff --cached --quiet || git commit -m "chore(state): upriver scan $(date -u +%F)"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: digest
+          path: digest.md
+          if-no-files-found: ignore

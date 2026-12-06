@@ -1,0 +1,22 @@
+# What upriver watches. "owned" = repos you publish; "watched" = upstreams you borrow ideas from.
+# Private repos work with UPRIVER_GITHUB_TOKEN (fine-grained, read-only Contents + Metadata).
+sources:
+  - id: craftflow
+    repo: aicraft-sdk/craftflow
+    kind: owned
+  - id: cc10x
+    repo: romiluz13/cc10x
+    kind: watched
+    # only: [skill, agent, plugin]   # optional: limit which resource types are reported
+
+# "I adapted X from Y": local and upstream are "<sourceId>:<resource path>" (see `upriver list`).
+# You can also put `borrowed_from: cc10x:plugins/cc10x/skills/<name>` in a SKILL.md or agent frontmatter.
+lineage: []
+#  - local: craftflow:plugins/craftflow/skills/craftflow-router
+#    upstream: cc10x:plugins/cc10x/skills/cc10x-router
+#    note: router pattern
+
+notify:
+  markdownPath: digest.md
+  githubIssueRepo: aicraft-sdk/upriver   # post each digest as an issue here (Actions GITHUB_TOKEN can do this)
+  # slackWebhookEnv: SLACK_WEBHOOK_URL
