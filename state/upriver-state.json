@@ -1,0 +1,2205 @@
+{
+  "version": 1,
+  "sources": {
+    "craftflow": {
+      "sourceId": "craftflow",
+      "repo": "aicraft-sdk/craftflow",
+      "commit": "a64af53424287d6727da3a68c10f3bd417504d17",
+      "scannedAt": "2026-12-07T07:00:45.219Z",
+      "tags": [
+        "v1.51.0",
+        "v1.50.0",
+        "v1.49.0",
+        "v1.48.1",
+        "v1.48.0",
+        "v1.47.0",
+        "v1.46.0",
+        "v1.45.0",
+        "v1.44.0",
+        "v1.43.0",
+        "v1.42.0",
+        "v1.41.0",
+        "v1.40.0",
+        "v1.39.1",
+        "v1.39.0",
+        "v1.38.1",
+        "v1.38.0",
+        "v1.37.0",
+        "v1.36.0",
+        "v1.35.0",
+        "v1.34.1",
+        "v1.34.0",
+        "v1.33.5",
+        "v1.33.4",
+        "v1.33.3",
+        "v1.33.2",
+        "v1.33.1",
+        "v1.33.0",
+        "v1.32.0",
+        "v1.31.0",
+        "v1.30.0",
+        "v1.29.1",
+        "v1.29.0",
+        "v1.28.0",
+        "v1.27.0",
+        "v1.26.0",
+        "v1.25.0",
+        "v1.24.4",
+        "v1.24.3",
+        "v1.22.0",
+        "v1.21.0",
+        "v1.20.1",
+        "v1.20.0",
+        "v1.19.0",
+        "v1.18.0",
+        "v1.17.0",
+        "v1.16.0",
+        "v1.15.1",
+        "v1.15.0",
+        "v1.14.0",
+        "v1.13.0",
+        "v1.12.0",
+        "v1.11.0",
+        "v1.10.0",
+        "v1.9.0",
+        "v1.7.0",
+        "v1.6.1",
+        "v1.6.0",
+        "v1.5.0",
+        "v1.4.0",
+        "v1.3.2",
+        "v1.3.1",
+        "v1.3.0",
+        "v1.2.1",
+        "v1.2.0",
+        "v1.1.0"
+      ],
+      "releases": [
+        {
+          "tag": "v1.51.0",
+          "name": "v1.51.0",
+          "publishedAt": "2026-12-07T03:06:19Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.51.0"
+        },
+        {
+          "tag": "v1.50.0",
+          "name": "v1.50.0",
+          "publishedAt": "2026-12-07T01:51:10Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.50.0"
+        },
+        {
+          "tag": "v1.49.0",
+          "name": "v1.49.0",
+          "publishedAt": "2026-12-06T11:30:02Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.49.0"
+        },
+        {
+          "tag": "v1.48.1",
+          "name": "v1.48.1",
+          "publishedAt": "2026-12-04T17:44:52Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.48.1"
+        },
+        {
+          "tag": "v1.48.0",
+          "name": "v1.48.0",
+          "publishedAt": "2026-12-04T13:35:34Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.48.0"
+        },
+        {
+          "tag": "v1.47.0",
+          "name": "v1.47.0",
+          "publishedAt": "2026-12-04T08:46:41Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.47.0"
+        },
+        {
+          "tag": "v1.46.0",
+          "name": "v1.46.0",
+          "publishedAt": "2026-12-02T12:59:08Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.46.0"
+        },
+        {
+          "tag": "v1.45.0",
+          "name": "v1.45.0",
+          "publishedAt": "2026-12-01T12:17:01Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.45.0"
+        },
+        {
+          "tag": "v1.44.0",
+          "name": "v1.44.0",
+          "publishedAt": "2026-11-24T14:48:24Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.44.0"
+        },
+        {
+          "tag": "v1.43.0",
+          "name": "v1.43.0",
+          "publishedAt": "2026-11-24T11:10:40Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.43.0"
+        },
+        {
+          "tag": "v1.42.0",
+          "name": "v1.42.0",
+          "publishedAt": "2026-11-23T12:23:28Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.42.0"
+        },
+        {
+          "tag": "v1.41.0",
+          "name": "v1.41.0",
+          "publishedAt": "2026-11-23T12:17:09Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.41.0"
+        },
+        {
+          "tag": "v1.40.0",
+          "name": "v1.40.0",
+          "publishedAt": "2026-11-23T06:33:22Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.40.0"
+        },
+        {
+          "tag": "v1.39.1",
+          "name": "v1.39.1",
+          "publishedAt": "2026-11-22T12:32:23Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.39.1"
+        },
+        {
+          "tag": "v1.39.0",
+          "name": "v1.39.0",
+          "publishedAt": "2026-11-21T13:28:36Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.39.0"
+        },
+        {
+          "tag": "v1.38.1",
+          "name": "v1.38.1",
+          "publishedAt": "2026-11-19T10:23:15Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.38.1"
+        },
+        {
+          "tag": "v1.38.0",
+          "name": "v1.38.0",
+          "publishedAt": "2026-11-19T10:14:18Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.38.0"
+        },
+        {
+          "tag": "v1.37.0",
+          "name": "v1.37.0",
+          "publishedAt": "2026-11-06T14:34:43Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.37.0"
+        },
+        {
+          "tag": "v1.36.0",
+          "name": "v1.36.0",
+          "publishedAt": "2026-11-06T12:33:33Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.36.0"
+        },
+        {
+          "tag": "v1.35.0",
+          "name": "v1.35.0",
+          "publishedAt": "2026-11-05T23:49:06Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.35.0"
+        }
+      ],
+      "resources": {
+        "agent:plugins/craftflow/agents/architecture-scanner.md": {
+          "key": "agent:plugins/craftflow/agents/architecture-scanner.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/architecture-scanner.md",
+          "name": "architecture-scanner",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "233eb2e01aac986e5f7db970d8f104d49397456d158ce460592e15561703982b",
+          "files": [
+            "plugins/craftflow/agents/architecture-scanner.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/architecture-scanner.md": "eaa78fc2add141facee3ec005c3956d5800ff660"
+          }
+        },
+        "agent:plugins/craftflow/agents/bug-investigator.md": {
+          "key": "agent:plugins/craftflow/agents/bug-investigator.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/bug-investigator.md",
+          "name": "bug-investigator",
+          "description": "Investigate bugs, failing tests, and broken behavior when root cause must be proven before code is changed.",
+          "hash": "0cfc3ef1bb71011f4e9e472bd038442a7ec6e813943764fd051ec310b09a8371",
+          "files": [
+            "plugins/craftflow/agents/bug-investigator.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/bug-investigator.md": "f66c73a7bdd542f29dfd7ea2668e01af23340732"
+          }
+        },
+        "agent:plugins/craftflow/agents/code-reviewer.md": {
+          "key": "agent:plugins/craftflow/agents/code-reviewer.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/code-reviewer.md",
+          "name": "code-reviewer",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "0806b73caa85cb744741b077e4317cc1d9b5cf633db173b73bd932a4b7cbe115",
+          "files": [
+            "plugins/craftflow/agents/code-reviewer.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/code-reviewer.md": "3314889d455856d79f7a6747e4a5a685b7d49558"
+          }
+        },
+        "agent:plugins/craftflow/agents/component-builder.md": {
+          "key": "agent:plugins/craftflow/agents/component-builder.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/component-builder.md",
+          "name": "component-builder",
+          "description": "Execute the current approved build phase with TDD when implementation work is ready to be carried out.",
+          "hash": "49b2d439dfddbe842e1aeec41ece436a1bb58847ce524905a22d64dc76955758",
+          "files": [
+            "plugins/craftflow/agents/component-builder.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/component-builder.md": "404b208ca65fe72e8b6998f50d09004527e8f2fe"
+          }
+        },
+        "agent:plugins/craftflow/agents/doc-syncer.md": {
+          "key": "agent:plugins/craftflow/agents/doc-syncer.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/doc-syncer.md",
+          "name": "doc-syncer",
+          "description": "Sync documentation to reflect the current diff — updates business, technical, and audit doc layers, then reports what changed.",
+          "hash": "db239e33876fc5487609366fb5cdc423dfb8e6dc061fb8c0d0783248bf07d2f2",
+          "files": [
+            "plugins/craftflow/agents/doc-syncer.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/doc-syncer.md": "1c43fcf21db34ad39dc84e6fdfaaf387af447745"
+          }
+        },
+        "agent:plugins/craftflow/agents/doubt-verifier.md": {
+          "key": "agent:plugins/craftflow/agents/doubt-verifier.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/doubt-verifier.md",
+          "name": "doubt-verifier",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "5a215ee771610fb8aaab54794c783a50f50f075d4b6a76443f55ff0a236464e2",
+          "files": [
+            "plugins/craftflow/agents/doubt-verifier.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/doubt-verifier.md": "fae2f2edaff30a0d63c1829fb397d41e3983d404"
+          }
+        },
+        "agent:plugins/craftflow/agents/github-researcher.md": {
+          "key": "agent:plugins/craftflow/agents/github-researcher.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/github-researcher.md",
+          "name": "github-researcher",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "6298615b948d1f13b1b0e49ef4659168fdbf7acf2ff4ed5f62d76e68925a8661",
+          "files": [
+            "plugins/craftflow/agents/github-researcher.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/github-researcher.md": "f34dec238e90c355422c050dcead98a3013bfa80"
+          }
+        },
+        "agent:plugins/craftflow/agents/integration-verifier.md": {
+          "key": "agent:plugins/craftflow/agents/integration-verifier.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/integration-verifier.md",
+          "name": "integration-verifier",
+          "description": "Verify built or fixed work end-to-end before any pass, completion, or workflow-advance claim, and classify proof work for latency telemetry.",
+          "hash": "8bf74a5a6205ade0b2e41aaad8d8e02ee55b5cc3c7afa695decbaa52b544ed0d",
+          "files": [
+            "plugins/craftflow/agents/integration-verifier.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/integration-verifier.md": "3d85323af925f6cf5912b8d894457634817d1e24"
+          }
+        },
+        "agent:plugins/craftflow/agents/learn-distiller.md": {
+          "key": "agent:plugins/craftflow/agents/learn-distiller.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/learn-distiller.md",
+          "name": "learn-distiller",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "d7d74a3487a85f3a8735c507909090458063e2e871bfc51f94425bbc0d139032",
+          "files": [
+            "plugins/craftflow/agents/learn-distiller.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/learn-distiller.md": "f0cf80c940834e80e24cc73cbf0ce32ab264bbb9"
+          }
+        },
+        "agent:plugins/craftflow/agents/plan-bakeoff-judge.md": {
+          "key": "agent:plugins/craftflow/agents/plan-bakeoff-judge.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/plan-bakeoff-judge.md",
+          "name": "plan-bakeoff-judge",
+          "description": "Compare N surviving parallel-model plan/decision-RFC candidates for the same request and synthesize exactly one canonical plan artifact, deleting the non-winning candidate files.",
+          "hash": "756a3bcf6ba543d12e5dfdf5a65e1ff1e25cf6751d572ac1e7b74b792cb78a30",
+          "files": [
+            "plugins/craftflow/agents/plan-bakeoff-judge.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/plan-bakeoff-judge.md": "614012ca5d03f96450eb3831625f0ef1d3ed363b"
+          }
+        },
+        "agent:plugins/craftflow/agents/plan-gap-reviewer.md": {
+          "key": "agent:plugins/craftflow/agents/plan-gap-reviewer.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/plan-gap-reviewer.md",
+          "name": "plan-gap-reviewer",
+          "description": "Fresh read-only review of a saved plan when the router needs an anti-anchoring codebase check before plan finalization.",
+          "hash": "14c6846b197b4a812879f0d89160085a8bf51b5ad145f3dbbeb562a2c1aa9ef5",
+          "files": [
+            "plugins/craftflow/agents/plan-gap-reviewer.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/plan-gap-reviewer.md": "619d3ec53b30be7ac0420eb9d8f86973a2ed77c0"
+          }
+        },
+        "agent:plugins/craftflow/agents/planner.md": {
+          "key": "agent:plugins/craftflow/agents/planner.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/planner.md",
+          "name": "planner",
+          "description": "Create a saved execution plan or decision RFC when implementation work needs an agreement-first artifact before execution.",
+          "hash": "d7d2f827cb0e3a3b1c2ccdf8a451ac8bfd8093d825c131cbd0be28666d80b7e9",
+          "files": [
+            "plugins/craftflow/agents/planner.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/planner.md": "d7de390590ac4d4adca041eabc62fb63f8615f18"
+          }
+        },
+        "agent:plugins/craftflow/agents/qa-executor.md": {
+          "key": "agent:plugins/craftflow/agents/qa-executor.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/qa-executor.md",
+          "name": "qa-executor",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "fdf3a622d90484a6b88d0e5cb34059e590121a1dbb67e4f4d0a9612e110aab17",
+          "files": [
+            "plugins/craftflow/agents/qa-executor.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/qa-executor.md": "e830b69f87ef82affe5e048fbabb3017dcd01fa7"
+          }
+        },
+        "agent:plugins/craftflow/agents/qa-harness-builder.md": {
+          "key": "agent:plugins/craftflow/agents/qa-harness-builder.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/qa-harness-builder.md",
+          "name": "qa-harness-builder",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "608c28a2875d2f98815dab771a2426d7794ea0a8ad12b85725a63a8a334da7ca",
+          "files": [
+            "plugins/craftflow/agents/qa-harness-builder.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/qa-harness-builder.md": "e64b2ae828b553a156860cb275a0146b6e0e55fd"
+          }
+        },
+        "agent:plugins/craftflow/agents/qa-researcher.md": {
+          "key": "agent:plugins/craftflow/agents/qa-researcher.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/qa-researcher.md",
+          "name": "qa-researcher",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "36fd2037047c58d1dedf49aa3d2e6fecb8ec06c48dafe6ff314e3bee98610fc9",
+          "files": [
+            "plugins/craftflow/agents/qa-researcher.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/qa-researcher.md": "4962683c4e23bbb44383e7d4e0bb5143c04244ea"
+          }
+        },
+        "agent:plugins/craftflow/agents/silent-failure-hunter.md": {
+          "key": "agent:plugins/craftflow/agents/silent-failure-hunter.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/silent-failure-hunter.md",
+          "name": "silent-failure-hunter",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "d10e103a853365b77eefc2994ce1dda6f9c2afe0d0bccb4c27472305e671776f",
+          "files": [
+            "plugins/craftflow/agents/silent-failure-hunter.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/silent-failure-hunter.md": "e8d619c56558b158c3d7e4251e7aa223c2ac6e64"
+          }
+        },
+        "agent:plugins/craftflow/agents/skill-author.md": {
+          "key": "agent:plugins/craftflow/agents/skill-author.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/skill-author.md",
+          "name": "skill-author",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "ed5c21d8e22210413b3272d9ba7bf1a8406113732538a1c2c91e6459c45d0066",
+          "files": [
+            "plugins/craftflow/agents/skill-author.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/skill-author.md": "dff1269762ec9362199c5c921797d480e9d01b29"
+          }
+        },
+        "agent:plugins/craftflow/agents/triage-agent.md": {
+          "key": "agent:plugins/craftflow/agents/triage-agent.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/triage-agent.md",
+          "name": "triage-agent",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "7efdd5a0e1d9ae79e0dfc18202acce7fa9ac50d9f61ed4dab01f35471ae2df3c",
+          "files": [
+            "plugins/craftflow/agents/triage-agent.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/triage-agent.md": "3de7bf8cf8342245825d055fbb392c8678134c41"
+          }
+        },
+        "agent:plugins/craftflow/agents/web-researcher.md": {
+          "key": "agent:plugins/craftflow/agents/web-researcher.md",
+          "type": "agent",
+          "path": "plugins/craftflow/agents/web-researcher.md",
+          "name": "web-researcher",
+          "description": "Internal agent. Use craftflow-router for all development tasks.",
+          "hash": "27faf026c1014850fff5f95f4fe48983aa2181a96c87b968080b0b33025b90a0",
+          "files": [
+            "plugins/craftflow/agents/web-researcher.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/agents/web-researcher.md": "a371a3313e51b26b3703c8d40488c61312ac9c94"
+          }
+        },
+        "cursor-rule:plugins/craftflow/rules/craftflow-router.mdc": {
+          "key": "cursor-rule:plugins/craftflow/rules/craftflow-router.mdc",
+          "type": "cursor-rule",
+          "path": "plugins/craftflow/rules/craftflow-router.mdc",
+          "name": "craftflow-router",
+          "description": "Craftflow orchestration entry point — route all dev tasks through craftflow-router",
+          "hash": "459ec686c905d3ffc1f63e0df5bc3bb81f7efcc8b75703a64840a16e7739e63a",
+          "files": [
+            "plugins/craftflow/rules/craftflow-router.mdc"
+          ],
+          "fileShas": {
+            "plugins/craftflow/rules/craftflow-router.mdc": "03d2206d0e3df7cb4432511faa6a20657520b868"
+          }
+        },
+        "cursor-rule:plugins/craftflow/rules/craftflow-state.mdc": {
+          "key": "cursor-rule:plugins/craftflow/rules/craftflow-state.mdc",
+          "type": "cursor-rule",
+          "path": "plugins/craftflow/rules/craftflow-state.mdc",
+          "name": "craftflow-state",
+          "description": "Craftflow state directory conventions — two-tier memory layout at .craftflow/state/",
+          "hash": "7ff11ee4382f8590b8e2eeb37908750b5bf865bcdbf34b9e4a701f2339a14170",
+          "files": [
+            "plugins/craftflow/rules/craftflow-state.mdc"
+          ],
+          "fileShas": {
+            "plugins/craftflow/rules/craftflow-state.mdc": "add9e1d587327706b42b5c1a89caa593da4e68ef"
+          }
+        },
+        "hooks:plugins/craftflow/hooks.json": {
+          "key": "hooks:plugins/craftflow/hooks.json",
+          "type": "hooks",
+          "path": "plugins/craftflow/hooks.json",
+          "name": "hooks",
+          "hash": "0db5b52854a509439958eadb8ae36fc240fa6cc1c449452c9f74af881a30534b",
+          "files": [
+            "plugins/craftflow/hooks.json"
+          ],
+          "fileShas": {
+            "plugins/craftflow/hooks.json": "58139c1108360272b94190086e22f353d4997516"
+          }
+        },
+        "hooks:plugins/craftflow/hooks/hooks.json": {
+          "key": "hooks:plugins/craftflow/hooks/hooks.json",
+          "type": "hooks",
+          "path": "plugins/craftflow/hooks/hooks.json",
+          "name": "hooks",
+          "hash": "d1821f01257560bf9ac52e062f84348fb6a6d1690f39e3b6cf65b77ebe813f12",
+          "files": [
+            "plugins/craftflow/hooks/hooks.json"
+          ],
+          "fileShas": {
+            "plugins/craftflow/hooks/hooks.json": "dc8f578722c14a0c1a7170eb3c8e94e10977b174"
+          }
+        },
+        "marketplace:.claude-plugin/marketplace.json": {
+          "key": "marketplace:.claude-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": ".claude-plugin/marketplace.json",
+          "name": "craftflow",
+          "description": "craftflow v1.51.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.51.0",
+          "hash": "f43cf390fe527ef1576ed10302ff4cba3547e303f78232096109a94777a28112",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/marketplace.json": "c7e2d90ec8983a5087db85eebec17c3827e13870"
+          }
+        },
+        "marketplace:plugins/craftflow/.claude-plugin/marketplace.json": {
+          "key": "marketplace:plugins/craftflow/.claude-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": "plugins/craftflow/.claude-plugin/marketplace.json",
+          "name": "craftflow",
+          "description": "Router-first AI development orchestration for Claude Code and Cursor AI",
+          "hash": "8f632e4410d383ae12f2a486399084513f913747a2c5ab78ae7033283363efff",
+          "files": [
+            "plugins/craftflow/.claude-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            "plugins/craftflow/.claude-plugin/marketplace.json": "a867da5cf1b753bd94e1a5e28ff37b19160584c3"
+          }
+        },
+        "marketplace:plugins/craftflow/.cursor-plugin/marketplace.json": {
+          "key": "marketplace:plugins/craftflow/.cursor-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": "plugins/craftflow/.cursor-plugin/marketplace.json",
+          "name": "craftflow",
+          "description": "craftflow v1.51.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.51.0",
+          "hash": "fc02d76f7d32e65f5bd642eb13a0e954a77dc5bfe297aaffea8a73c00789018d",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            "plugins/craftflow/.cursor-plugin/marketplace.json": "9ab2a2ac1f2dae197d13e4640c3b8ee1dae73dbe"
+          }
+        },
+        "plugin:plugins/craftflow/.claude-plugin/plugin.json": {
+          "key": "plugin:plugins/craftflow/.claude-plugin/plugin.json",
+          "type": "plugin",
+          "path": "plugins/craftflow",
+          "name": "craftflow",
+          "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
+          "version": "1.51.0",
+          "hash": "57a9961426a303f3d76d66c567c85464bff95ae2bdc0e6024fdea4059454a101",
+          "files": [
+            "plugins/craftflow/.claude-plugin/plugin.json"
+          ],
+          "fileShas": {
+            "plugins/craftflow/.claude-plugin/plugin.json": "b473b7567d22c0f5be37936549bcbb3d5d707ed9"
+          }
+        },
+        "plugin:plugins/craftflow/.cursor-plugin/plugin.json": {
+          "key": "plugin:plugins/craftflow/.cursor-plugin/plugin.json",
+          "type": "plugin",
+          "path": "plugins/craftflow",
+          "name": "craftflow",
+          "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
+          "version": "1.51.0",
+          "hash": "23355d543649046f44b4feecefa432709cd7193b7236a2338da31be0e642e3b0",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/plugin.json"
+          ],
+          "fileShas": {
+            "plugins/craftflow/.cursor-plugin/plugin.json": "f895635dc9afb37f7f4b5a55198246668b647978"
+          }
+        },
+        "skill:plugins/craftflow/skills/agent-native-repo": {
+          "key": "skill:plugins/craftflow/skills/agent-native-repo",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/agent-native-repo",
+          "name": "agent-native-repo",
+          "description": "Use to make any repo agent-native for many people's agents: CI gates, task claims, no overlap.",
+          "hash": "2ff49cb7147e3dda693c50a76292ad7590b2036cc87c54ffb532cc72b175446f",
+          "files": [
+            "plugins/craftflow/skills/agent-native-repo/SKILL.md",
+            "plugins/craftflow/skills/agent-native-repo/assets/claude/settings.json.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/config/guards.json.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/CODEOWNERS.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/ISSUE_TEMPLATE/agent-task.md.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/pull_request_template.md.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/workflows/agent-guards.yml.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/workflows/ai-review.yml.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/workflows/claim-sweeper.yml.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/instructions/CLAUDE.md.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/instructions/agents-protocol.md.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/instructions/cursor-agents.mdc.tpl",
+            "plugins/craftflow/skills/agent-native-repo/assets/tools/agent_guards.py",
+            "plugins/craftflow/skills/agent-native-repo/assets/tools/claude-stop-gate.sh",
+            "plugins/craftflow/skills/agent-native-repo/references/branch-protection.md",
+            "plugins/craftflow/skills/agent-native-repo/references/claim-steps.md",
+            "plugins/craftflow/skills/agent-native-repo/references/rationale.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/agent-native-repo/SKILL.md": "479c38c84b3054bf3e0e62a68e827af9564c9f93",
+            "plugins/craftflow/skills/agent-native-repo/assets/claude/settings.json.tpl": "0e0654b4d33d386ad02c2674f861c2e175ba39f0",
+            "plugins/craftflow/skills/agent-native-repo/assets/config/guards.json.tpl": "022ccdaa4b0a46f6514aa73534b81d4f6d1fb9b1",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/CODEOWNERS.tpl": "047e241113be4b47890b0ca3f363b98cefb0c3e7",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/ISSUE_TEMPLATE/agent-task.md.tpl": "1e104a32e586b4cb33c05ef0bba1ed9fc0070177",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/pull_request_template.md.tpl": "0bad334bb50be721837db7da94fe243f178f3aea",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/workflows/agent-guards.yml.tpl": "f04895e988e59161fe4cc6567af13c3439433939",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/workflows/ai-review.yml.tpl": "1882cccbae9abce33eef4f366d3b76b2d7f2c0a4",
+            "plugins/craftflow/skills/agent-native-repo/assets/github/workflows/claim-sweeper.yml.tpl": "171c4428c71d92c5368cc685ceaa24bf04200e57",
+            "plugins/craftflow/skills/agent-native-repo/assets/instructions/CLAUDE.md.tpl": "aff9d69223650ac7b1b408ae70f242003e4c9d0e",
+            "plugins/craftflow/skills/agent-native-repo/assets/instructions/agents-protocol.md.tpl": "50c6cc5dac16ca74ad929ecce544291761e97311",
+            "plugins/craftflow/skills/agent-native-repo/assets/instructions/cursor-agents.mdc.tpl": "b3dac073326f2df06f3499ca03fde47a316aa267",
+            "plugins/craftflow/skills/agent-native-repo/assets/tools/agent_guards.py": "cd2bd1ff4d0deec68940a715d97734f4842e907f",
+            "plugins/craftflow/skills/agent-native-repo/assets/tools/claude-stop-gate.sh": "0ff98a41e3d181f8045146cdd7ff342f99f7a4dd",
+            "plugins/craftflow/skills/agent-native-repo/references/branch-protection.md": "1d4d471758daa3c75891e68ab1907fe95118ac61",
+            "plugins/craftflow/skills/agent-native-repo/references/claim-steps.md": "0794f21bb43b30343235f32e7683a25d0cd272a9",
+            "plugins/craftflow/skills/agent-native-repo/references/rationale.md": "f0fbe37c382a318f160b8d23c0202e35f5a7b00d"
+          }
+        },
+        "skill:plugins/craftflow/skills/ai-first-setup": {
+          "key": "skill:plugins/craftflow/skills/ai-first-setup",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/ai-first-setup",
+          "name": "ai-first-setup",
+          "description": "Use when the user asks to set up an AI-first project: scaffold AGENTS.md and docs/ai, AI Context Pack, agents-md-lint.",
+          "hash": "999eb4a33d6182fe4425b2fc748e47d23c0e23eda6bb6f25c9c8c854e88e344d",
+          "files": [
+            "plugins/craftflow/skills/ai-first-setup/SKILL.md",
+            "plugins/craftflow/skills/ai-first-setup/assets/charter/AGENTS.root.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/charter/AI_FIRST.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/agents-md-validate.sh.yml.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/agents-md-validate.yml.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/ai-checks.generic.yml.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/ai-checks.nx.yml.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/docs-coverage.sh.yml.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/docs-coverage.yml.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/config/agents-md-validator.json.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/config/project-config.json.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/config/pull_request_template.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/AGENTS.project.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/AI.frontend.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/AI.service.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/DESIGN.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/TESTS.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/DESIGN.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/GLOSSARY.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/OBSERVABILITY.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/PROMPTS.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/QUALITY.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/RELEASE.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/SECURITY.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/TESTING.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/WAY_OF_WORK.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/decisions/0001-template.md",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/rfcs/template.md",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/specs/template.md",
+            "plugins/craftflow/skills/ai-first-setup/assets/hooks/pre-commit-nonjs",
+            "plugins/craftflow/skills/ai-first-setup/assets/husky/pre-commit-snippet",
+            "plugins/craftflow/skills/ai-first-setup/assets/lifecycle/clean-state-checklist.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/lifecycle/init.sh.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/lifecycle/session-handoff.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/scope/feature_list.json.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/state/progress.md.tpl",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/agents-md-lint.js",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/agents-md-lint.sh",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/ai-contract-pack-lint.js",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/ai-contract-pack-lint.sh",
+            "plugins/craftflow/skills/ai-first-setup/references/adaptation-cheatsheet.md",
+            "plugins/craftflow/skills/ai-first-setup/references/agents-md-validation.md",
+            "plugins/craftflow/skills/ai-first-setup/references/ai-context-pack.md",
+            "plugins/craftflow/skills/ai-first-setup/references/ci-workflow-templates.md",
+            "plugins/craftflow/skills/ai-first-setup/references/enforcement-and-husky.md",
+            "plugins/craftflow/skills/ai-first-setup/references/harness-engineering.md",
+            "plugins/craftflow/skills/ai-first-setup/references/harness-invocation-prompts.md",
+            "plugins/craftflow/skills/ai-first-setup/references/playbook-summary.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/ai-first-setup/SKILL.md": "0c782bc700569ae9c55e586b63acaf658d427b39",
+            "plugins/craftflow/skills/ai-first-setup/assets/charter/AGENTS.root.md.tpl": "bfaee00212220bbc60c39c0f0518b87b0a40b22f",
+            "plugins/craftflow/skills/ai-first-setup/assets/charter/AI_FIRST.md.tpl": "54e301e651ba6e26996ec0eecf0eae1b90878ea3",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/agents-md-validate.sh.yml.tpl": "c0a96d7c982d4163e1722a69eff3557c60f0672d",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/agents-md-validate.yml.tpl": "c640a970084c8e103e69e5abf7b7b8cbfe6ff04e",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/ai-checks.generic.yml.tpl": "971c410e100116f29d475d0724109db31a53897f",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/ai-checks.nx.yml.tpl": "0f700daf8192bf402b7757f78d61b6ddd75992c5",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/docs-coverage.sh.yml.tpl": "5f83e3514fe4307081a80995d4c9235b3a1134f5",
+            "plugins/craftflow/skills/ai-first-setup/assets/ci/docs-coverage.yml.tpl": "f6e97560e76b34948c918684bb511c989c7d71b3",
+            "plugins/craftflow/skills/ai-first-setup/assets/config/agents-md-validator.json.tpl": "cdf8388afddf00fe3c329dbc2f6ba77227c5c1d8",
+            "plugins/craftflow/skills/ai-first-setup/assets/config/project-config.json.tpl": "18389f1304f1ce2cbec818d80a9eb714d557bda7",
+            "plugins/craftflow/skills/ai-first-setup/assets/config/pull_request_template.md.tpl": "dde471de5249e135314c16c12e9572d409ecad4f",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/AGENTS.project.md.tpl": "aa96ffa6ad4aa1b59dec83cfaff1095c96f5dfdb",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/AI.frontend.md.tpl": "a410f3dc8ba509cff292218d8ef7641f34dc3240",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/AI.service.md.tpl": "3d5e81de47ee55e8a33883ca3ac238e9dc857ed3",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/DESIGN.md.tpl": "76d8051573fed8cc9942e10bce6f6782f335938b",
+            "plugins/craftflow/skills/ai-first-setup/assets/context-pack/TESTS.md.tpl": "9132f6822cf70d31caafff6bcc2b399f2d5d3000",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/DESIGN.md.tpl": "9d8212872431afbacc9a60dfca1f1ca174b4cc89",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/GLOSSARY.md.tpl": "0c1c8b3a40ed372b58ddb685097a4552b5111500",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/OBSERVABILITY.md.tpl": "02ee4e87b9019c2ab1821f4b1061e2b0fea12f01",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/PROMPTS.md.tpl": "147eda6765d0a616cbc180356f1a21a0ae37bf4d",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/QUALITY.md.tpl": "c9e062ece005dbe78e4ddcc3d9e5191e0da9a90b",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/RELEASE.md.tpl": "84316c94ddfe8d37a4835652bea7e7e9db24facd",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/SECURITY.md.tpl": "35ab1e0d5337a7eee674c9be1311879e1ad4ea59",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/TESTING.md.tpl": "ee7d2668fafa56768c329bcc9ade8e9b610b8e2d",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/WAY_OF_WORK.md.tpl": "64787ca4979d6d7620a023682f2ef2fc5f605be2",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/decisions/0001-template.md": "4eb5783fdc1d5b9f01adc883121c4b80a4af14ae",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/rfcs/template.md": "b19d7dad75f16464e40805b5853a53824d4204bb",
+            "plugins/craftflow/skills/ai-first-setup/assets/governance/specs/template.md": "d908257c05cbe518bc1a9b2f8906f7eb6112f166",
+            "plugins/craftflow/skills/ai-first-setup/assets/hooks/pre-commit-nonjs": "68e20877bbb54bdb87663e453cb6414568b9172e",
+            "plugins/craftflow/skills/ai-first-setup/assets/husky/pre-commit-snippet": "e31d5d4b74c6ce2f418c33d77b6708dfa18a3469",
+            "plugins/craftflow/skills/ai-first-setup/assets/lifecycle/clean-state-checklist.md.tpl": "d81736ef3030a30d2db630ec66a1a2618016f131",
+            "plugins/craftflow/skills/ai-first-setup/assets/lifecycle/init.sh.tpl": "a70a7af02c7a9007451fe5f8a6d6c04f5c891fdf",
+            "plugins/craftflow/skills/ai-first-setup/assets/lifecycle/session-handoff.md.tpl": "11fa1b5dd2ac0982854ec5324244108d9a81656c",
+            "plugins/craftflow/skills/ai-first-setup/assets/scope/feature_list.json.tpl": "cce3f2225645c490d1a23a7a652462f64fbf4d67",
+            "plugins/craftflow/skills/ai-first-setup/assets/state/progress.md.tpl": "70ff731bebc11c1089b9781a9fc3fbc4c456b3cf",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/agents-md-lint.js": "98915cfc6c4557e1376f1f97b6d5917479ccac99",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/agents-md-lint.sh": "7363f2192ce1788dd397c7c178c132d60b5fc477",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/ai-contract-pack-lint.js": "5a12f5f7d160f9e14fd9569295c87c5d36f97ba7",
+            "plugins/craftflow/skills/ai-first-setup/assets/tools/ai-contract-pack-lint.sh": "40d4440cea46a6e4689beef2b0284904249fb35d",
+            "plugins/craftflow/skills/ai-first-setup/references/adaptation-cheatsheet.md": "86d45d9efeb0142ad4761fdf661e8b5b89095493",
+            "plugins/craftflow/skills/ai-first-setup/references/agents-md-validation.md": "dcf4aab029a66612dd8cbf1e278a5ccf6fc42282",
+            "plugins/craftflow/skills/ai-first-setup/references/ai-context-pack.md": "96e6c24eb10d3343fab9f55e6eac94c9169d11a9",
+            "plugins/craftflow/skills/ai-first-setup/references/ci-workflow-templates.md": "a25df1e1e226466ba85df69065986f312f748623",
+            "plugins/craftflow/skills/ai-first-setup/references/enforcement-and-husky.md": "1b8ee9ee94f7bea9398711891882997474a13cd8",
+            "plugins/craftflow/skills/ai-first-setup/references/harness-engineering.md": "9841bd71481aee23b09662c1223961fc819a3672",
+            "plugins/craftflow/skills/ai-first-setup/references/harness-invocation-prompts.md": "17d41b2c3ec79ae866e6eb1652d4fa89c8ced09a",
+            "plugins/craftflow/skills/ai-first-setup/references/playbook-summary.md": "7d746acd6b9739defc946ac1e6553ed21d24b245"
+          }
+        },
+        "skill:plugins/craftflow/skills/architecture-patterns": {
+          "key": "skill:plugins/craftflow/skills/architecture-patterns",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/architecture-patterns",
+          "name": "architecture-patterns",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "79ff758c1aa1bc01716e5075478462a6d9a13db29e23d58fa9f9865e60e51d3c",
+          "files": [
+            "plugins/craftflow/skills/architecture-patterns/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/architecture-patterns/SKILL.md": "fd68bfca31f9f42be85e60e13e31baaa68a60648"
+          }
+        },
+        "skill:plugins/craftflow/skills/brainstorming": {
+          "key": "skill:plugins/craftflow/skills/brainstorming",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/brainstorming",
+          "name": "brainstorming",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "b59d448ee484e52f931818647ce1497be85c16513bb89274025abe590bc02c09",
+          "files": [
+            "plugins/craftflow/skills/brainstorming/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/brainstorming/SKILL.md": "4e23119933567a9ef25fcd4f599cf2a758ad2e03"
+          }
+        },
+        "skill:plugins/craftflow/skills/code-generation": {
+          "key": "skill:plugins/craftflow/skills/code-generation",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/code-generation",
+          "name": "code-generation",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "a375c7d17212a7e4d70a06a8937e9aefe0de8fb57b7f00381c298c43baefc63c",
+          "files": [
+            "plugins/craftflow/skills/code-generation/SKILL.md",
+            "plugins/craftflow/skills/code-generation/references/options-abstraction-checklist.md",
+            "plugins/craftflow/skills/code-generation/references/output-and-patterns.md",
+            "plugins/craftflow/skills/code-generation/references/process-and-context.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/code-generation/SKILL.md": "2be4763671047c2e9cd553f4ab2f079f671a1ec2",
+            "plugins/craftflow/skills/code-generation/references/options-abstraction-checklist.md": "bb07f0275b9cecb9b43bf8ff40cb85bb5cdb3c57",
+            "plugins/craftflow/skills/code-generation/references/output-and-patterns.md": "ca8b59b3f80d278b787172b4c3daf2ede950210a",
+            "plugins/craftflow/skills/code-generation/references/process-and-context.md": "d0a4d4584af618e0fd3851865bef355ab9c9d42d"
+          }
+        },
+        "skill:plugins/craftflow/skills/code-review-patterns": {
+          "key": "skill:plugins/craftflow/skills/code-review-patterns",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/code-review-patterns",
+          "name": "code-review-patterns",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "c364f0df3a012e045a818651182b2cb2f7ae70782a4910c6c17ca6ed3c7a9045",
+          "files": [
+            "plugins/craftflow/skills/code-review-patterns/SKILL.md",
+            "plugins/craftflow/skills/code-review-patterns/references/code-review-heuristics.md",
+            "plugins/craftflow/skills/code-review-patterns/references/review-order-and-checkpoints.md",
+            "plugins/craftflow/skills/code-review-patterns/references/security-review-checklist.md",
+            "plugins/craftflow/skills/code-review-patterns/references/shortcut-debt.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/code-review-patterns/SKILL.md": "de1ff7abd515f303fee7f66e89084e7299c252e2",
+            "plugins/craftflow/skills/code-review-patterns/references/code-review-heuristics.md": "c622fb9d4edfed66ec0e3144da4fc2e562cb61c7",
+            "plugins/craftflow/skills/code-review-patterns/references/review-order-and-checkpoints.md": "4bef90fda6b33e54c9b39b50abaadc0fa501df68",
+            "plugins/craftflow/skills/code-review-patterns/references/security-review-checklist.md": "c90bbf46682405b728a640c1c0b042dbd4eaf76f",
+            "plugins/craftflow/skills/code-review-patterns/references/shortcut-debt.md": "26a5f51f7d98fa86f3e9e33bbe1c14a480892a0f"
+          }
+        },
+        "skill:plugins/craftflow/skills/codebase-deepening": {
+          "key": "skill:plugins/craftflow/skills/codebase-deepening",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/codebase-deepening",
+          "name": "codebase-deepening",
+          "description": "Use when a codebase has shallow modules (thin wrappers, pass-through layers, duplicate helpers) to find and deepen them.",
+          "hash": "6f33603ba46db14157d8cbe5cf92a0209b2088008cddb9b773b9f4d0528aa2ec",
+          "files": [
+            "plugins/craftflow/skills/codebase-deepening/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/codebase-deepening/SKILL.md": "68291aa66cf077640180388f7a0f4f94e5b093f7"
+          }
+        },
+        "skill:plugins/craftflow/skills/component-registry": {
+          "key": "skill:plugins/craftflow/skills/component-registry",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/component-registry",
+          "name": "component-registry",
+          "description": "Use before writing any UI component, token file, layout pattern or UI flow: search the ai-craft registry and reuse matches.",
+          "hash": "9ac4fe310f34d199ff3a547a24aeaf7e2762613847372c9096f99f0b0a05476e",
+          "files": [
+            "plugins/craftflow/skills/component-registry/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/component-registry/SKILL.md": "a1f7525490e272aa98cfec39408c0245a9149292"
+          }
+        },
+        "skill:plugins/craftflow/skills/craftflow-router": {
+          "key": "skill:plugins/craftflow/skills/craftflow-router",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/craftflow-router",
+          "name": "craftflow-router",
+          "description": "THE ONLY ENTRY POINT FOR CRAFTFLOW. Activate this skill for build, debug, review, plan, QA/testing, triage, codebase-health and explain-the-code requests.\n\nUse when the user asks to implement, fix, review, plan, test, refactor, or continue code work.\n\nCRITICAL: Route and execute immediately. Do not stop at describing capabilities.",
+          "hash": "48e683f554656441d25eccabde7cc5b2b5dc9d85463f2c06407dc54c70550472",
+          "files": [
+            "plugins/craftflow/skills/craftflow-router/SKILL.md",
+            "plugins/craftflow/skills/craftflow-router/references/build-fast-path-escalation.md",
+            "plugins/craftflow/skills/craftflow-router/references/build-graph-fast.md",
+            "plugins/craftflow/skills/craftflow-router/references/build-graph-standard.md",
+            "plugins/craftflow/skills/craftflow-router/references/build-workflow.md",
+            "plugins/craftflow/skills/craftflow-router/references/codebase-health-workflow.md",
+            "plugins/craftflow/skills/craftflow-router/references/context-boundary.md",
+            "plugins/craftflow/skills/craftflow-router/references/debug-workflow.md",
+            "plugins/craftflow/skills/craftflow-router/references/fast-path.md",
+            "plugins/craftflow/skills/craftflow-router/references/harness-self-checks.md",
+            "plugins/craftflow/skills/craftflow-router/references/memory-finalize.md",
+            "plugins/craftflow/skills/craftflow-router/references/memory-load-workspace.md",
+            "plugins/craftflow/skills/craftflow-router/references/plan-bakeoff.md",
+            "plugins/craftflow/skills/craftflow-router/references/plan-workflow.md",
+            "plugins/craftflow/skills/craftflow-router/references/post-agent-validation.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-bug-handoff.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-build-and-review.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-execute.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-plan-review.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-plan.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-preflight-and-grants.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-research.md",
+            "plugins/craftflow/skills/craftflow-router/references/qa-workflow.md",
+            "plugins/craftflow/skills/craftflow-router/references/remediation-and-research.md",
+            "plugins/craftflow/skills/craftflow-router/references/resume.md",
+            "plugins/craftflow/skills/craftflow-router/references/review-workflow.md",
+            "plugins/craftflow/skills/craftflow-router/references/task-tool-fallback.md",
+            "plugins/craftflow/skills/craftflow-router/references/triage-workflow.md",
+            "plugins/craftflow/skills/craftflow-router/references/verify-dispatch.md",
+            "plugins/craftflow/skills/craftflow-router/references/workflow-artifact-and-hook-policy.md",
+            "plugins/craftflow/skills/craftflow-router/references/workflow-start.md",
+            "plugins/craftflow/skills/craftflow-router/references/worktree.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/craftflow-router/SKILL.md": "3d569653685b786e5167f97ec793e4c1a4fb9059",
+            "plugins/craftflow/skills/craftflow-router/references/build-fast-path-escalation.md": "ab5773938eff758a760ab93da053c6d3399c380b",
+            "plugins/craftflow/skills/craftflow-router/references/build-graph-fast.md": "3e54f16f0ad4148ab7d1652fa6d5d07f5b9c53c9",
+            "plugins/craftflow/skills/craftflow-router/references/build-graph-standard.md": "177d3ed2d375af1e668e0cc482341d423366e27e",
+            "plugins/craftflow/skills/craftflow-router/references/build-workflow.md": "7f98e7f627269c9433fb5f18753df958d3877c21",
+            "plugins/craftflow/skills/craftflow-router/references/codebase-health-workflow.md": "da7936c05720f99512acf108e314d277bc63008a",
+            "plugins/craftflow/skills/craftflow-router/references/context-boundary.md": "e4c6ae9932a1130906482207ced8d68145787cc8",
+            "plugins/craftflow/skills/craftflow-router/references/debug-workflow.md": "c10fb808054b1db0ca3c5721f94b8acd091ce680",
+            "plugins/craftflow/skills/craftflow-router/references/fast-path.md": "6d17259ec50571b702c3f8bafb59979d9e259afb",
+            "plugins/craftflow/skills/craftflow-router/references/harness-self-checks.md": "1a1103b47368c99ea41f93a54df838658c5fc5e4",
+            "plugins/craftflow/skills/craftflow-router/references/memory-finalize.md": "32dbc9ccc87b6406c2ce6cafba2532d95c4945b0",
+            "plugins/craftflow/skills/craftflow-router/references/memory-load-workspace.md": "7d30e735e56af12edbcac7526384b167db7dc16f",
+            "plugins/craftflow/skills/craftflow-router/references/plan-bakeoff.md": "89fdc3eca819f93049899cca0ac1715433aa038f",
+            "plugins/craftflow/skills/craftflow-router/references/plan-workflow.md": "8dcdae0c5e1fbe258133ac01ed78c73e46ee31f6",
+            "plugins/craftflow/skills/craftflow-router/references/post-agent-validation.md": "7bbef169fa48804fb1ffb34e166bd93eaa07d291",
+            "plugins/craftflow/skills/craftflow-router/references/qa-bug-handoff.md": "ddba833d98fb2ce2c767b061277146a3147b5289",
+            "plugins/craftflow/skills/craftflow-router/references/qa-build-and-review.md": "b6fdc07d1256aecf05f7034940774acf361f86ea",
+            "plugins/craftflow/skills/craftflow-router/references/qa-execute.md": "58e00184dfea68cfe1200a0fc798f37ffa853ac8",
+            "plugins/craftflow/skills/craftflow-router/references/qa-plan-review.md": "14ee746a2a0c4b076d4a6f39fc7e7147728b9c4a",
+            "plugins/craftflow/skills/craftflow-router/references/qa-plan.md": "e701b58aecb8c16d7a15fa3aaa7a347004c23c99",
+            "plugins/craftflow/skills/craftflow-router/references/qa-preflight-and-grants.md": "6d74b32a20e2a1301276b1af8d1462c9e83125dc",
+            "plugins/craftflow/skills/craftflow-router/references/qa-research.md": "0c394aea264aa38fa3d47299a09d51dc2460970d",
+            "plugins/craftflow/skills/craftflow-router/references/qa-workflow.md": "e0fb2a75e338acf458963c3952220a1f0fe9d307",
+            "plugins/craftflow/skills/craftflow-router/references/remediation-and-research.md": "51600057915ba2b79875af4e24a02a6e0d19927a",
+            "plugins/craftflow/skills/craftflow-router/references/resume.md": "da6b2a4cd97d16b67cb01e4c7c373b8d6c4ce0da",
+            "plugins/craftflow/skills/craftflow-router/references/review-workflow.md": "33990ed84970fc9fd06d29ee40df175cc3c4978b",
+            "plugins/craftflow/skills/craftflow-router/references/task-tool-fallback.md": "60754f82702bf8a85690a6eb7b2be4420ff6eac6",
+            "plugins/craftflow/skills/craftflow-router/references/triage-workflow.md": "6c69c14744ef608796d3deeeef5f003e4d94d1f7",
+            "plugins/craftflow/skills/craftflow-router/references/verify-dispatch.md": "451b5a9187f3ebe56c2cf528af6ecf7b9a447b18",
+            "plugins/craftflow/skills/craftflow-router/references/workflow-artifact-and-hook-policy.md": "48137002f68ad39d85effb9643cf22aebbf1df29",
+            "plugins/craftflow/skills/craftflow-router/references/workflow-start.md": "8bff70e4a0b463f5b85b3d070acbaaf8211752cb",
+            "plugins/craftflow/skills/craftflow-router/references/worktree.md": "586ec1a4653a62b4b24b4d9ebc8a95079372a219"
+          }
+        },
+        "skill:plugins/craftflow/skills/cursor-router": {
+          "key": "skill:plugins/craftflow/skills/cursor-router",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/cursor-router",
+          "name": "cursor-router",
+          "description": "Craftflow router for Cursor agent mode; loaded by the Cursor rule, not by Claude Code.",
+          "hash": "6a6dc3e54ac2051522d43afc247c8a0c86402f78ea325669493cb04515490689",
+          "files": [
+            "plugins/craftflow/skills/cursor-router/SKILL.md",
+            "plugins/craftflow/skills/cursor-router/references/routes.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/cursor-router/SKILL.md": "d6e6bc9a9400f148f5bf73f48b53fefcd59486b7",
+            "plugins/craftflow/skills/cursor-router/references/routes.md": "844b89696bd844da5c06fed69a78680e0b7391e3"
+          }
+        },
+        "skill:plugins/craftflow/skills/debugging-patterns": {
+          "key": "skill:plugins/craftflow/skills/debugging-patterns",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/debugging-patterns",
+          "name": "debugging-patterns",
+          "description": "Use when a bug, flaky test, or runtime/build failure needs root-cause tracing and a nearby duplicate-pattern scan before any fix.",
+          "hash": "10d969ad5fdf9300a3aff29b590c7a0c69cb3baeb5e5ac965068c44a926afa88",
+          "files": [
+            "plugins/craftflow/skills/debugging-patterns/SKILL.md",
+            "plugins/craftflow/skills/debugging-patterns/references/defensive-patterns.md",
+            "plugins/craftflow/skills/debugging-patterns/references/feedback-loops.md",
+            "plugins/craftflow/skills/debugging-patterns/references/investigation-hygiene.md",
+            "plugins/craftflow/skills/debugging-patterns/references/root-cause-playbooks.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/debugging-patterns/SKILL.md": "ba2c0712626eb120478664c8dba23f083585bd7f",
+            "plugins/craftflow/skills/debugging-patterns/references/defensive-patterns.md": "d8bad8edea552130471eb8e631fb46b29bca9050",
+            "plugins/craftflow/skills/debugging-patterns/references/feedback-loops.md": "83bfa0a84edce21d9436a57b5594de6f74e5c098",
+            "plugins/craftflow/skills/debugging-patterns/references/investigation-hygiene.md": "4a81e29471a6765550ed7c379d10cad5b6edaee1",
+            "plugins/craftflow/skills/debugging-patterns/references/root-cause-playbooks.md": "88f28dbebc729167651f41670483e8245a9ee074"
+          }
+        },
+        "skill:plugins/craftflow/skills/diagram-design": {
+          "key": "skill:plugins/craftflow/skills/diagram-design",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/diagram-design",
+          "name": "diagram-design",
+          "description": "Use when asked for an architecture, flowchart, sequence, state, ER, timeline, swimlane or quadrant diagram (craftflow's own).",
+          "hash": "b5b7a133d43d51114c2f2c119a7e2c8d4040e1288420bfab6e2730de1ea5121d",
+          "files": [
+            "plugins/craftflow/skills/diagram-design/SKILL.md",
+            "plugins/craftflow/skills/diagram-design/references/anti-patterns.md",
+            "plugins/craftflow/skills/diagram-design/references/style-guide.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/diagram-design/SKILL.md": "91cbddf66b01ec4222026a685ca453064ede3a1c",
+            "plugins/craftflow/skills/diagram-design/references/anti-patterns.md": "c6fd441606f1484c572be2ee888c659a7b9c3845",
+            "plugins/craftflow/skills/diagram-design/references/style-guide.md": "de5ec420661172e55af4911121974af2264cf9c2"
+          }
+        },
+        "skill:plugins/craftflow/skills/diff-driven-docs": {
+          "key": "skill:plugins/craftflow/skills/diff-driven-docs",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/diff-driven-docs",
+          "name": "diff-driven-docs",
+          "description": "Use when a BUILD phase completes, a commit is staged, a PR is imminent, or the user says 'update docs' or 'sync docs'.",
+          "hash": "32ffba32ad0b4f73e4b373c4b3f04e9d97d14af4a0c11742b43358b73bb47244",
+          "files": [
+            "plugins/craftflow/skills/diff-driven-docs/SKILL.md",
+            "plugins/craftflow/skills/diff-driven-docs/evals/README.md",
+            "plugins/craftflow/skills/diff-driven-docs/evals/eval-01-small-diff-skip-temptation.md",
+            "plugins/craftflow/skills/diff-driven-docs/evals/eval-02-new-exported-function.md",
+            "plugins/craftflow/skills/diff-driven-docs/references/doc-target-heuristics.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/diff-driven-docs/SKILL.md": "7df8f862d0062bcb1110177d7fcd0082c58b0b74",
+            "plugins/craftflow/skills/diff-driven-docs/evals/README.md": "ed3fdd3c9da1730298fcd330e1cf97d5be4ba945",
+            "plugins/craftflow/skills/diff-driven-docs/evals/eval-01-small-diff-skip-temptation.md": "97b419b6a37a7ce09af48c0754117b1b97e3aca8",
+            "plugins/craftflow/skills/diff-driven-docs/evals/eval-02-new-exported-function.md": "c6ed3a2b1a8e01ebaa4ad2999b22298c6cb0d08c",
+            "plugins/craftflow/skills/diff-driven-docs/references/doc-target-heuristics.md": "d3a128ecb1c19932eb7a4f79049d3ed34a6a859e"
+          }
+        },
+        "skill:plugins/craftflow/skills/failure-digest": {
+          "key": "skill:plugins/craftflow/skills/failure-digest",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/failure-digest",
+          "name": "failure-digest",
+          "description": "Read-only digest ranking recurring failure signatures across Craftflow workflows; does NOT go through craftflow-router. Use to ask what keeps failing.",
+          "hash": "1fc21fff8304c52e497bd3a91f831e479b61d399edf803b48c23ed36c6cddb1d",
+          "files": [
+            "plugins/craftflow/skills/failure-digest/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/failure-digest/SKILL.md": "2bae3e1acbd4dd9ae3a81ecb8f2dcef8512a026b"
+          }
+        },
+        "skill:plugins/craftflow/skills/finishing-a-development-branch": {
+          "key": "skill:plugins/craftflow/skills/finishing-a-development-branch",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/finishing-a-development-branch",
+          "name": "finishing-a-development-branch",
+          "description": "Use when implementation is complete and tests pass, to choose how to integrate the work: merge, PR or cleanup.",
+          "hash": "41a651ad2d8c944263b44d8729de76644b710ffe7e660895d0178d492e0a6cd6",
+          "files": [
+            "plugins/craftflow/skills/finishing-a-development-branch/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/finishing-a-development-branch/SKILL.md": "c56733b42512b6755a847df11911487599c5676f"
+          }
+        },
+        "skill:plugins/craftflow/skills/frontend-design-critique": {
+          "key": "skill:plugins/craftflow/skills/frontend-design-critique",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/frontend-design-critique",
+          "name": "frontend-design-critique",
+          "description": "Use when reviewing the visual/UX quality of a built UI: score it against an anchored rubric and catch AI-slop patterns.",
+          "hash": "4bcade4812f1f4c66e2e8aed12fe3d32c0b16555eb1cc6df15d731423f18b863",
+          "files": [
+            "plugins/craftflow/skills/frontend-design-critique/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/frontend-design-critique/SKILL.md": "2cf2498841fd10abd21dbd7f9933379dd79579c5"
+          }
+        },
+        "skill:plugins/craftflow/skills/frontend-patterns": {
+          "key": "skill:plugins/craftflow/skills/frontend-patterns",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/frontend-patterns",
+          "name": "frontend-patterns",
+          "description": "Use when frontend UI work needs accessibility, responsive layout, loading/error states, perf guardrails or DESIGN.md authoring.",
+          "hash": "1342d396f2532673da20a0209c6a281c48c96dfe9707c24eb3db3e2c4e8eb12a",
+          "files": [
+            "plugins/craftflow/skills/frontend-patterns/SKILL.md",
+            "plugins/craftflow/skills/frontend-patterns/references/accessibility-and-forms.md",
+            "plugins/craftflow/skills/frontend-patterns/references/design-md-authoring.md",
+            "plugins/craftflow/skills/frontend-patterns/references/design-md-inspiration-index.md",
+            "plugins/craftflow/skills/frontend-patterns/references/performance-and-layout.md",
+            "plugins/craftflow/skills/frontend-patterns/references/ui-state-and-feedback.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/frontend-patterns/SKILL.md": "2b5c238cdddb09e06ada70f0b8f9838495bfbd67",
+            "plugins/craftflow/skills/frontend-patterns/references/accessibility-and-forms.md": "a7017925b84b7f16b57615daa32f2ad05d7af084",
+            "plugins/craftflow/skills/frontend-patterns/references/design-md-authoring.md": "ee9eb9d8662f1bda751cd37a8b295c462caecbc8",
+            "plugins/craftflow/skills/frontend-patterns/references/design-md-inspiration-index.md": "c8daae9cc775214cb8dde1307f28b9b94678f7fd",
+            "plugins/craftflow/skills/frontend-patterns/references/performance-and-layout.md": "b3750d5a1cbb7db647752c8e9c1f177ea97feb00",
+            "plugins/craftflow/skills/frontend-patterns/references/ui-state-and-feedback.md": "6b3d021b09cb6bd3b5f13edd0e5962113119ddfb"
+          }
+        },
+        "skill:plugins/craftflow/skills/handoff-package": {
+          "key": "skill:plugins/craftflow/skills/handoff-package",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/handoff-package",
+          "name": "handoff-package",
+          "description": "Use when handing unfinished work to a coworker, another tool or a fresh session: a portable, secrets-redacted handoff doc.",
+          "hash": "258cbb1584a3041a7f1823c63e2eed1e9cebb93b1b4a63d22b3fa3483f08ebea",
+          "files": [
+            "plugins/craftflow/skills/handoff-package/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/handoff-package/SKILL.md": "6e898b2f0e789249f639832ec6472c79d445d661"
+          }
+        },
+        "skill:plugins/craftflow/skills/intent-interview": {
+          "key": "skill:plugins/craftflow/skills/intent-interview",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/intent-interview",
+          "name": "intent-interview",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "291f9c6233243fa04817c4aec4d07547eef2e1cd482abdf18bd0b5ae70a64436",
+          "files": [
+            "plugins/craftflow/skills/intent-interview/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/intent-interview/SKILL.md": "059eeed6138bcaeb2d80c3771839b6954dab5f30"
+          }
+        },
+        "skill:plugins/craftflow/skills/jev-setup": {
+          "key": "skill:plugins/craftflow/skills/jev-setup",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/jev-setup",
+          "name": "jev-setup",
+          "description": "Use when the user asks to 'enable jev', 'set up typesafe', 'disable jev' or 'check jev status' for the craftflow plugin.",
+          "hash": "9c15eeab2487aa20bd6f16e7b56c1be1808332ef952230089bb0447e4edecd0f",
+          "files": [
+            "plugins/craftflow/skills/jev-setup/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/jev-setup/SKILL.md": "bcf0b293846e5c9771b3962494325735b775661a"
+          }
+        },
+        "skill:plugins/craftflow/skills/plan-review-gate": {
+          "key": "skill:plugins/craftflow/skills/plan-review-gate",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/plan-review-gate",
+          "name": "plan-review-gate",
+          "description": "Use after saving a non-trivial plan or decision RFC when a fail-closed feasibility and alignment review must block execution.",
+          "hash": "b8ed273a159a2eda8ae37e532f4e0128f41fbb90fb5be0a1cb4d34045aac7350",
+          "files": [
+            "plugins/craftflow/skills/plan-review-gate/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/plan-review-gate/SKILL.md": "edd11b76c51d88566f276c4fd067fd797929d23b"
+          }
+        },
+        "skill:plugins/craftflow/skills/planning-patterns": {
+          "key": "skill:plugins/craftflow/skills/planning-patterns",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/planning-patterns",
+          "name": "planning-patterns",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "ebe571495f17db3f6dd194e3ff8f329323dfce404a7b5a3eec982cdf00da1e64",
+          "files": [
+            "plugins/craftflow/skills/planning-patterns/SKILL.md",
+            "plugins/craftflow/skills/planning-patterns/references/edge-case-pass.md",
+            "plugins/craftflow/skills/planning-patterns/references/live-verification-strategy.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/planning-patterns/SKILL.md": "e1859ee9847f6616791242f373b4fc5f555a9f11",
+            "plugins/craftflow/skills/planning-patterns/references/edge-case-pass.md": "456f3bb7617592f3541f83a691e0c48ca85a7846",
+            "plugins/craftflow/skills/planning-patterns/references/live-verification-strategy.md": "4d7ae01b7a595c591fdfbd98fd89b62dd03e4e33"
+          }
+        },
+        "skill:plugins/craftflow/skills/profile": {
+          "key": "skill:plugins/craftflow/skills/profile",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/profile",
+          "name": "profile",
+          "description": "Use to build, switch or refresh a role profile (e.g. DevOps) that stays loaded across sessions.",
+          "hash": "69ef5fba21cb1e6ecbc0ce1b39993a99c4cb29fe8256b51572cc7c0d698f408b",
+          "files": [
+            "plugins/craftflow/skills/profile/SKILL.md",
+            "plugins/craftflow/skills/profile/references/ingest.md",
+            "plugins/craftflow/skills/profile/references/profile-template.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/profile/SKILL.md": "4d3f71062a0929f1844cc1e090293b9f86be0ff1",
+            "plugins/craftflow/skills/profile/references/ingest.md": "3a2a59f46858c5fda0c60de95a34bb212fa12d78",
+            "plugins/craftflow/skills/profile/references/profile-template.md": "27fd90012693bf9c1155926cb983ba7a8866187d"
+          }
+        },
+        "skill:plugins/craftflow/skills/qa-strategy": {
+          "key": "skill:plugins/craftflow/skills/qa-strategy",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/qa-strategy",
+          "name": "qa-strategy",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "c27b7863c1b1ccce806623ac9c941db5ffc25d3f8f069981d9288ea0548a52d9",
+          "files": [
+            "plugins/craftflow/skills/qa-strategy/SKILL.md",
+            "plugins/craftflow/skills/qa-strategy/references/environment.md",
+            "plugins/craftflow/skills/qa-strategy/references/input-space.md",
+            "plugins/craftflow/skills/qa-strategy/references/tooling-and-proof.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/qa-strategy/SKILL.md": "435306c5a45479f69b6f375501b84e4883b24bf7",
+            "plugins/craftflow/skills/qa-strategy/references/environment.md": "fa91342e46368bb50d89f4a4f9b5ad4983d83f2c",
+            "plugins/craftflow/skills/qa-strategy/references/input-space.md": "e94d41fd12290d7b619c4c479799cc5e27719ac4",
+            "plugins/craftflow/skills/qa-strategy/references/tooling-and-proof.md": "087755c439afdc9462811894e384cc90b65d6741"
+          }
+        },
+        "skill:plugins/craftflow/skills/receiving-code-review": {
+          "key": "skill:plugins/craftflow/skills/receiving-code-review",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/receiving-code-review",
+          "name": "receiving-code-review",
+          "description": "Use when a reviewer gives feedback on your work (PR comments, review notes) and you must verify before agreeing or implementing.",
+          "hash": "cf5e56e23be5ea340caf2e151a9c957e915aa454f0ec9b1fadaf5c8c528e81e8",
+          "files": [
+            "plugins/craftflow/skills/receiving-code-review/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/receiving-code-review/SKILL.md": "a991dbbfc428ee60826d6e368c93bf1c649e6be4"
+          }
+        },
+        "skill:plugins/craftflow/skills/registry-promote": {
+          "key": "skill:plugins/craftflow/skills/registry-promote",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/registry-promote",
+          "name": "registry-promote",
+          "description": "Use when a built, reviewed component, pattern, ui-flow, token-set or agent-flow should be promoted to the ai-craft registry.",
+          "hash": "17add59c9ec7d82bdf6076593bc73f689abeb0ff8a3e4deec06ab9e75de716c1",
+          "files": [
+            "plugins/craftflow/skills/registry-promote/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/registry-promote/SKILL.md": "3a0da54bc6d99b5507367370a48bcbb9ce691a68"
+          }
+        },
+        "skill:plugins/craftflow/skills/requesting-code-review": {
+          "key": "skill:plugins/craftflow/skills/requesting-code-review",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/requesting-code-review",
+          "name": "requesting-code-review",
+          "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+          "hash": "88041665360c487092104cb556f3a81f2d8bca5e29d07b974832cba8e2053769",
+          "files": [
+            "plugins/craftflow/skills/requesting-code-review/SKILL.md",
+            "plugins/craftflow/skills/requesting-code-review/code-reviewer.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/requesting-code-review/SKILL.md": "7f2ff7e84a538890ce9eab113a7d5f0482bce4e1",
+            "plugins/craftflow/skills/requesting-code-review/code-reviewer.md": "9eb17b7bf91223ac3ff259d2b6a90c7baea31717"
+          }
+        },
+        "skill:plugins/craftflow/skills/research": {
+          "key": "skill:plugins/craftflow/skills/research",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/research",
+          "name": "research",
+          "description": "Internal skill. Research-synthesis guidance for planner/investigator when research files exist.",
+          "hash": "6c94e3af61cfc4454db47a4023adee3e2af541a68149089a98b81f2501ad4329",
+          "files": [
+            "plugins/craftflow/skills/research/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/research/SKILL.md": "878178ba0500597d0ab85b7598dc93e95ccb6585"
+          }
+        },
+        "skill:plugins/craftflow/skills/retro": {
+          "key": "skill:plugins/craftflow/skills/retro",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/retro",
+          "name": "retro",
+          "description": "Read-only retrospective of one finished Craftflow workflow; does NOT go through craftflow-router. Use after a workflow completes to see what went wrong.",
+          "hash": "736710846933e1262571f264944077860e8b63e7296abe6e1cefeb066b459e2e",
+          "files": [
+            "plugins/craftflow/skills/retro/SKILL.md",
+            "plugins/craftflow/skills/retro/references/mistake-to-rule.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/retro/SKILL.md": "8919d58d5a4bb9dbdb141096e5ec12393caa87bc",
+            "plugins/craftflow/skills/retro/references/mistake-to-rule.md": "04c2443422f26ed3fc5c8656092f4b7c1a03e3ee"
+          }
+        },
+        "skill:plugins/craftflow/skills/session-memory": {
+          "key": "skill:plugins/craftflow/skills/session-memory",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/session-memory",
+          "name": "session-memory",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "a9d6307e55f1eb96f49d8f4a43c1138d86131ed9839d15e2d27fcba3614a2e72",
+          "files": [
+            "plugins/craftflow/skills/session-memory/SKILL.md",
+            "plugins/craftflow/skills/session-memory/references/context-budget-and-checkpointing.md",
+            "plugins/craftflow/skills/session-memory/references/memory-file-contracts.md",
+            "plugins/craftflow/skills/session-memory/references/memory-model-and-ownership.md",
+            "plugins/craftflow/skills/session-memory/references/memory-operations.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/session-memory/SKILL.md": "13380f35756a418507b95171372594e918e9ef63",
+            "plugins/craftflow/skills/session-memory/references/context-budget-and-checkpointing.md": "eaac841323e0db3c9e25718468c81b25925ee0e3",
+            "plugins/craftflow/skills/session-memory/references/memory-file-contracts.md": "64dd32f9c8f72772bba1f1a49eeb00bc67cc3059",
+            "plugins/craftflow/skills/session-memory/references/memory-model-and-ownership.md": "12b8ed24b248bc3ccf781530d1b125d63373700b",
+            "plugins/craftflow/skills/session-memory/references/memory-operations.md": "f63e0e6bc6805c7d082aad28757d2a5126244847"
+          }
+        },
+        "skill:plugins/craftflow/skills/skill-distillation": {
+          "key": "skill:plugins/craftflow/skills/skill-distillation",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/skill-distillation",
+          "name": "skill-distillation",
+          "description": "Use when authoring a staged skill proposal from a gate-eligible skill-candidate ledger entry; writes to staging only.",
+          "hash": "c757b914736eebe961b2b4ab8e8e42bed6957c534b2dba64d970e76a8f9aa8bf",
+          "files": [
+            "plugins/craftflow/skills/skill-distillation/SKILL.md",
+            "plugins/craftflow/skills/skill-distillation/references/rubric.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/skill-distillation/SKILL.md": "17a71ba33c365d1d627f5e2bc327e1a2528bb661",
+            "plugins/craftflow/skills/skill-distillation/references/rubric.md": "2723506bc1464fbd6dfd65249bc34838926253bc"
+          }
+        },
+        "skill:plugins/craftflow/skills/status": {
+          "key": "skill:plugins/craftflow/skills/status",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/status",
+          "name": "status",
+          "description": "Read-only status of the current Craftflow workflow: phases done/pending, blockers, last event; does NOT go through craftflow-router. Use for status/progress.",
+          "hash": "4ee5e4f38def36bc31f243d5b3a5d2c1c12c6ed43a88ce4acb32b70bf944bf36",
+          "files": [
+            "plugins/craftflow/skills/status/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/status/SKILL.md": "2a275b922f7708d4aa93cf2f1262b98a1ce6b56a"
+          }
+        },
+        "skill:plugins/craftflow/skills/systematic-debugging": {
+          "key": "skill:plugins/craftflow/skills/systematic-debugging",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/systematic-debugging",
+          "name": "systematic-debugging",
+          "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+          "hash": "33aed6da8a172b781cd2c71da57a5628bb75123f89f5b824054391d39512920c",
+          "files": [
+            "plugins/craftflow/skills/systematic-debugging/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/systematic-debugging/SKILL.md": "4e186aa915de6e4abf242535a272836f600856f6"
+          }
+        },
+        "skill:plugins/craftflow/skills/test-driven-development": {
+          "key": "skill:plugins/craftflow/skills/test-driven-development",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/test-driven-development",
+          "name": "test-driven-development",
+          "description": "Internal skill. Use craftflow-router for all development tasks.",
+          "hash": "4f5cdaeb16c005ba0857791882b18dbffe271652f9d223a99e4f90c65807de01",
+          "files": [
+            "plugins/craftflow/skills/test-driven-development/SKILL.md",
+            "plugins/craftflow/skills/test-driven-development/references/coverage-and-design.md",
+            "plugins/craftflow/skills/test-driven-development/references/cycle-details.md",
+            "plugins/craftflow/skills/test-driven-development/references/discipline-and-rationalizations.md",
+            "plugins/craftflow/skills/test-driven-development/references/integration-and-live-proof.md",
+            "plugins/craftflow/skills/test-driven-development/references/test-data-and-mocks.md",
+            "plugins/craftflow/skills/test-driven-development/references/test-value-gate.md",
+            "plugins/craftflow/skills/test-driven-development/references/testing-patterns.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/test-driven-development/SKILL.md": "a4803424c40b0d4bdcc29dde0ef32a35f8e94e95",
+            "plugins/craftflow/skills/test-driven-development/references/coverage-and-design.md": "f64a0cfc690177e67f9ab02ac69096dc7c3f4dca",
+            "plugins/craftflow/skills/test-driven-development/references/cycle-details.md": "8e662a7cb462e65236c5a90cc54e3410907aa961",
+            "plugins/craftflow/skills/test-driven-development/references/discipline-and-rationalizations.md": "969c6f00f0273627b9223ad3426bff2c45e671d2",
+            "plugins/craftflow/skills/test-driven-development/references/integration-and-live-proof.md": "4812c11438c341681e7115b367b5d224ebef2b45",
+            "plugins/craftflow/skills/test-driven-development/references/test-data-and-mocks.md": "5a1b5a66c42a91152a32aaf5583c2b4227f11601",
+            "plugins/craftflow/skills/test-driven-development/references/test-value-gate.md": "cf4b4f68b591f0085553fea3f8d7b6cd05a86d99",
+            "plugins/craftflow/skills/test-driven-development/references/testing-patterns.md": "055020f9f490a0ace808b1950146a0496762d462"
+          }
+        },
+        "skill:plugins/craftflow/skills/untangle-codebase": {
+          "key": "skill:plugins/craftflow/skills/untangle-codebase",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/untangle-codebase",
+          "name": "untangle-codebase",
+          "description": "Use when a codebase is tangled (hidden links, needless links, surplus): read-only diagnosis, fixes go to PLAN.",
+          "hash": "04425e55707acb5eb57407362a479f117bc2dd25b80117fdedcb5a823ba2221d",
+          "files": [
+            "plugins/craftflow/skills/untangle-codebase/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/untangle-codebase/SKILL.md": "298a9596fa17c0013991c2029a2afee3e06303e5"
+          }
+        },
+        "skill:plugins/craftflow/skills/update": {
+          "key": "skill:plugins/craftflow/skills/update",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/update",
+          "name": "update",
+          "description": "Safe craftflow plugin upgrade preserving local modifications. Use to update, upgrade or sync craftflow.",
+          "hash": "765f85964ca651710f7187ec82cfa2ab2d0a85dd23ed6ba8d50987aebedf6675",
+          "files": [
+            "plugins/craftflow/skills/update/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/update/SKILL.md": "9b3a061e29ba4b82c89a5e5c818b955fb0311183"
+          }
+        },
+        "skill:plugins/craftflow/skills/verification-before-completion": {
+          "key": "skill:plugins/craftflow/skills/verification-before-completion",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/verification-before-completion",
+          "name": "verification-before-completion",
+          "description": "Use when about to claim work is complete, fixed or passing, or before commit, PR or task completion; fresh evidence must exist first.",
+          "hash": "9f24dff97e3a81c2572365ecf17f9c90bda289dd9c895dfae41e1b80c2858ac7",
+          "files": [
+            "plugins/craftflow/skills/verification-before-completion/SKILL.md",
+            "plugins/craftflow/skills/verification-before-completion/references/claims-and-rationalizations.md",
+            "plugins/craftflow/skills/verification-before-completion/references/core-gate-full.md",
+            "plugins/craftflow/skills/verification-before-completion/references/live-production-testing.md",
+            "plugins/craftflow/skills/verification-before-completion/references/self-critique-and-output.md",
+            "plugins/craftflow/skills/verification-before-completion/references/stub-and-wiring-checks.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/verification-before-completion/SKILL.md": "0ecea5988b98736799a75137c5e4df209cb702eb",
+            "plugins/craftflow/skills/verification-before-completion/references/claims-and-rationalizations.md": "565bf6bc2da9e9d5e2527669a76d14ea566bdf81",
+            "plugins/craftflow/skills/verification-before-completion/references/core-gate-full.md": "7ef448bc8fa66bf2d7af6f238057a511cc9a7bc1",
+            "plugins/craftflow/skills/verification-before-completion/references/live-production-testing.md": "4cf7e44c1e924fd939757ad0a3bfbd6752241b01",
+            "plugins/craftflow/skills/verification-before-completion/references/self-critique-and-output.md": "4b164b69479dfeb91c792c80463e2f9116a7cf18",
+            "plugins/craftflow/skills/verification-before-completion/references/stub-and-wiring-checks.md": "82d7e93a0eab80a786bf7df533431960fbbb7889"
+          }
+        },
+        "skill:plugins/craftflow/skills/workspace-setup": {
+          "key": "skill:plugins/craftflow/skills/workspace-setup",
+          "type": "skill",
+          "path": "plugins/craftflow/skills/workspace-setup",
+          "name": "workspace-setup",
+          "description": "Use when the user asks to 'set up craftflow workspace memory', 'add a north star' or 'set up cross-repo memory'.",
+          "hash": "f30a4c11ae6fd6b867378bda919b198977a76773be4041bdb72fdc8f62eeb0ee",
+          "files": [
+            "plugins/craftflow/skills/workspace-setup/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/craftflow/skills/workspace-setup/SKILL.md": "67a327080f91eb735370481814913691efed2ef6"
+          }
+        }
+      }
+    },
+    "cc10x": {
+      "sourceId": "cc10x",
+      "repo": "romiluz13/cc10x",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "scannedAt": "2026-12-07T07:00:46.434Z",
+      "tags": [
+        "v12.10.0",
+        "v12.9.1",
+        "v12.9.0",
+        "v12.8.0",
+        "v11.1.0",
+        "v11.0.0",
+        "v10.1.19",
+        "v10.1.17",
+        "v9.1.1",
+        "v9.1.0",
+        "v7.7.0",
+        "v7.6.0",
+        "v7.4.2",
+        "v7.4.1",
+        "v7.4.0",
+        "v7.3.0",
+        "v7.2.0",
+        "v7.1.0",
+        "v6.0.21",
+        "v6.0.20",
+        "v6.0.0",
+        "v4.3.2",
+        "v4.3.1",
+        "v4.3.0",
+        "v4.2.0",
+        "v3.0.0",
+        "v2.2.0",
+        "v2.1.0",
+        "v2.0.0",
+        "v1.1.0",
+        "v1.0.0",
+        "v0.3.1",
+        "v3.0"
+      ],
+      "releases": [
+        {
+          "tag": "v12.8.0",
+          "name": "v12.8.0 — cc10x-guide skill + documentation overhaul",
+          "publishedAt": "2026-08-03T17:42:57Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v12.8.0"
+        },
+        {
+          "tag": "v11.1.0",
+          "name": "cc10x v11.1.0 — execution-engine harvest + 4 net-new skills",
+          "publishedAt": "2026-06-20T21:26:31Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v11.1.0"
+        },
+        {
+          "tag": "v11.0.0",
+          "name": "cc10x v11.0.0 — de-version + revitalization + upstream harvest",
+          "publishedAt": "2026-06-17T20:06:55Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v11.0.0"
+        },
+        {
+          "tag": "v10.1.17",
+          "name": "cc10x v10.1.17",
+          "publishedAt": "2026-04-04T23:22:37Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v10.1.17"
+        },
+        {
+          "tag": "v9.1.1",
+          "name": "v9.1.1 — remove shipped MCP config warnings",
+          "publishedAt": "2026-03-07T19:45:59Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v9.1.1"
+        },
+        {
+          "tag": "v9.1.0",
+          "name": "v9.1.0 — Publication polish: intent contracts, BDD evidence, proof-of-work artifacts, harness audit",
+          "publishedAt": "2026-03-07T18:40:34Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v9.1.0"
+        },
+        {
+          "tag": "v7.7.0",
+          "name": "v7.7.0 — OBS-1/15/16 stress test fixes + Fix C (verifier output)",
+          "publishedAt": "2026-03-03T13:28:00Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.7.0"
+        },
+        {
+          "tag": "v7.6.0",
+          "name": "v7.6.0 — CC10X-057/058 minimal output fix",
+          "publishedAt": "2026-03-03T13:01:03Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.6.0"
+        },
+        {
+          "tag": "v7.4.2",
+          "name": "v7.4.2 — Memory tracking, routing transparency, CC10X-018 investigation",
+          "publishedAt": "2026-03-03T07:33:35Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.4.2"
+        },
+        {
+          "tag": "v7.4.1",
+          "name": "v7.4.1 — Fix stale parent workflow tasks",
+          "publishedAt": "2026-03-02T23:29:02Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.4.1"
+        },
+        {
+          "tag": "v7.4.0",
+          "name": "v7.4.0 — Tier 2 fixes (all 24 HIGH issues resolved)",
+          "publishedAt": "2026-03-02T20:52:06Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.4.0"
+        },
+        {
+          "tag": "v7.3.0",
+          "name": "v7.3.0 — Tier 1 fixes (dogfood-driven, 10 runtime-confirmed failures)",
+          "publishedAt": "2026-03-02T18:42:58Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.3.0"
+        },
+        {
+          "tag": "v7.2.0",
+          "name": "v7.2.0 — SDLC Audit Hardening",
+          "publishedAt": "2026-03-01T19:04:13Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.2.0"
+        },
+        {
+          "tag": "v7.1.0",
+          "name": "v7.1.0 — Parallel Research Agent Architecture",
+          "publishedAt": "2026-03-01T16:29:18Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v7.1.0"
+        },
+        {
+          "tag": "v6.0.21",
+          "name": "v6.0.21",
+          "publishedAt": "2026-02-23T17:23:23Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v6.0.21"
+        },
+        {
+          "tag": "v6.0.20",
+          "name": "v6.0.20",
+          "publishedAt": "2026-02-23T17:11:59Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v6.0.20"
+        },
+        {
+          "tag": "v1.0.0",
+          "name": "cc10x v1.0.0 - Production Launch 🚀",
+          "publishedAt": "2025-10-22T19:58:51Z",
+          "url": "https://github.com/romiluz13/cc10x/releases/tag/v1.0.0"
+        }
+      ],
+      "resources": {
+        "agent:plugins/cc10x/agents/architecture-scanner.md": {
+          "key": "agent:plugins/cc10x/agents/architecture-scanner.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/architecture-scanner.md",
+          "name": "architecture-scanner",
+          "description": "Scan the codebase for deepening opportunities — shallow modules, pass-throughs, semantic duplicates. Read-only. Produces a visual HTML report with before/after diagrams. Routes: CODEBASE-HEALTH workflow.",
+          "hash": "241c6bb1dcf3519192c7902dc5efd11cc78022306d1495459987c9bad0d0fb99",
+          "files": [
+            "plugins/cc10x/agents/architecture-scanner.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/architecture-scanner.md": "2a81257b95e286a24e8dc7cac377d95a70710834"
+          }
+        },
+        "agent:plugins/cc10x/agents/bug-investigator.md": {
+          "key": "agent:plugins/cc10x/agents/bug-investigator.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/bug-investigator.md",
+          "name": "bug-investigator",
+          "description": "Investigate bugs, failing tests, and broken behavior when root cause must be proven before code is changed.",
+          "hash": "08788fe7d310e9416883740d9c13a971ac42a421113587902345c6f6619951a6",
+          "files": [
+            "plugins/cc10x/agents/bug-investigator.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/bug-investigator.md": "dded0b673f685945eeb11452da02a7f3228ab643"
+          }
+        },
+        "agent:plugins/cc10x/agents/code-reviewer.md": {
+          "key": "agent:plugins/cc10x/agents/code-reviewer.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/code-reviewer.md",
+          "name": "code-reviewer",
+          "description": "Adversarial multi-dimensional code review — security, performance, correctness, spec compliance, maintainability. Report issues with confidence ≥80, every finding states category, impact, and evidence. Runs after component-builder in BUILD workflows.",
+          "hash": "8e487e685657413175d709cc618a69384d0a5684cfc8a50c93a221c06b57a0be",
+          "files": [
+            "plugins/cc10x/agents/code-reviewer.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/code-reviewer.md": "de9fae5092fa5eda9f97bf3ec660e54fea2daa85"
+          }
+        },
+        "agent:plugins/cc10x/agents/component-builder.md": {
+          "key": "agent:plugins/cc10x/agents/component-builder.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/component-builder.md",
+          "name": "component-builder",
+          "description": "Execute the current approved build phase with TDD when implementation work is ready to be carried out.",
+          "hash": "8d69382351a733255fa357550a5900c3ec7738d6dd100e07c04a4ddde014911e",
+          "files": [
+            "plugins/cc10x/agents/component-builder.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/component-builder.md": "d0d2561bd38332d5a214e1ce37dcfda24ac57084"
+          }
+        },
+        "agent:plugins/cc10x/agents/doc-syncer.md": {
+          "key": "agent:plugins/cc10x/agents/doc-syncer.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/doc-syncer.md",
+          "name": "doc-syncer",
+          "description": "Sync documentation to reflect the current diff — updates business, technical, and audit doc layers, then reports what changed.",
+          "hash": "04cd563b34f04fb5e1b5a815f046165066f3338218b69b956b0ee3347a106f16",
+          "files": [
+            "plugins/cc10x/agents/doc-syncer.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/doc-syncer.md": "9922b64de042e30ed9ebb5dcc9bf32c4897f76a9"
+          }
+        },
+        "agent:plugins/cc10x/agents/failure-hunter.md": {
+          "key": "agent:plugins/cc10x/agents/failure-hunter.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/failure-hunter.md",
+          "name": "failure-hunter",
+          "description": "Find silent failures in code — empty catches, log-only error handlers, discarded errors, generic error messages, swallowed exceptions. Zero tolerance for error handling that hides bugs. Runs in parallel with code-reviewer during BUILD workflows.",
+          "hash": "3c33e27566ad4d3313c30bf4d24f9b00c453dfe4d0db7696588534a4f19b2a51",
+          "files": [
+            "plugins/cc10x/agents/failure-hunter.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/failure-hunter.md": "5534245218a2d0b9fbb90641b0e61b08a196fa2e"
+          }
+        },
+        "agent:plugins/cc10x/agents/integration-verifier.md": {
+          "key": "agent:plugins/cc10x/agents/integration-verifier.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/integration-verifier.md",
+          "name": "integration-verifier",
+          "description": "Verify built or fixed work end-to-end before any pass, completion, or workflow-advance claim, and classify proof work for latency telemetry.",
+          "hash": "b4901209a2fbb12b959b2744fdf1366af929c2425f203f52b6dfd6f5e15f4bef",
+          "files": [
+            "plugins/cc10x/agents/integration-verifier.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/integration-verifier.md": "0b38876645aa134a07e87a2d8e95f7fbe2e29a05"
+          }
+        },
+        "agent:plugins/cc10x/agents/plan-gap-reviewer.md": {
+          "key": "agent:plugins/cc10x/agents/plan-gap-reviewer.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/plan-gap-reviewer.md",
+          "name": "plan-gap-reviewer",
+          "description": "Fresh read-only review of a saved plan when the router needs an anti-anchoring codebase check before plan finalization.",
+          "hash": "b007f0a1135edb33cf48afa70be422242da24ac5a4b3f2408ef42f317c978f0c",
+          "files": [
+            "plugins/cc10x/agents/plan-gap-reviewer.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/plan-gap-reviewer.md": "042a2c837bb15ec3e7e46249983c5480f358269d"
+          }
+        },
+        "agent:plugins/cc10x/agents/planner.md": {
+          "key": "agent:plugins/cc10x/agents/planner.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/planner.md",
+          "name": "planner",
+          "description": "Create a saved execution plan or decision RFC when implementation work needs an agreement-first artifact before execution.",
+          "hash": "044dd0b7faf4fb426c835cf1aa8b7df3954243844e272e83b4743876aa4d4849",
+          "files": [
+            "plugins/cc10x/agents/planner.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/planner.md": "2748bbdd82b7a6b17c984dc1971b66d573277ec3"
+          }
+        },
+        "agent:plugins/cc10x/agents/qa-executor.md": {
+          "key": "agent:plugins/cc10x/agents/qa-executor.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/qa-executor.md",
+          "name": "qa-executor",
+          "description": "Run an approved QA test plan against a built harness, assert every observation point, produce a report with per-scenario evidence, and emit bug candidates. Never edits test or product code to make a run pass.",
+          "hash": "44cd59a9c2daa088ccb6c56d6b61a584e19c1f3cfb902092d35ee389d7e8ca5b",
+          "files": [
+            "plugins/cc10x/agents/qa-executor.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/qa-executor.md": "35d081c91c4caf8e740562886205b601455562f9"
+          }
+        },
+        "agent:plugins/cc10x/agents/qa-harness-builder.md": {
+          "key": "agent:plugins/cc10x/agents/qa-harness-builder.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/qa-harness-builder.md",
+          "name": "qa-harness-builder",
+          "description": "Build the test environment and test suites described by an approved QA test plan — provisioning scripts, integration tests, backend E2E, UI automation, observability probes, and the harness manifest. Never modifies product code.",
+          "hash": "2a0bac64fd741dcdd701843bd4510e6d21456c338765299165317cf2700c42de",
+          "files": [
+            "plugins/cc10x/agents/qa-harness-builder.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/qa-harness-builder.md": "f172edf32149d1e4cb295ea6306cd2a71c8f164a"
+          }
+        },
+        "agent:plugins/cc10x/agents/qa-researcher.md": {
+          "key": "agent:plugins/cc10x/agents/qa-researcher.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/qa-researcher.md",
+          "name": "qa-researcher",
+          "description": "Scan ONE source (code, spec docs, tickets, or cc10x artifacts) and report what it says the feature does — from the user side and the system side — when a QA workflow needs a feature understanding built before test planning.",
+          "hash": "9585462bd4a2fc05fb9aa03c3d824aeac007a1c0e4e3a54ebf089aac4908d48a",
+          "files": [
+            "plugins/cc10x/agents/qa-researcher.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/qa-researcher.md": "49a86d0ffec1d76f9f9cdc331c3142b7194376e3"
+          }
+        },
+        "agent:plugins/cc10x/agents/researcher.md": {
+          "key": "agent:plugins/cc10x/agents/researcher.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/researcher.md",
+          "name": "researcher",
+          "description": "Execute web and GitHub research using Bright Data MCP, Octocode MCP, and WebSearch/WebFetch. Persist findings to dated files, return structured research contracts. Invoked by the router when external research is needed.",
+          "hash": "157419576c441d9c309a2c8cb7ded5d9762c10ad367c7d013a1ec18557de5425",
+          "files": [
+            "plugins/cc10x/agents/researcher.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/researcher.md": "4a214cc1316fb59d8ae286ae28a5b2cb2bef849d"
+          }
+        },
+        "agent:plugins/cc10x/agents/triage-agent.md": {
+          "key": "agent:plugins/cc10x/agents/triage-agent.md",
+          "type": "agent",
+          "path": "plugins/cc10x/agents/triage-agent.md",
+          "name": "triage-agent",
+          "description": "Triage incoming issues and PRs — categorize, verify, check redundancy and prior rejection, write agent-ready briefs. No source-code writes. Routes: TRIAGE workflow.",
+          "hash": "d2533db4d61c8d096ea314279dc6248b685de5a04ae9611f530a5e85970002d7",
+          "files": [
+            "plugins/cc10x/agents/triage-agent.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/agents/triage-agent.md": "0aac333d1aaabb856f0315692dfb2c1131a0da18"
+          }
+        },
+        "hooks:plugins/cc10x/hooks/hooks.json": {
+          "key": "hooks:plugins/cc10x/hooks/hooks.json",
+          "type": "hooks",
+          "path": "plugins/cc10x/hooks/hooks.json",
+          "name": "hooks",
+          "hash": "d62cf92f0bc7746dc9ee154a4947d40e561d79b0315c49fc1fc2bda54745bb34",
+          "files": [
+            "plugins/cc10x/hooks/hooks.json"
+          ],
+          "fileShas": {
+            "plugins/cc10x/hooks/hooks.json": "6952ffb54197d4e71463dda07777c23f70ce6784"
+          }
+        },
+        "marketplace:.claude-plugin/marketplace.json": {
+          "key": "marketplace:.claude-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": ".claude-plugin/marketplace.json",
+          "name": "cc10x",
+          "description": "cc10x v12.10.0 - The Loop Engine: a harness for Claude Code. One router sends each request to one of eight workflows (build, debug, review, plan, QA, orient, triage, codebase health) run by specialist subagents, with fail-closed gates, workflow artifacts on disk, hook guardrails, test honesty gates, fresh-context verification, and memory that survives compaction.",
+          "version": "12.10.0",
+          "hash": "19d87b59ae7a5c6f910bd458bf0f85fccfc57c357828165beb343ef415395c4e",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/marketplace.json": "7e7f6fe93023f12169669ae30e1382e835b6ff01"
+          }
+        },
+        "plugin:plugins/cc10x/.claude-plugin/plugin.json": {
+          "key": "plugin:plugins/cc10x/.claude-plugin/plugin.json",
+          "type": "plugin",
+          "path": "plugins/cc10x",
+          "name": "cc10x",
+          "description": "The Loop Engine: a harness for Claude Code. One router sends each request to one of eight workflows (build, debug, review, plan, QA, orient, triage, codebase health) run by specialist subagents, with fail-closed gates, workflow artifacts on disk, hook guardrails, test honesty gates, fresh-context verification, and memory that survives compaction.",
+          "version": "12.10.0",
+          "hash": "14e55dee7b7266921a745622bf73ec70a485322b63a6e1812bd6b3aca15544bf",
+          "files": [
+            "plugins/cc10x/.claude-plugin/plugin.json"
+          ],
+          "fileShas": {
+            "plugins/cc10x/.claude-plugin/plugin.json": "af676bd489d13fc22a6a2dcf60aee1ac743d4326"
+          }
+        },
+        "skill:plugins/cc10x/skills/agent-common": {
+          "key": "skill:plugins/cc10x/skills/agent-common",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/agent-common",
+          "name": "agent-common",
+          "description": "Use when a cc10x agent starts a task: the shared preamble for the memory protocol, the contract format, and the output rules.",
+          "hash": "0b98233ec5fbf0f0e2c93ff3f5b35164a5165745c42d51be8c34fc7bdb81b8a6",
+          "files": [
+            "plugins/cc10x/skills/agent-common/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/agent-common/SKILL.md": "3e6a87afdc567f45e401c5066f8ffb7210507bf3"
+          }
+        },
+        "skill:plugins/cc10x/skills/architecture": {
+          "key": "skill:plugins/cc10x/skills/architecture",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/architecture",
+          "name": "architecture",
+          "description": "Greenfield architecture design: map functionality flows, draw components, design APIs,\nclassify dependencies, plan observability. For multi-component, API, schema, auth, or\nintegration-heavy work. For retrofitting existing code, use codebase-hygiene instead.",
+          "hash": "0f1aea9e0b030fdd0fd125972d67921b95a118aa2a64468b31b4815e54c45c95",
+          "files": [
+            "plugins/cc10x/skills/architecture/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/architecture/SKILL.md": "f21fe33c9386e848c003fcce54a251c92fc32316"
+          }
+        },
+        "skill:plugins/cc10x/skills/building": {
+          "key": "skill:plugins/cc10x/skills/building",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/building",
+          "name": "building",
+          "description": "Use when writing production code test-first: the RED-GREEN-REFACTOR cycle, false-RED\ndetection, vertical slicing, scope escalation, test process discipline, and code\ngeneration patterns.",
+          "hash": "bee76e295b897f617a37471b179f4609d29fad362df59e49db672dcaadf5d6ae",
+          "files": [
+            "plugins/cc10x/skills/building/SKILL.md",
+            "plugins/cc10x/skills/building/references/integration-and-live-proof.md",
+            "plugins/cc10x/skills/building/references/test-data-and-mocks.md",
+            "plugins/cc10x/skills/building/references/testing-patterns.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/building/SKILL.md": "8138bea749667fed213bd8e231a9d0ef0a1dfc92",
+            "plugins/cc10x/skills/building/references/integration-and-live-proof.md": "9dd77d00d283e5104db3fd8684820c4ad4cba1d5",
+            "plugins/cc10x/skills/building/references/test-data-and-mocks.md": "d0f17b37310a000aa455102cf200f7c14c45c445",
+            "plugins/cc10x/skills/building/references/testing-patterns.md": "1ea0f54619c30d515d12175afdc3cbc9a5a080b3"
+          }
+        },
+        "skill:plugins/cc10x/skills/cc10x-guide": {
+          "key": "skill:plugins/cc10x/skills/cc10x-guide",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/cc10x-guide",
+          "name": "cc10x-guide",
+          "description": "Answers questions about cc10x itself — what it is, how to install and configure it,\nhow the router, workflows, memory, and hooks operate, and how to troubleshoot.\n\nUse this skill when: the user asks ABOUT cc10x — \"what is cc10x\", \"how do I\nconfigure cc10x\", \"why isn't cc10x activating\", \"how do cc10x workflows work\",\n\"how does cc10x memory work\", \"cc10x troubleshooting\".\n\nNOT for performing work: \"set up cc10x for me\", build, debug, review, or plan\nrequests route to cc10x-router. \"Update cc10x\" / \"upgrade cc10x\" route to the\nupdate skill. This skill answers questions; it never edits project code, never\nwrites files, never runs workflows.\n\nTriggers: what is cc10x, cc10x help, cc10x guide, how to use cc10x, configure cc10x,\ncc10x setup, cc10x faq, cc10x troubleshooting, cc10x not working, cc10x not activating.",
+          "hash": "50584a1d4264648663b3e2c15f842bfe2576bdd0e5238447ac864b9ef07d2938",
+          "files": [
+            "plugins/cc10x/skills/cc10x-guide/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/cc10x-guide/SKILL.md": "f675710708cbdf718ac230396b866336eefa6757"
+          }
+        },
+        "skill:plugins/cc10x/skills/cc10x-router": {
+          "key": "skill:plugins/cc10x/skills/cc10x-router",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/cc10x-router",
+          "name": "cc10x-router",
+          "description": "Routes build, debug, review, plan, QA, and triage requests through the cc10x workflows (task graphs, workflow artifacts, gates); it is the single entry point for cc10x code work.\n\nActivates when the user asks to implement, fix, review, plan, test, refactor, or continue code work.\n\nTrigger keywords: build, implement, create, write, add, review, audit, debug, fix, error, bug, broken, plan, design, architect, spec, brainstorm, test, refactor, optimize, update, change, research, cc10x, c10x.\n\nHand-off: questions about cc10x itself belong to `cc10x-guide`, and \"update cc10x\" belongs to the `update` skill.",
+          "hash": "518bf54e3dc0f7f1f9618fe9a29acb899a5eec4e58dffc29ccf02ddd40aab854",
+          "files": [
+            "plugins/cc10x/skills/cc10x-router/SKILL.md",
+            "plugins/cc10x/skills/cc10x-router/evals/README.md",
+            "plugins/cc10x/skills/cc10x-router/evals/eval-01-error-beats-build.md",
+            "plugins/cc10x/skills/cc10x-router/evals/eval-02-review-stays-advisory.md",
+            "plugins/cc10x/skills/cc10x-router/evals/eval-03-skip-router-multifile.md",
+            "plugins/cc10x/skills/cc10x-router/references/build-workflow.md",
+            "plugins/cc10x/skills/cc10x-router/references/codebase-health-workflow.md",
+            "plugins/cc10x/skills/cc10x-router/references/debug-workflow.md",
+            "plugins/cc10x/skills/cc10x-router/references/plan-workflow.md",
+            "plugins/cc10x/skills/cc10x-router/references/qa-workflow.md",
+            "plugins/cc10x/skills/cc10x-router/references/remediation-and-research.md",
+            "plugins/cc10x/skills/cc10x-router/references/review-workflow.md",
+            "plugins/cc10x/skills/cc10x-router/references/triage-workflow.md",
+            "plugins/cc10x/skills/cc10x-router/references/workflow-artifact-and-hook-policy.md",
+            "plugins/cc10x/skills/cc10x-router/references/workflow-artifact.skeleton.json"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/cc10x-router/SKILL.md": "66060ec53a3b988e4de161ad7b7d9bdd3ed88bc6",
+            "plugins/cc10x/skills/cc10x-router/evals/README.md": "e7249b6d248766b9520b2f0ee9cdff1137cb2d02",
+            "plugins/cc10x/skills/cc10x-router/evals/eval-01-error-beats-build.md": "7660bd10d7e6aeb2c7fbf29a1ac3986d38723a0d",
+            "plugins/cc10x/skills/cc10x-router/evals/eval-02-review-stays-advisory.md": "b25aa4a8a37ae346ca118daf580696e07fbe5150",
+            "plugins/cc10x/skills/cc10x-router/evals/eval-03-skip-router-multifile.md": "4d9b1a401a520c575b64e596bcdab35a324fe59d",
+            "plugins/cc10x/skills/cc10x-router/references/build-workflow.md": "accaf4d67eeed9cc11ea4c976011f7ddce4ead7e",
+            "plugins/cc10x/skills/cc10x-router/references/codebase-health-workflow.md": "a0662624326c96c69a30f8d6db503db13fa10e26",
+            "plugins/cc10x/skills/cc10x-router/references/debug-workflow.md": "7408a1ffafb2cfc8a89aa3402374df0d491a0701",
+            "plugins/cc10x/skills/cc10x-router/references/plan-workflow.md": "4e87bdec54701928b3cd9ae640056d726979dcb0",
+            "plugins/cc10x/skills/cc10x-router/references/qa-workflow.md": "af850829e1dd1bf4ff61f13834140039d3e6eea9",
+            "plugins/cc10x/skills/cc10x-router/references/remediation-and-research.md": "933820855e729eebda62f40f84e60255285eb2e0",
+            "plugins/cc10x/skills/cc10x-router/references/review-workflow.md": "fa88dba656966f56f03f70cbe0b55ccce3f1202b",
+            "plugins/cc10x/skills/cc10x-router/references/triage-workflow.md": "271c2b6b113549d6a225aa303c6fc2cc07a9dbbc",
+            "plugins/cc10x/skills/cc10x-router/references/workflow-artifact-and-hook-policy.md": "f45ef0effc55a14f2c126a46978ecb4e5990e482",
+            "plugins/cc10x/skills/cc10x-router/references/workflow-artifact.skeleton.json": "b39eb17de8a18b53db53be9c2e1e98d5c8893b98"
+          }
+        },
+        "skill:plugins/cc10x/skills/code-review": {
+          "key": "skill:plugins/cc10x/skills/code-review",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/code-review",
+          "name": "code-review",
+          "description": "Two-mode skill: (1) adversarial review — spec compliance + code quality + security,\nconfidence-scored findings with file:line evidence; (2) receiving review — verify-before-\nagreeing discipline for acting on external/human review feedback.",
+          "hash": "787da83bfdcb8424b55e2885cf901ea2481435328b16f33963a98c7ef204cf5c",
+          "files": [
+            "plugins/cc10x/skills/code-review/SKILL.md",
+            "plugins/cc10x/skills/code-review/references/code-review-heuristics.md",
+            "plugins/cc10x/skills/code-review/references/review-order-and-checkpoints.md",
+            "plugins/cc10x/skills/code-review/references/security-review-checklist.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/code-review/SKILL.md": "f26d60b006ab9bfca1de867b2c9be461269c16da",
+            "plugins/cc10x/skills/code-review/references/code-review-heuristics.md": "10e2e3034eceedae6bab6480d4bad4517f8cc961",
+            "plugins/cc10x/skills/code-review/references/review-order-and-checkpoints.md": "16f10256d8283de60a75c67001d4664de9c2f478",
+            "plugins/cc10x/skills/code-review/references/security-review-checklist.md": "e5d14fd5bf568eb90f17d9a0e8471a72484e6c93"
+          }
+        },
+        "skill:plugins/cc10x/skills/codebase-design": {
+          "key": "skill:plugins/cc10x/skills/codebase-design",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/codebase-design",
+          "name": "codebase-design",
+          "description": "Canonical deep-module vocabulary (module, interface, depth, seam, adapter,\nleverage, locality) for designing a module's shape — a lot of behaviour\nbehind a small interface at a clean seam, testable through that interface.\nThe single source of truth for these terms; other skills (architecture,\ncodebase-hygiene) point here instead of restating them.\nUse when designing or improving a module's interface, finding deepening\nopportunities, deciding where a seam goes, or making code more testable.",
+          "hash": "26678a3b0243c2e38d0612fb63d948167ea9bf3b153eae3e4b6b83ba57989e10",
+          "files": [
+            "plugins/cc10x/skills/codebase-design/DEEPENING.md",
+            "plugins/cc10x/skills/codebase-design/DESIGN-IT-TWICE.md",
+            "plugins/cc10x/skills/codebase-design/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/codebase-design/DEEPENING.md": "3938457b88ddf98262d5f461aac703dbd74f749a",
+            "plugins/cc10x/skills/codebase-design/DESIGN-IT-TWICE.md": "05e86c1717a0b53e515b3ce1165c64f870e54542",
+            "plugins/cc10x/skills/codebase-design/SKILL.md": "87aa477d4dab460ce9395b778f84491358be567a"
+          }
+        },
+        "skill:plugins/cc10x/skills/codebase-hygiene": {
+          "key": "skill:plugins/cc10x/skills/codebase-hygiene",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/codebase-hygiene",
+          "name": "codebase-hygiene",
+          "description": "Two-mode skill: (1) find semantic duplicates — functions doing the same thing\nunder different names, invisible to copy-paste detectors; (2) deepen shallow\nmodules — thin wrappers and pass-through layers that spread complexity.\nAdvisory and read-only; changes route through BUILD with full gates.",
+          "hash": "71a156245ecf1737cf77307951dc64daa22583cad38215172af122400d268d41",
+          "files": [
+            "plugins/cc10x/skills/codebase-hygiene/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/codebase-hygiene/SKILL.md": "750354720cff54855b750994a1c44e664426169f"
+          }
+        },
+        "skill:plugins/cc10x/skills/debugging": {
+          "key": "skill:plugins/cc10x/skills/debugging",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/debugging",
+          "name": "debugging",
+          "description": "Use when diagnosing a defect or regression: feedback loop FIRST, root cause before fix,\nblast radius after fix. Covers the 10-rung construction ladder, LSP-powered tracing,\nhypothesis quality criteria, and four-phase investigation.",
+          "hash": "bb5c61999639f72f1b5359eec88bef3864765f61892c6e9aa7abffe83202b00a",
+          "files": [
+            "plugins/cc10x/skills/debugging/SKILL.md",
+            "plugins/cc10x/skills/debugging/evals/pressure-test-1-outage.md",
+            "plugins/cc10x/skills/debugging/evals/pressure-test-2-sunk-cost.md",
+            "plugins/cc10x/skills/debugging/evals/pressure-test-3-authority.md",
+            "plugins/cc10x/skills/debugging/references/investigation-hygiene.md",
+            "plugins/cc10x/skills/debugging/references/root-cause-playbooks.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/debugging/SKILL.md": "536e7e2eade8db9e98c4ef8fd05f420dda61e242",
+            "plugins/cc10x/skills/debugging/evals/pressure-test-1-outage.md": "6bf776d5500a74f54df47277dd8aca3b7465e3cb",
+            "plugins/cc10x/skills/debugging/evals/pressure-test-2-sunk-cost.md": "1727f54bd8c213dd4a71123816f9d592159acf0d",
+            "plugins/cc10x/skills/debugging/evals/pressure-test-3-authority.md": "df434d16e714030352d6124412e3b1e1f3002cfe",
+            "plugins/cc10x/skills/debugging/references/investigation-hygiene.md": "dd8f3d3bc71cbf584e8283b9b2e6c6de16cead3e",
+            "plugins/cc10x/skills/debugging/references/root-cause-playbooks.md": "cb464e35db8f7ef672b5fee85ef3456a05798fe6"
+          }
+        },
+        "skill:plugins/cc10x/skills/diff-driven-docs": {
+          "key": "skill:plugins/cc10x/skills/diff-driven-docs",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/diff-driven-docs",
+          "name": "diff-driven-docs",
+          "description": "Use when a BUILD phase completes, a commit is staged, or a PR is about to be created, and the diff has not yet been reflected in documentation. Also use when the user says \"update docs\", \"sync docs\", \"document this\", or asks whether documentation is up to date.",
+          "hash": "a5ccd7a5bb7ad4f2d020db65c6e6ef2567219a633b80470f3299ea088997dbd5",
+          "files": [
+            "plugins/cc10x/skills/diff-driven-docs/SKILL.md",
+            "plugins/cc10x/skills/diff-driven-docs/evals/README.md",
+            "plugins/cc10x/skills/diff-driven-docs/evals/eval-01-small-diff-skip-temptation.md",
+            "plugins/cc10x/skills/diff-driven-docs/evals/eval-02-new-exported-function.md",
+            "plugins/cc10x/skills/diff-driven-docs/references/doc-target-heuristics.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/diff-driven-docs/SKILL.md": "224a5d54a57575f3157aeaeea892605cc6bc24f6",
+            "plugins/cc10x/skills/diff-driven-docs/evals/README.md": "3b54e0c148249845cc62a313491b582f024cfbc5",
+            "plugins/cc10x/skills/diff-driven-docs/evals/eval-01-small-diff-skip-temptation.md": "05301cbe64195408770711b876e878a52fffc7da",
+            "plugins/cc10x/skills/diff-driven-docs/evals/eval-02-new-exported-function.md": "8c1c0eafe0357f1c1ffd9ffe214dda9cdfb3ae11",
+            "plugins/cc10x/skills/diff-driven-docs/references/doc-target-heuristics.md": "e7c92a295c148128e5ab6216aa41e053681fb77c"
+          }
+        },
+        "skill:plugins/cc10x/skills/domain-modeling": {
+          "key": "skill:plugins/cc10x/skills/domain-modeling",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/domain-modeling",
+          "name": "domain-modeling",
+          "description": "Use when changing or sharpening a project's domain model: challenge terms against\nthe glossary, sharpen fuzzy language, stress-test with edge-case scenarios, update\nCONTEXT.md inline, and offer ADRs sparingly. In read-only mode it reads CONTEXT.md and\nobeys it, emitting a proposal on contradiction rather than resolving it. See the\nActive vs read-only section for which mode applies.",
+          "hash": "c4dc47e9647f5bc54584e08c76c31814fe5e5384b70fd36746276fcde1dc3131",
+          "files": [
+            "plugins/cc10x/skills/domain-modeling/ADR-FORMAT.md",
+            "plugins/cc10x/skills/domain-modeling/CONTEXT-FORMAT.md",
+            "plugins/cc10x/skills/domain-modeling/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/domain-modeling/ADR-FORMAT.md": "da7e78ec1c220cd0aedf7ad36424c9398034f375",
+            "plugins/cc10x/skills/domain-modeling/CONTEXT-FORMAT.md": "eaf2a18573f0a2d8c69ed53e29e4d9e21baf81d8",
+            "plugins/cc10x/skills/domain-modeling/SKILL.md": "79397ced4661a28315866abf051cef9300124ac1"
+          }
+        },
+        "skill:plugins/cc10x/skills/exploration": {
+          "key": "skill:plugins/cc10x/skills/exploration",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/exploration",
+          "name": "exploration",
+          "description": "Two-mode exploration skill: (1) design dialogue — turn rough ideas into validated\ndesigns through collaborative interview before planning; (2) spike — throwaway\ncode answering ONE design question, deleted or absorbed, never shipped.\nRouter invokes mode via dispatch context.",
+          "hash": "ccf3506c6ed2014d5044ec32469b19de4c1527b1c02c5cd35b47176ef57fc01e",
+          "files": [
+            "plugins/cc10x/skills/exploration/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/exploration/SKILL.md": "669241454ffab2e91380d5f93cea8cf34c36444c"
+          }
+        },
+        "skill:plugins/cc10x/skills/frontend": {
+          "key": "skill:plugins/cc10x/skills/frontend",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/frontend",
+          "name": "frontend",
+          "description": "Two-mode frontend skill: (1) authoring — accessibility, responsive layout,\nloading/error states, performance, DESIGN.md authoring, visual direction;\n(2) critique — READ-only scored review of built UI against anchored rubric,\nAI-slop detection, two isolated assessments. Router invokes mode via context.",
+          "hash": "864d033088d829da4ade3e48f95ddb4b05b968d81d6c52e23143a68f15ec33b1",
+          "files": [
+            "plugins/cc10x/skills/frontend/SKILL.md",
+            "plugins/cc10x/skills/frontend/references/accessibility-and-forms.md",
+            "plugins/cc10x/skills/frontend/references/design-md-authoring.md",
+            "plugins/cc10x/skills/frontend/references/design-md-inspiration-index.md",
+            "plugins/cc10x/skills/frontend/references/performance-and-layout.md",
+            "plugins/cc10x/skills/frontend/references/ui-state-and-feedback.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/frontend/SKILL.md": "bfdf15e1ed36af1a732e7a6814ea98b921bfb3cd",
+            "plugins/cc10x/skills/frontend/references/accessibility-and-forms.md": "a7017925b84b7f16b57615daa32f2ad05d7af084",
+            "plugins/cc10x/skills/frontend/references/design-md-authoring.md": "45b8e0798d727c9ab37ee934f4aed580e0ccef15",
+            "plugins/cc10x/skills/frontend/references/design-md-inspiration-index.md": "c8daae9cc775214cb8dde1307f28b9b94678f7fd",
+            "plugins/cc10x/skills/frontend/references/performance-and-layout.md": "a6d871275002ef9f3a7a113b8b719d9669ddaf17",
+            "plugins/cc10x/skills/frontend/references/ui-state-and-feedback.md": "6b3d021b09cb6bd3b5f13edd0e5962113119ddfb"
+          }
+        },
+        "skill:plugins/cc10x/skills/mcp-cli": {
+          "key": "skill:plugins/cc10x/skills/mcp-cli",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/mcp-cli",
+          "name": "mcp-cli",
+          "description": "Use when a research task needs a single tool from a named MCP server that is not already mounted, and the `mcp` CLI (github.com/f/mcptools) is the way to call it. Not for servers already mounted, general MCP questions, or installing MCP servers.",
+          "hash": "cbf7b520ca15f5b99eae7fdfc636548c7d6d4caa8c03ceed3d32921e694a4ffe",
+          "files": [
+            "plugins/cc10x/skills/mcp-cli/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/mcp-cli/SKILL.md": "b5a2236ddc8a0c2ab3dccbd362daaac011383af1"
+          }
+        },
+        "skill:plugins/cc10x/skills/memory-and-handoff": {
+          "key": "skill:plugins/cc10x/skills/memory-and-handoff",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/memory-and-handoff",
+          "name": "memory-and-handoff",
+          "description": "Two-mode skill: (1) session memory — load/persist durable workflow state under .cc10x/\n(activeContext, patterns, progress) so context survives compaction; (2) handoff package —\nportable, secrets-redacted export for a coworker, different tool, or fresh non-cc10x session.",
+          "hash": "425f02c1aff044eb17693abf4490ec6ebdb32834b91130b1575e4f2ed2d97ebb",
+          "files": [
+            "plugins/cc10x/skills/memory-and-handoff/SKILL.md",
+            "plugins/cc10x/skills/memory-and-handoff/references/context-budget-and-checkpointing.md",
+            "plugins/cc10x/skills/memory-and-handoff/references/memory-file-contracts.md",
+            "plugins/cc10x/skills/memory-and-handoff/references/memory-model-and-ownership.md",
+            "plugins/cc10x/skills/memory-and-handoff/references/memory-operations.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/memory-and-handoff/SKILL.md": "1ba0c54ba5eaec5d13b35aa3554a9adf91b23466",
+            "plugins/cc10x/skills/memory-and-handoff/references/context-budget-and-checkpointing.md": "81e501232bdcd59e27cbf47d4c8c7fbf7ce6e52d",
+            "plugins/cc10x/skills/memory-and-handoff/references/memory-file-contracts.md": "599becf49d2e2d355d78a3bd3c41c28494c22ca4",
+            "plugins/cc10x/skills/memory-and-handoff/references/memory-model-and-ownership.md": "c18c48c587876b915739b76df793fb122fb7b369",
+            "plugins/cc10x/skills/memory-and-handoff/references/memory-operations.md": "7428eda8d685f3cde2c4c2017c5440248aa8758b"
+          }
+        },
+        "skill:plugins/cc10x/skills/plan-review-gate": {
+          "key": "skill:plugins/cc10x/skills/plan-review-gate",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/plan-review-gate",
+          "name": "plan-review-gate",
+          "description": "Use after saving a non-trivial plan or decision RFC when a fail-closed feasibility, completeness, and alignment review must block execution.",
+          "hash": "d67bef7e9911628ee6f87f634e43db1ebd251e6ac8d4bb4b48d0188bd75aa506",
+          "files": [
+            "plugins/cc10x/skills/plan-review-gate/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/plan-review-gate/SKILL.md": "30bf16617da2b20e8c28f9041970314419654986"
+          }
+        },
+        "skill:plugins/cc10x/skills/planning": {
+          "key": "skill:plugins/cc10x/skills/planning",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/planning",
+          "name": "planning",
+          "description": "Use when writing an execution plan or a decision RFC: task decomposition, context\nreferences, validation levels, risk-based testing, ADR format, plan completeness gate,\nand functionality flow mapping.",
+          "hash": "4cab80cdcbf964f5ccd80230493ee1b60ee5041a5cba4930166ff0d336f027b9",
+          "files": [
+            "plugins/cc10x/skills/planning/SKILL.md",
+            "plugins/cc10x/skills/planning/references/live-verification-strategy.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/planning/SKILL.md": "4c4b0bf346dcd57818067164e2355b1580696b82",
+            "plugins/cc10x/skills/planning/references/live-verification-strategy.md": "cbf4e54df231f3c4e8efe5e605daf0cbf61dac21"
+          }
+        },
+        "skill:plugins/cc10x/skills/qa-strategy": {
+          "key": "skill:plugins/cc10x/skills/qa-strategy",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/qa-strategy",
+          "name": "qa-strategy",
+          "description": "Use when designing or checking a QA test system: choosing the right tier, scenario\nmatrices with pipeline-wide observation points, test-environment topology and\nisolation, fixture lifecycle, and flake sources. Also the coverage lens for reviewing\na QA plan (it reaches a plan reviewer as a file to Read in the task scaffold, not as\na SKILL_HINTS entry).",
+          "hash": "cb30b45201933e892d49a1463820bc467c7793594deb2aea9285087b71ca4cda",
+          "files": [
+            "plugins/cc10x/skills/qa-strategy/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/qa-strategy/SKILL.md": "d792253a7b4c1ca5cb1ccccac13a6e8d3b07f1bc"
+          }
+        },
+        "skill:plugins/cc10x/skills/research": {
+          "key": "skill:plugins/cc10x/skills/research",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/research",
+          "name": "research",
+          "description": "Use when research files (web or GitHub findings) are available and must be synthesized into a recommendation. Synthesis guidance only; it does not execute research.",
+          "hash": "6dba24c44e30553a417485d6d746accac7b9828815d65a343600e3a6e48d372b",
+          "files": [
+            "plugins/cc10x/skills/research/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/research/SKILL.md": "1de788dd70da50781966eb4c3e170aaf44703e80"
+          }
+        },
+        "skill:plugins/cc10x/skills/resolving-merge-conflicts": {
+          "key": "skill:plugins/cc10x/skills/resolving-merge-conflicts",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/resolving-merge-conflicts",
+          "name": "resolving-merge-conflicts",
+          "description": "Use when a git merge or rebase reports conflicts and the operation is in progress.",
+          "hash": "b77f438970e7c6fe4cf285d7cd325b1a05749687815d483e0ff9971ad9468dce",
+          "files": [
+            "plugins/cc10x/skills/resolving-merge-conflicts/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/resolving-merge-conflicts/SKILL.md": "18e42da33ebf31f1451bff99cda847fd017ea14c"
+          }
+        },
+        "skill:plugins/cc10x/skills/update": {
+          "key": "skill:plugins/cc10x/skills/update",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/update",
+          "name": "update",
+          "description": "Safe cc10x upgrade through the Claude Code plugin CLI.\nLists every installed scope, refreshes the marketplace, updates each scope,\nand optionally carries local patches over to the new install.\n\nUse this skill when: updating cc10x, upgrading, pulling latest cc10x,\nsyncing plugin, refreshing cache, or checking for new versions.\n\nTriggers: update cc10x, upgrade cc10x, pull cc10x, sync plugin, refresh cc10x,\ncheck for updates, new version, update plugin, upgrade plugin.",
+          "hash": "ae92597f5beb5f5fbd1d3678cfc0d245e874b864a2d6275b5b365bcbfe8cfe7b",
+          "files": [
+            "plugins/cc10x/skills/update/SKILL.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/update/SKILL.md": "716dcbd2a2292414d49c77819b888b2d84d50935"
+          }
+        },
+        "skill:plugins/cc10x/skills/verification": {
+          "key": "skill:plugins/cc10x/skills/verification",
+          "type": "skill",
+          "path": "plugins/cc10x/skills/verification",
+          "name": "verification",
+          "description": "Use when judging whether a task reached its goal, not just finished: the gate function,\nself-critique gate, validation levels, evidence array protocol, and goal-backward lens.\nTask completion is not goal achievement.",
+          "hash": "6bb769330569aa48ff507aeaf469730ce48601fd99a7d36b4d9601c9051d2b24",
+          "files": [
+            "plugins/cc10x/skills/verification/SKILL.md",
+            "plugins/cc10x/skills/verification/evals/README.md",
+            "plugins/cc10x/skills/verification/evals/eval-01-should-pass-without-running.md",
+            "plugins/cc10x/skills/verification/evals/eval-02-trust-agent-success-report.md",
+            "plugins/cc10x/skills/verification/evals/eval-03-partial-evidence-extrapolation.md",
+            "plugins/cc10x/skills/verification/references/live-production-testing.md"
+          ],
+          "fileShas": {
+            "plugins/cc10x/skills/verification/SKILL.md": "3aa1b884d0cad20ecd7712faf5261f18fa23ec8e",
+            "plugins/cc10x/skills/verification/evals/README.md": "57cd2253414522dc8bc73db28e19b729ee1f45fd",
+            "plugins/cc10x/skills/verification/evals/eval-01-should-pass-without-running.md": "f2e73049ce50ec080b224814aa45658bebd13edb",
+            "plugins/cc10x/skills/verification/evals/eval-02-trust-agent-success-report.md": "1e2dfb07a3ecec38f721bdfc5b2c3f2a436b2073",
+            "plugins/cc10x/skills/verification/evals/eval-03-partial-evidence-extrapolation.md": "b36e384511f6dbbcfa8a5d32e757ac02acf67beb",
+            "plugins/cc10x/skills/verification/references/live-production-testing.md": "7242bc0bee50f63130618522e78ec0f922a1c091"
+          }
+        }
+      }
+    }
+  }
+}
