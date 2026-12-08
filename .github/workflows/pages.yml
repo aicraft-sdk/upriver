@@ -1,0 +1,49 @@
+name: upriver dashboard
+
+# Publishes the tracking dashboard to GitHub Pages after every scan and whenever the
+# dashboard, config or code changes on main. One-time setup: Settings → Pages → Source: GitHub Actions.
+on:
+  workflow_run:
+    workflows: ["upriver daily scan"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["dashboard/**", "src/**", "upriver.yml", "state/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # After a scan, publish even when it failed partway: the last good state is still worth showing.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # pick up the state commit the scan just pushed
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node src/cli.ts dashboard --out site/index.html --repo "$GITHUB_REPOSITORY" --workflow upriver.yml --branch main
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -4,6 +4,7 @@ import { detectChanges } from "./detect.ts";
 import { buildDigest } from "./digest.ts";
 import { discoverResources } from "./discover.ts";
 import * as git from "./git.ts";
+import { lineageStatus, type LineageStatus } from "./history.ts";
 import { DEFAULT_MODEL, summariesEnabled, summarizeChange } from "./summarize.ts";
 import type { ChangeEvent, Config, Digest, LineageLink, SourceConfig, SourceSnapshot, State } from "./types.ts";
 
@@ -19,6 +20,8 @@ export interface ScanResult {
   state: State;
   digest: Digest;
   errors: { sourceId: string; error: string }[];
+  /** Each lineage link checked against the upstream's current commit. */
+  lineage: LineageStatus[];
 }
 
 async function fetchReleases(repo: string, token?: string): Promise<SourceSnapshot["releases"]> {
@@ -136,5 +139,6 @@ export async function runScan(config: Config, state: State, opts: ScanOptions): 
     digest.markdown += `\n## Scan errors\n\n${lines}\n`;
     digest.slackText += `\n*Scan errors*\n${lines.replace(/^- /gm, "• ")}\n`;
   }
-  return { state: nextState, digest, errors };
+  const lineageChecked = await lineageStatus(lineage, ctx, opts.now ?? new Date());
+  return { state: nextState, digest, errors, lineage: lineageChecked };
 }

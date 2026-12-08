@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src '%APP_HASH%'; connect-src 'self' https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>upriver</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>upriver</h1>
+    <p class="muted" id="generated"></p>
+  </div>
+  <div class="sync">
+    <button id="sync" type="button" class="primary">Sync now</button>
+    <button id="token-open" type="button" class="link">Token</button>
+    <p id="sync-status" class="muted" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main>
+  <section class="tiles" id="tiles"></section>
+
+  <div class="toolbar">
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="lineage" aria-selected="true">Borrowed from</button>
+      <button type="button" role="tab" data-tab="changes" aria-selected="false">Recent changes</button>
+      <button type="button" role="tab" data-tab="sources" aria-selected="false">Sources</button>
+    </nav>
+    <input id="filter" type="search" placeholder="Filter…" aria-label="Filter">
+  </div>
+
+  <section id="tab-lineage" class="panel">
+    <p class="muted">Each craftflow piece you adapted, the upstream it came from, and whether that upstream changed since the commit you adopted.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Your resource</th><th>Borrowed from</th><th>Adopted at</th><th>Upstream since then</th><th>Note</th></tr></thead>
+      <tbody id="lineage-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="tab-changes" class="panel" hidden>
+    <div id="changes"></div>
+  </section>
+
+  <section id="tab-sources" class="panel" hidden>
+    <div class="scroll"><table>
+      <thead><tr><th>Source</th><th>Kind</th><th>Latest release / tag</th><th>Resources</th><th>Last scanned</th><th>Commit</th></tr></thead>
+      <tbody id="source-rows"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<dialog id="token-dialog">
+  <form method="dialog" id="token-form">
+    <h2>Sync from this page</h2>
+    <p>The Sync button starts the upriver scan on GitHub. To start it from here, paste a
+      <strong>fine-grained GitHub token</strong> limited to this repository with
+      <strong>Actions: Read and write</strong>. It is stored only in this browser and sent only to api.github.com.</p>
+    <p>Without a token, Sync opens the workflow page on GitHub, where you click “Run workflow”.</p>
+    <p><a id="token-create" target="_blank" rel="noopener noreferrer">Create a token</a> · <a id="actions-link" target="_blank" rel="noopener noreferrer">Run it on GitHub instead</a></p>
+    <label for="token-input">Token</label>
+    <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <p class="muted" id="token-state"></p>
+    <div class="actions">
+      <button type="button" id="token-forget">Forget token</button>
+      <button type="button" id="token-cancel">Cancel</button>
+      <button type="button" id="token-save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script id="upriver-data" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "upriver[bot]"
           git config user.email "upriver-bot@users.noreply.github.com"
-          git add state/upriver-state.json
+          git add state/
           git diff --cached --quiet || git commit -m "chore(state): upriver scan $(date -u +%F)"
           git push
       - uses: actions/upload-artifact@v4

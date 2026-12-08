@@ -2,3 +2,4 @@ node_modules/
 .upriver-cache/
 digest.md
 .demo/
+site/

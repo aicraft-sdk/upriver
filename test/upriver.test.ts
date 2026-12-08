@@ -8,8 +8,10 @@ import { detectChanges } from "../src/detect.ts";
 import { buildDigest } from "../src/digest.ts";
 import { discoverResources, parseFrontmatter } from "../src/discover.ts";
 import { compareSemver, redact, repoUrl } from "../src/git.ts";
+import { buildDashboardData, renderDashboard } from "../src/dashboard.ts";
+import { MAX_SCANS, recordScan, type History } from "../src/history.ts";
 import { runScan } from "../src/scan.ts";
-import type { Config, SourceConfig, SourceSnapshot, State } from "../src/types.ts";
+import type { ChangeEvent, Config, SourceConfig, SourceSnapshot, State } from "../src/types.ts";
 
 const tmp = mkdtempSync(join(tmpdir(), "upriver-test-"));
 after(() => rmSync(tmp, { recursive: true, force: true }));
@@ -124,12 +126,18 @@ describe("scan end to end on local git repos", () => {
     });
     commit(upstream, "init");
     sh(upstream, "tag", "v1.0.0");
+    const adopted = sh(upstream, "rev-parse", "HEAD");
 
-    const config: Config = { sources: [{ id: "up", repo: upstream, kind: "watched" }], lineage: [{ local: "mine:skills/router", upstream: "up:skills/router" }], notify: {} };
+    const config: Config = {
+      sources: [{ id: "up", repo: upstream, kind: "watched" }],
+      lineage: [{ local: "mine:skills/router", upstream: "up:skills/router", commit: adopted }, { local: "mine:other", upstream: "up:.claude-plugin" }],
+      notify: {},
+    };
     const cacheDir = join(tmp, "cache");
     const log = () => undefined;
     const first = await runScan(config, { version: 1, sources: {} } as State, { cacheDir, log });
     assert.deepEqual(first.digest.events.map((e) => e.kind), ["first-scan"]);
+    assert.deepEqual(first.lineage.map((l) => l.changedFiles), [[], null]);
 
     write(upstream, {
       ".claude-plugin/plugin.json": JSON.stringify({ name: "up", version: "1.1.0" }),
@@ -141,5 +149,62 @@ describe("scan end to end on local git repos", () => {
     assert.deepEqual(kinds, ["changed:skill:skills/router", "version-bump:plugin:.claude-plugin/plugin.json", "version-drift:"]);
     assert.match(second.digest.markdown, /you borrowed this in `mine:skills\/router`/);
     assert.match(second.digest.markdown, /Manifest says 1\.1\.0 but latest tag is v1\.0\.0/);
+    assert.deepEqual(second.lineage[0].changedFiles, ["skills/router/SKILL.md"]);
+    assert.equal(second.lineage[0].upstreamHead, sh(upstream, "rev-parse", "HEAD"));
+    assert.equal(second.lineage[1].changedFiles, null); // no pinned commit: unknown
+  });
+});
+
+describe("history and dashboard", () => {
+  const ev = (kind: string) => ({ sourceId: "up", sourceKind: "watched", kind, summary: kind }) as ChangeEvent;
+
+  test("recordScan keeps newest first, drops baseline events and caps the length", () => {
+    let h: History = { version: 1, lineage: [], scans: [] };
+    for (let i = 0; i < MAX_SCANS + 5; i++) h = recordScan(h, { at: String(i), events: [ev("first-scan"), ev("changed")], errors: [] }, []);
+    assert.equal(h.scans.length, MAX_SCANS);
+    assert.equal(h.scans[0].at, String(MAX_SCANS + 4));
+    assert.deepEqual(h.scans[0].events.map((e) => e.kind), ["changed"]);
+  });
+
+  const state: State = {
+    version: 1,
+    sources: {
+      mine: { ...snap({ "skill:s/x": res("skill:s/x", "s/x", "1") }), sourceId: "mine", repo: "o/mine" },
+      up: { ...snap({ "skill:a:b": res("skill:a:b", "a:b", "1"), "skill:s/y": res("skill:s/y", "s/y", "1") }), sourceId: "up", repo: "o/up", commit: "head" },
+    },
+  };
+  const config: Config = {
+    sources: [{ id: "mine", repo: "o/mine", kind: "owned" }, { id: "up", repo: "o/up", kind: "watched" }],
+    lineage: [],
+    notify: {},
+  };
+  const opts = { repo: "o/upriver", workflowFile: "upriver.yml", branch: "main", generatedAt: "2026-12-08T00:00:00Z" };
+
+  test("lineage status: changed first, paths with colons, missing upstreams", () => {
+    const history: History = {
+      version: 1,
+      scans: [{ at: "t", events: [], errors: [{ sourceId: "up", error: "boom" }] }],
+      lineage: [
+        { local: "mine:s/x", upstream: "up:s/y", commit: "old", upstreamHead: "head", checkedAt: "t", changedFiles: [] },
+        { local: "mine:s/x", upstream: "up:a:b", commit: "old", upstreamHead: "head", checkedAt: "t", changedFiles: ["a:b/SKILL.md"] },
+        { local: "mine:s/x", upstream: "up:gone", checkedAt: "t", changedFiles: null },
+      ],
+    };
+    const d = buildDashboardData(config, state, history, opts);
+    assert.deepEqual(d.lineage.map((l) => l.status), ["changed", "missing", "in-sync"]);
+    assert.equal(d.lineage[0].upstreamName, "a:b");
+    assert.equal(d.lineage[0].compareUrl, "https://github.com/o/up/compare/old...head");
+    assert.equal(d.sources[1].error, "boom");
+    assert.equal(d.sources[0].url, "https://github.com/o/mine");
+  });
+
+  test("renderDashboard embeds data that cannot break out of its script tag", () => {
+    const evil: History = { version: 1, lineage: [], scans: [{ at: "t", events: [{ ...ev("changed"), summary: "</script><script>alert(1)</script>" }], errors: [] }] };
+    const html = renderDashboard(buildDashboardData(config, state, evil, opts));
+    assert.equal(html.split("</script>").length - 1, 2); // only the data block and the app script close
+    assert.match(html, /script-src 'sha256-[A-Za-z0-9+/=]+'/);
+    assert.doesNotMatch(html, /\/\*(STYLE|DATA|APP)\*\/|%APP_HASH%/);
+    const data = JSON.parse(html.match(/<script id="upriver-data" type="application\/json">(.*?)<\/script>/s)![1]);
+    assert.equal(data.scans[0].events[0].summary, "</script><script>alert(1)</script>");
   });
 });
