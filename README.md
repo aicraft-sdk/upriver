@@ -51,6 +51,16 @@ The first scan records a baseline; later scans report differences against `state
 | `SLACK_WEBHOOK_URL` | Also post the digest to a Slack channel (incoming webhook). |
 | `ANTHROPIC_API_KEY` | AI summaries of each change. |
 
+## Dashboard
+
+A static page shows what upriver tracks: **Borrowed from** (each resource you adapted, its upstream, the commit you adopted, and which upstream files changed since then, with a GitHub compare link), **Recent changes** (the last 30 scans) and **Sources** (latest release or tag, resource counts, scan errors).
+
+- `.github/workflows/pages.yml` rebuilds it after every scan and publishes it to GitHub Pages. One-time setup: *Settings → Pages → Source: GitHub Actions*.
+- Locally: `node src/cli.ts dashboard` writes `site/index.html` (one self-contained file, open it directly).
+- Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
+
+**Sync now** starts the scan workflow. Without a token it opens the workflow on GitHub, where you click *Run workflow*. To start it from the page, click *Token* and paste a fine-grained token scoped to this repository with *Actions: Read and write* only. It stays in that browser's localStorage and is only sent to api.github.com; the page then follows the run and reloads when the new dashboard is published (about 2 to 3 minutes). The page has no third-party code and a Content-Security-Policy that only allows its own script, so nothing else on it can read the token.
+
 ## Configure
 
 See `upriver.yml`. Find resource paths for lineage with `node src/cli.ts list`.
@@ -75,7 +85,9 @@ See `upriver.yml`. Find resource paths for lineage with `node src/cli.ts list`.
 ## Layout
 
 ```
-src/cli.ts        CLI (scan, list)
+src/cli.ts        CLI (scan, list, dashboard)
+src/history.ts    scan history and lineage drift (state/upriver-history.json)
+src/dashboard.ts  dashboard data model and page build (page in dashboard/)
 src/scan.ts       one scan: snapshot sources, detect, summarize, build digest
 src/git.ts        git CLI wrapper (shallow fetch, ls-tree, tags, diff)
 src/discover.ts   resource discovery and hashing
