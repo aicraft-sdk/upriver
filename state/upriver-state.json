@@ -4,9 +4,10 @@
     "craftflow": {
       "sourceId": "craftflow",
       "repo": "aicraft-sdk/craftflow",
-      "commit": "a64af53424287d6727da3a68c10f3bd417504d17",
-      "scannedAt": "2026-12-07T07:00:45.219Z",
+      "commit": "2d85e6d973260abb18fbee46fdbdfb0031b582c3",
+      "scannedAt": "2026-12-08T17:29:11.437Z",
       "tags": [
+        "v1.51.1",
         "v1.51.0",
         "v1.50.0",
         "v1.49.0",
@@ -75,6 +76,12 @@
         "v1.1.0"
       ],
       "releases": [
+        {
+          "tag": "v1.51.1",
+          "name": "v1.51.1",
+          "publishedAt": "2026-12-08T13:10:35Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.51.1"
+        },
         {
           "tag": "v1.51.0",
           "name": "v1.51.0",
@@ -188,12 +195,6 @@
           "name": "v1.36.0",
           "publishedAt": "2026-11-06T12:33:33Z",
           "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.36.0"
-        },
-        {
-          "tag": "v1.35.0",
-          "name": "v1.35.0",
-          "publishedAt": "2026-11-05T23:49:06Z",
-          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.35.0"
         }
       ],
       "resources": {
@@ -217,12 +218,12 @@
           "path": "plugins/craftflow/agents/bug-investigator.md",
           "name": "bug-investigator",
           "description": "Investigate bugs, failing tests, and broken behavior when root cause must be proven before code is changed.",
-          "hash": "0cfc3ef1bb71011f4e9e472bd038442a7ec6e813943764fd051ec310b09a8371",
+          "hash": "f7cce374ac25554c86f37579223ffa0b427de70b2cd291a447b2b46048dbf4f2",
           "files": [
             "plugins/craftflow/agents/bug-investigator.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/bug-investigator.md": "f66c73a7bdd542f29dfd7ea2668e01af23340732"
+            "plugins/craftflow/agents/bug-investigator.md": "3043fb2270b953dc5e5708ff4c50a3f2eae6af65"
           }
         },
         "agent:plugins/craftflow/agents/code-reviewer.md": {
@@ -245,12 +246,12 @@
           "path": "plugins/craftflow/agents/component-builder.md",
           "name": "component-builder",
           "description": "Execute the current approved build phase with TDD when implementation work is ready to be carried out.",
-          "hash": "49b2d439dfddbe842e1aeec41ece436a1bb58847ce524905a22d64dc76955758",
+          "hash": "b245879956eb580580dcdf212e9852a5c64fd25303c3424f77d9075bed9474cd",
           "files": [
             "plugins/craftflow/agents/component-builder.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/component-builder.md": "404b208ca65fe72e8b6998f50d09004527e8f2fe"
+            "plugins/craftflow/agents/component-builder.md": "55618e9576c3f0c4268c96d23d38d2b3cc5096a2"
           }
         },
         "agent:plugins/craftflow/agents/doc-syncer.md": {
@@ -301,12 +302,12 @@
           "path": "plugins/craftflow/agents/integration-verifier.md",
           "name": "integration-verifier",
           "description": "Verify built or fixed work end-to-end before any pass, completion, or workflow-advance claim, and classify proof work for latency telemetry.",
-          "hash": "8bf74a5a6205ade0b2e41aaad8d8e02ee55b5cc3c7afa695decbaa52b544ed0d",
+          "hash": "f7c3e24c52021f707968872556bf4add50624e5a61b52067e59490ffb8eecbb6",
           "files": [
             "plugins/craftflow/agents/integration-verifier.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/integration-verifier.md": "3d85323af925f6cf5912b8d894457634817d1e24"
+            "plugins/craftflow/agents/integration-verifier.md": "f7971e437bf1c388d51edab4a202553d4052db27"
           }
         },
         "agent:plugins/craftflow/agents/learn-distiller.md": {
@@ -522,14 +523,14 @@
           "type": "marketplace",
           "path": ".claude-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.51.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.51.0",
-          "hash": "f43cf390fe527ef1576ed10302ff4cba3547e303f78232096109a94777a28112",
+          "description": "craftflow v1.51.1 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.51.1",
+          "hash": "e2ccc574029d5e97b4b2e7b3381533f38bb13aefc8a1c081edd1fc7b7b3e0167",
           "files": [
             ".claude-plugin/marketplace.json"
           ],
           "fileShas": {
-            ".claude-plugin/marketplace.json": "c7e2d90ec8983a5087db85eebec17c3827e13870"
+            ".claude-plugin/marketplace.json": "8b0b0b819fc6cc836afc4076b5bc202c5b40d4f2"
           }
         },
         "marketplace:plugins/craftflow/.claude-plugin/marketplace.json": {
@@ -551,14 +552,14 @@
           "type": "marketplace",
           "path": "plugins/craftflow/.cursor-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.51.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.51.0",
-          "hash": "fc02d76f7d32e65f5bd642eb13a0e954a77dc5bfe297aaffea8a73c00789018d",
+          "description": "craftflow v1.51.1 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.51.1",
+          "hash": "f8c5592997a1879fb9445e75038cefbf5a29508eeb3d9e709c0e18d931c7c2a6",
           "files": [
             "plugins/craftflow/.cursor-plugin/marketplace.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/marketplace.json": "9ab2a2ac1f2dae197d13e4640c3b8ee1dae73dbe"
+            "plugins/craftflow/.cursor-plugin/marketplace.json": "91f659a0e4b696bc4146699dab760de03e4706f2"
           }
         },
         "plugin:plugins/craftflow/.claude-plugin/plugin.json": {
@@ -567,13 +568,13 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.51.0",
-          "hash": "57a9961426a303f3d76d66c567c85464bff95ae2bdc0e6024fdea4059454a101",
+          "version": "1.51.1",
+          "hash": "3021e4e368810b0eabd7cfec09d98992aeaf79c951ed74a139a8ebc566d1f13c",
           "files": [
             "plugins/craftflow/.claude-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.claude-plugin/plugin.json": "b473b7567d22c0f5be37936549bcbb3d5d707ed9"
+            "plugins/craftflow/.claude-plugin/plugin.json": "615e92022ffba94b98f867cd6042307305f02754"
           }
         },
         "plugin:plugins/craftflow/.cursor-plugin/plugin.json": {
@@ -582,13 +583,13 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.51.0",
-          "hash": "23355d543649046f44b4feecefa432709cd7193b7236a2338da31be0e642e3b0",
+          "version": "1.51.1",
+          "hash": "d80f662bf8954e78e79cfa50b067fe695a9fb436447f298c439cb49336c48be3",
           "files": [
             "plugins/craftflow/.cursor-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/plugin.json": "f895635dc9afb37f7f4b5a55198246668b647978"
+            "plugins/craftflow/.cursor-plugin/plugin.json": "d18720ae148f53c55cdfbb5d2976f2e753bf0dd0"
           }
         },
         "skill:plugins/craftflow/skills/agent-native-repo": {
@@ -1017,12 +1018,12 @@
           "path": "plugins/craftflow/skills/finishing-a-development-branch",
           "name": "finishing-a-development-branch",
           "description": "Use when implementation is complete and tests pass, to choose how to integrate the work: merge, PR or cleanup.",
-          "hash": "41a651ad2d8c944263b44d8729de76644b710ffe7e660895d0178d492e0a6cd6",
+          "hash": "f4cb881011080060d693944944bf29d4b09b3c89a1c5a9df26069362a0573782",
           "files": [
             "plugins/craftflow/skills/finishing-a-development-branch/SKILL.md"
           ],
           "fileShas": {
-            "plugins/craftflow/skills/finishing-a-development-branch/SKILL.md": "c56733b42512b6755a847df11911487599c5676f"
+            "plugins/craftflow/skills/finishing-a-development-branch/SKILL.md": "4ee95b20d221ffa054ae044f0a821da3ccd00699"
           }
         },
         "skill:plugins/craftflow/skills/frontend-design-critique": {
@@ -1415,7 +1416,7 @@
       "sourceId": "cc10x",
       "repo": "romiluz13/cc10x",
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "scannedAt": "2026-12-07T07:00:46.434Z",
+      "scannedAt": "2026-12-08T17:29:12.296Z",
       "tags": [
         "v12.10.0",
         "v12.9.1",
@@ -2197,6 +2198,1108 @@
             "plugins/cc10x/skills/verification/evals/eval-02-trust-agent-success-report.md": "1e2dfb07a3ecec38f721bdfc5b2c3f2a436b2073",
             "plugins/cc10x/skills/verification/evals/eval-03-partial-evidence-extrapolation.md": "b36e384511f6dbbcfa8a5d32e757ac02acf67beb",
             "plugins/cc10x/skills/verification/references/live-production-testing.md": "7242bc0bee50f63130618522e78ec0f922a1c091"
+          }
+        }
+      }
+    },
+    "caldoai-skills": {
+      "sourceId": "caldoai-skills",
+      "repo": "caldoai/skills",
+      "commit": "d5b68dace378219890d821adb3685538e2c69b04",
+      "scannedAt": "2026-12-08T17:29:12.735Z",
+      "tags": [],
+      "releases": [],
+      "resources": {
+        "marketplace:.claude-plugin/marketplace.json": {
+          "key": "marketplace:.claude-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": ".claude-plugin/marketplace.json",
+          "name": "caldo-skills",
+          "description": "Claude Code skills from Caldo",
+          "hash": "7568044f2f7bc41e010a47f7223687b1919f577b98c8c465b837d067a03e9ce8",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/marketplace.json": "569b6db262c03010465c1c3952fc9c5e2b82d11a"
+          }
+        },
+        "skill:skills/prune-tests": {
+          "key": "skill:skills/prune-tests",
+          "type": "skill",
+          "path": "skills/prune-tests",
+          "name": "prune-tests",
+          "description": "Prune tests that guard no behavior.",
+          "hash": "e837b67eec770b9cf2754b7070d20fba5475cdb2b5747f5833f02c29af94ef47",
+          "files": [
+            "skills/prune-tests/SKILL.md"
+          ],
+          "fileShas": {
+            "skills/prune-tests/SKILL.md": "d9140ca5d6ddec066dcaa389af7c78af52408941"
+          }
+        },
+        "skill:skills/untangle-codebase": {
+          "key": "skill:skills/untangle-codebase",
+          "type": "skill",
+          "path": "skills/untangle-codebase",
+          "name": "untangle-codebase",
+          "description": "Untangle a whole codebase in one pass, so agents working in it read less per change, break less without noticing, and debug faster.",
+          "hash": "afeec34f52524f8f356b4c45f83fe3ffae65f9522794fac845526819a463457c",
+          "files": [
+            "skills/untangle-codebase/SKILL.md"
+          ],
+          "fileShas": {
+            "skills/untangle-codebase/SKILL.md": "102ff57803e504876f6eb9b412e4eb0f6c576350"
+          }
+        }
+      }
+    },
+    "testectomy": {
+      "sourceId": "testectomy",
+      "repo": "felipebasurto/testectomy",
+      "commit": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
+      "scannedAt": "2026-12-08T17:29:13.749Z",
+      "tags": [
+        "v1.4.1"
+      ],
+      "releases": [
+        {
+          "tag": "v1.4.1",
+          "name": "v1.4.1",
+          "publishedAt": "2026-11-25T10:29:56Z",
+          "url": "https://github.com/felipebasurto/testectomy/releases/tag/v1.4.1"
+        }
+      ],
+      "resources": {
+        "marketplace:.claude-plugin/marketplace.json": {
+          "key": "marketplace:.claude-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": ".claude-plugin/marketplace.json",
+          "name": "testectomy",
+          "description": "One skill for tests: gate new ones, cut the rest down to what matters",
+          "hash": "7bcb1f3efc5f25234a6e9219978b8a75be1b28a130fbff5b1dec5b6d7fd2dc97",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/marketplace.json": "d69ae6b21da30d1c2e96ef2e3ee6bc6480e846a1"
+          }
+        },
+        "plugin:.claude-plugin/plugin.json": {
+          "key": "plugin:.claude-plugin/plugin.json",
+          "type": "plugin",
+          "path": "",
+          "name": "testectomy",
+          "description": "One skill for tests. Gates every new test at write time, and on request cuts a suite down to the tests that matter: intent moves into SPEC.md files, only boundary, money, concurrency, parser, regression and public-contract tests survive, test-only production seams go, and bugs the green suite was hiding get reported.",
+          "version": "1.4.1",
+          "hash": "ba076f023217ea0b970dfb16dd8986b9be3cb5f39e6f2822c4516faa7cd32c8a",
+          "files": [
+            ".claude-plugin/plugin.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/plugin.json": "1df860aead5ade4a9707c9b1e01bb19ff922f59b"
+          }
+        },
+        "plugin:.cursor-plugin/plugin.json": {
+          "key": "plugin:.cursor-plugin/plugin.json",
+          "type": "plugin",
+          "path": "",
+          "name": "testectomy",
+          "description": "One skill for tests. Gates every new test at write time, and on request cuts a suite down to the tests that matter: intent moves into SPEC.md files, only boundary, money, concurrency, parser, regression and public-contract tests survive, test-only production seams go, and bugs the green suite was hiding get reported.",
+          "version": "1.4.1",
+          "hash": "449f808cee4342fed9ea743c1be6dcd6f29811639418a0998e1aaef2e33f45a5",
+          "files": [
+            ".cursor-plugin/plugin.json"
+          ],
+          "fileShas": {
+            ".cursor-plugin/plugin.json": "5f140beb3b8a2807949b7098509812db6e5b8e8c"
+          }
+        },
+        "skill:skills/testectomy": {
+          "key": "skill:skills/testectomy",
+          "type": "skill",
+          "path": "skills/testectomy",
+          "name": "testectomy",
+          "description": "One skill for tests. Gates every new or changed test at write time, and on request cuts a test suite down to the tests that matter: writes Markdown spec files (SPEC.md) with the intent, keeps only tests a reader cannot replace (external boundaries, money, security, concurrency, parsers, real regressions, public contracts), converts brittle assertions to expect tests, deletes tests that re-encode the implementation along with the test-only production seams they keep alive, and reports bugs the green suite was hiding. Use when writing, changing, reviewing or deleting tests, and when the user asks for a test audit, test cleanup, test pruning, spec tests, Markdown specs, a subsystem test campaign, or to reduce test time and token cost.",
+          "version": "1.4.1",
+          "hash": "4b062c8ff3a88f8af92f13b44c3b8258c7fdd9a55b81b9329cc3f0c9f1f13256",
+          "files": [
+            "skills/testectomy/CAMPAIGN.md",
+            "skills/testectomy/SKILL.md",
+            "skills/testectomy/agents/openai.yaml",
+            "skills/testectomy/expect-tests.md",
+            "skills/testectomy/spec-format.md"
+          ],
+          "fileShas": {
+            "skills/testectomy/CAMPAIGN.md": "a93358195a7b79bb16665d039fe607e0babed1ee",
+            "skills/testectomy/SKILL.md": "9d0e323ec0cbae1cbd638cf6bee466de6e6185e1",
+            "skills/testectomy/agents/openai.yaml": "8630db1e966ea87657e12e5ade17846bff08387b",
+            "skills/testectomy/expect-tests.md": "e462f7b1749391cf0a6c2835cf12d429726950ea",
+            "skills/testectomy/spec-format.md": "93c767b90501137a7af6b0fc449fb0d72f4266d0"
+          }
+        }
+      }
+    },
+    "mattpocock-skills": {
+      "sourceId": "mattpocock-skills",
+      "repo": "mattpocock/skills",
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "scannedAt": "2026-12-08T17:29:14.486Z",
+      "tags": [
+        "v1.3.2",
+        "v1.3.1",
+        "v1.3.0",
+        "v1.2.3",
+        "v1.2.2",
+        "v1.2.0",
+        "v1.1.0",
+        "v1.0.1",
+        "v1.0.0",
+        "mattpocock-skills@1.0.0"
+      ],
+      "releases": [
+        {
+          "tag": "v1.3.2",
+          "name": "v1.3.2",
+          "publishedAt": "2026-10-29T10:27:41Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.3.2"
+        },
+        {
+          "tag": "v1.3.1",
+          "name": "v1.3.1",
+          "publishedAt": "2026-10-04T12:48:18Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.3.1"
+        },
+        {
+          "tag": "v1.3.0",
+          "name": "v1.3.0",
+          "publishedAt": "2026-10-04T12:47:22Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.3.0"
+        },
+        {
+          "tag": "v1.2.3",
+          "name": "v1.2.3",
+          "publishedAt": "2026-08-06T14:05:28Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.2.3"
+        },
+        {
+          "tag": "v1.2.2",
+          "name": "v1.2.2",
+          "publishedAt": "2026-08-05T18:10:19Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.2.2"
+        },
+        {
+          "tag": "v1.2.0",
+          "name": "v1.2.0",
+          "publishedAt": "2026-08-05T12:37:40Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.2.0"
+        },
+        {
+          "tag": "v1.1.0",
+          "name": "v1.1.0",
+          "publishedAt": "2026-07-08T13:20:57Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.1.0"
+        },
+        {
+          "tag": "v1.0.1",
+          "name": "v1.0.1",
+          "publishedAt": "2026-06-17T22:07:52Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.0.1"
+        },
+        {
+          "tag": "v1.0.0",
+          "name": "v1.0.0",
+          "publishedAt": "2026-06-17T14:46:57Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/v1.0.0"
+        },
+        {
+          "tag": "mattpocock-skills@1.0.0",
+          "name": "mattpocock-skills@1.0.0",
+          "publishedAt": "2026-06-17T14:45:43Z",
+          "url": "https://github.com/mattpocock/skills/releases/tag/mattpocock-skills%401.0.0"
+        }
+      ],
+      "resources": {
+        "agent:docs/agents/triage-labels.md": {
+          "key": "agent:docs/agents/triage-labels.md",
+          "type": "agent",
+          "path": "docs/agents/triage-labels.md",
+          "name": "triage-labels",
+          "hash": "5c974309ef21e30ce3cfaf72a8c528fb006e154f174d1bb06effb24bab7c3198",
+          "files": [
+            "docs/agents/triage-labels.md"
+          ],
+          "fileShas": {
+            "docs/agents/triage-labels.md": "6f223d54f1e1a07056ddf09972a0704c6256d913"
+          }
+        },
+        "marketplace:.claude-plugin/marketplace.json": {
+          "key": "marketplace:.claude-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": ".claude-plugin/marketplace.json",
+          "name": "mattpocock",
+          "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+          "hash": "237ef28ed3d17fe8f73d00cd634fe0e108a23c291982246eb5c19ad5f413267b",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/marketplace.json": "5f8e23803955bbf6dbc7d302b34d212047942754"
+          }
+        },
+        "plugin:.claude-plugin/plugin.json": {
+          "key": "plugin:.claude-plugin/plugin.json",
+          "type": "plugin",
+          "path": "",
+          "name": "mattpocock-skills",
+          "description": "Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.",
+          "version": "1.3.2",
+          "hash": "bb77e18d5ce91ad3ec86b35463c8c13f3e368ab354f9e94404d6cc072b22cf60",
+          "files": [
+            ".claude-plugin/plugin.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/plugin.json": "c4d506e7313e47a225263f8ea882f83b3dff1bf9"
+          }
+        },
+        "skill:skills/engineering/ask-matt": {
+          "key": "skill:skills/engineering/ask-matt",
+          "type": "skill",
+          "path": "skills/engineering/ask-matt",
+          "name": "ask-matt",
+          "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+          "hash": "2fa290d935cb902aecd07e82be05149a45d4eba80efdc2f50f6308e321873172",
+          "files": [
+            "skills/engineering/ask-matt/PHASE-BOUNDARIES.md",
+            "skills/engineering/ask-matt/SKILL.md",
+            "skills/engineering/ask-matt/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/ask-matt/PHASE-BOUNDARIES.md": "fb58ef9febcfd558cdb4517e370f19034869ba26",
+            "skills/engineering/ask-matt/SKILL.md": "8d6256be93d5ab480a61351c63ea23d3261dfd8a",
+            "skills/engineering/ask-matt/agents/openai.yaml": "5c60d51b5b1248d7210bff8c6b42a5a06524b8a4"
+          }
+        },
+        "skill:skills/engineering/code-review": {
+          "key": "skill:skills/engineering/code-review",
+          "type": "skill",
+          "path": "skills/engineering/code-review",
+          "name": "code-review",
+          "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\".",
+          "hash": "85a5a82615c923a47c5a41e37786f5f308d281bac6648fee80c0cce77217b114",
+          "files": [
+            "skills/engineering/code-review/SKILL.md",
+            "skills/engineering/code-review/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/code-review/SKILL.md": "6a5906e2d1592602aee7f72e4d36f9f52e5ad6d0",
+            "skills/engineering/code-review/agents/openai.yaml": "9076774ba327f49068db9273feceda03bfe940fa"
+          }
+        },
+        "skill:skills/engineering/codebase-design": {
+          "key": "skill:skills/engineering/codebase-design",
+          "type": "skill",
+          "path": "skills/engineering/codebase-design",
+          "name": "codebase-design",
+          "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+          "hash": "aa95fc108b41a5fad68c4ff4d6fe629677485616c3b50cfbaec30e50fa006f2f",
+          "files": [
+            "skills/engineering/codebase-design/DEEPENING.md",
+            "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+            "skills/engineering/codebase-design/SKILL.md",
+            "skills/engineering/codebase-design/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/codebase-design/DEEPENING.md": "cd94075cfd754d147555c5d747a16431ed4c7dd8",
+            "skills/engineering/codebase-design/DESIGN-IT-TWICE.md": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac",
+            "skills/engineering/codebase-design/SKILL.md": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+            "skills/engineering/codebase-design/agents/openai.yaml": "3180715edb37f6e96bec42f92f00169faa8886ef"
+          }
+        },
+        "skill:skills/engineering/diagnosing-bugs": {
+          "key": "skill:skills/engineering/diagnosing-bugs",
+          "type": "skill",
+          "path": "skills/engineering/diagnosing-bugs",
+          "name": "diagnosing-bugs",
+          "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+          "hash": "5e1423c424254887e35129cd30e89afc8885ec9cbf9f92d5df18c4a472a2e136",
+          "files": [
+            "skills/engineering/diagnosing-bugs/SKILL.md",
+            "skills/engineering/diagnosing-bugs/agents/openai.yaml",
+            "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
+          ],
+          "fileShas": {
+            "skills/engineering/diagnosing-bugs/SKILL.md": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+            "skills/engineering/diagnosing-bugs/agents/openai.yaml": "a13a755a77634ce61a649a3a0d905a66d3865b35",
+            "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh": "243198464a8401a7ba1d63b3708fa43c3d067665"
+          }
+        },
+        "skill:skills/engineering/domain-modeling": {
+          "key": "skill:skills/engineering/domain-modeling",
+          "type": "skill",
+          "path": "skills/engineering/domain-modeling",
+          "name": "domain-modeling",
+          "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+          "hash": "0f88f26096222b14060def0a4146ead725caf6838c6f877b3905af1827a1bd6f",
+          "files": [
+            "skills/engineering/domain-modeling/ADR-FORMAT.md",
+            "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+            "skills/engineering/domain-modeling/SKILL.md",
+            "skills/engineering/domain-modeling/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/domain-modeling/ADR-FORMAT.md": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+            "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md": "09f5f79d9f625304e51ee93a1940167a582360c1",
+            "skills/engineering/domain-modeling/SKILL.md": "310b16e0b7147a1f566921273829574c11e02b39",
+            "skills/engineering/domain-modeling/agents/openai.yaml": "7f1522d2f11506ee205275ab7c282aa52366ecf6"
+          }
+        },
+        "skill:skills/engineering/grill-with-docs": {
+          "key": "skill:skills/engineering/grill-with-docs",
+          "type": "skill",
+          "path": "skills/engineering/grill-with-docs",
+          "name": "grill-with-docs",
+          "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+          "hash": "d2f67baf787bdc419c2ce04b5a64b70304d8735e63d7a6cfab35a978c4950fa3",
+          "files": [
+            "skills/engineering/grill-with-docs/SKILL.md",
+            "skills/engineering/grill-with-docs/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/grill-with-docs/SKILL.md": "62b9efb6f991d1b229adee7506962f13ced0c499",
+            "skills/engineering/grill-with-docs/agents/openai.yaml": "5dbe2780a51be3e9b118bd7758a73e54a9384e11"
+          }
+        },
+        "skill:skills/engineering/implement": {
+          "key": "skill:skills/engineering/implement",
+          "type": "skill",
+          "path": "skills/engineering/implement",
+          "name": "implement",
+          "description": "Implement a piece of work based on a spec or set of tickets.",
+          "hash": "643c68693d1cea156bd091150431136141ca54a8fab297a9293a9d20610f4830",
+          "files": [
+            "skills/engineering/implement/SKILL.md",
+            "skills/engineering/implement/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/implement/SKILL.md": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
+            "skills/engineering/implement/agents/openai.yaml": "f8794dc153b409052a9167baf10858cf01b36175"
+          }
+        },
+        "skill:skills/engineering/implement-spec": {
+          "key": "skill:skills/engineering/implement-spec",
+          "type": "skill",
+          "path": "skills/engineering/implement-spec",
+          "name": "implement-spec",
+          "description": "Implement the result of /to-spec and /to-tickets in code.",
+          "hash": "c3303d3f805ec44255cf148f0bd699b9cd1ff2fbbf6ac9bf8e99f3a49c8aa637",
+          "files": [
+            "skills/engineering/implement-spec/SKILL.md",
+            "skills/engineering/implement-spec/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/implement-spec/SKILL.md": "df8aaa393c2e704f10fddff348fb4699d3d31887",
+            "skills/engineering/implement-spec/agents/openai.yaml": "f5e91af21e38eb1a167ea5aa93dfc7da3c4637b4"
+          }
+        },
+        "skill:skills/engineering/improve-codebase-architecture": {
+          "key": "skill:skills/engineering/improve-codebase-architecture",
+          "type": "skill",
+          "path": "skills/engineering/improve-codebase-architecture",
+          "name": "improve-codebase-architecture",
+          "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+          "hash": "38c7592e63a606522b76cd10a0775ba291231afd1d3e0343b8bde6425c11ec9d",
+          "files": [
+            "skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
+            "skills/engineering/improve-codebase-architecture/SKILL.md",
+            "skills/engineering/improve-codebase-architecture/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/improve-codebase-architecture/HTML-REPORT.md": "e39e8255b8797cf8257d014fb6658fb533f3a399",
+            "skills/engineering/improve-codebase-architecture/SKILL.md": "db3607813c0ed43f546253376f7389a091f39ca7",
+            "skills/engineering/improve-codebase-architecture/agents/openai.yaml": "706fdca096da5937fe57875a9154017d50668c42"
+          }
+        },
+        "skill:skills/engineering/pr": {
+          "key": "skill:skills/engineering/pr",
+          "type": "skill",
+          "path": "skills/engineering/pr",
+          "name": "pr",
+          "description": "Use when writing a PR body.",
+          "hash": "44f01726b85d799dc67a7c982f34ae4299d6cf464d810a69f82724a58c3e2258",
+          "files": [
+            "skills/engineering/pr/CREDITS.md",
+            "skills/engineering/pr/SKILL.md",
+            "skills/engineering/pr/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/pr/CREDITS.md": "5314bda2fa6005e264c9b5c1de7c425e719dc91f",
+            "skills/engineering/pr/SKILL.md": "84dd4fb2f068e9f6282690235d20dd505b418119",
+            "skills/engineering/pr/agents/openai.yaml": "48286f48f53b937cc19c0e39899b5f956271a98d"
+          }
+        },
+        "skill:skills/engineering/prototype": {
+          "key": "skill:skills/engineering/prototype",
+          "type": "skill",
+          "path": "skills/engineering/prototype",
+          "name": "prototype",
+          "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+          "hash": "e11bbe82c9df37f13b06a1eb594bf8977d2ee7e7cdb847ccaf37cfed05d9f754",
+          "files": [
+            "skills/engineering/prototype/LOGIC.md",
+            "skills/engineering/prototype/SKILL.md",
+            "skills/engineering/prototype/UI.md",
+            "skills/engineering/prototype/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/prototype/LOGIC.md": "32be86a0a5d9928db84b3988e55f9debe476ab40",
+            "skills/engineering/prototype/SKILL.md": "ef68f24204c3062ddf76c6450f7fa0713854f77d",
+            "skills/engineering/prototype/UI.md": "3977951663490882c2632b40695d9f59a2fe2408",
+            "skills/engineering/prototype/agents/openai.yaml": "1618b147965bc729b7bf3e8da5f130132067aadc"
+          }
+        },
+        "skill:skills/engineering/research": {
+          "key": "skill:skills/engineering/research",
+          "type": "skill",
+          "path": "skills/engineering/research",
+          "name": "research",
+          "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+          "hash": "cfa6694223756b994151dd3618200b1693a9977498050feb7d594f2e345e52dc",
+          "files": [
+            "skills/engineering/research/SKILL.md",
+            "skills/engineering/research/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/research/SKILL.md": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+            "skills/engineering/research/agents/openai.yaml": "e18b96ca0ccc1003889d5d6991386207c2454bc2"
+          }
+        },
+        "skill:skills/engineering/retro": {
+          "key": "skill:skills/engineering/retro",
+          "type": "skill",
+          "path": "skills/engineering/retro",
+          "name": "retro",
+          "description": "Conduct a retrospective on a coding session.",
+          "hash": "5eb03421cf2c5891e25799e94836db1a999c3e714304cc7ecb5c13230ea64d25",
+          "files": [
+            "skills/engineering/retro/SKILL.md",
+            "skills/engineering/retro/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/retro/SKILL.md": "9b22ff709f52cb435371bf75dfafca6fd4d1220d",
+            "skills/engineering/retro/agents/openai.yaml": "a2f0bac3f9cebf29beee2e79960cb876e0adc65d"
+          }
+        },
+        "skill:skills/engineering/setup-matt-pocock-skills": {
+          "key": "skill:skills/engineering/setup-matt-pocock-skills",
+          "type": "skill",
+          "path": "skills/engineering/setup-matt-pocock-skills",
+          "name": "setup-matt-pocock-skills",
+          "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+          "hash": "89b12b70be4b10a8879859b2c971279882c2190cc20b7306b51976464322747a",
+          "files": [
+            "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+            "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml",
+            "skills/engineering/setup-matt-pocock-skills/domain.md",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+            "skills/engineering/setup-matt-pocock-skills/triage-labels.md"
+          ],
+          "fileShas": {
+            "skills/engineering/setup-matt-pocock-skills/SKILL.md": "200b2da1d7b759971d3c2fa9a2f4aabfe671c9e0",
+            "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml": "65a0da8128c98051183235e490767a8065310868",
+            "skills/engineering/setup-matt-pocock-skills/domain.md": "4032de016c1e91119d33d477633e2b8f265f4195",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": "b23302054118ffad6000140da3980ad6c1e0c4d7",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md": "0209a19af92c9c485cf3acc3d9e253171517ea17",
+            "skills/engineering/setup-matt-pocock-skills/triage-labels.md": "5276464244857a3cc29890ff4a978a197b21f3fc"
+          }
+        },
+        "skill:skills/engineering/tdd": {
+          "key": "skill:skills/engineering/tdd",
+          "type": "skill",
+          "path": "skills/engineering/tdd",
+          "name": "tdd",
+          "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+          "hash": "cae20dcca8d5857453c202607a7ad8440b7e18806c4e7ceae5a5cf4ce0a844c0",
+          "files": [
+            "skills/engineering/tdd/SKILL.md",
+            "skills/engineering/tdd/agents/openai.yaml",
+            "skills/engineering/tdd/mocking.md",
+            "skills/engineering/tdd/tests.md"
+          ],
+          "fileShas": {
+            "skills/engineering/tdd/SKILL.md": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+            "skills/engineering/tdd/agents/openai.yaml": "651b838a7663e027b1b8884491e867f26bb9a021",
+            "skills/engineering/tdd/mocking.md": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+            "skills/engineering/tdd/tests.md": "7ab86479f925a1f9e8ba680af33cb3b12e015381"
+          }
+        },
+        "skill:skills/engineering/to-spec": {
+          "key": "skill:skills/engineering/to-spec",
+          "type": "skill",
+          "path": "skills/engineering/to-spec",
+          "name": "to-spec",
+          "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+          "hash": "98468773613a8a5a3d6bf38b65e8a07e95a78d43fbc63053f942a3e36625d2b7",
+          "files": [
+            "skills/engineering/to-spec/SKILL.md",
+            "skills/engineering/to-spec/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/to-spec/SKILL.md": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+            "skills/engineering/to-spec/agents/openai.yaml": "549e6f76f020a1b9ba65f52ccda336566ee6222a"
+          }
+        },
+        "skill:skills/engineering/to-tickets": {
+          "key": "skill:skills/engineering/to-tickets",
+          "type": "skill",
+          "path": "skills/engineering/to-tickets",
+          "name": "to-tickets",
+          "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+          "hash": "b11d7e4952a820b345b9d0daa630a8efda66a62c815523e726f70ece2058a455",
+          "files": [
+            "skills/engineering/to-tickets/SKILL.md",
+            "skills/engineering/to-tickets/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/to-tickets/SKILL.md": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+            "skills/engineering/to-tickets/agents/openai.yaml": "24605a5db64e4fc750b999aa94aea126bee814ee"
+          }
+        },
+        "skill:skills/engineering/triage": {
+          "key": "skill:skills/engineering/triage",
+          "type": "skill",
+          "path": "skills/engineering/triage",
+          "name": "triage",
+          "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+          "hash": "21be1c91da8f8bef20df39e1f38a6d5ffd05f8d8dcc6f4dcbd53ed8b571237a9",
+          "files": [
+            "skills/engineering/triage/AGENT-BRIEF.md",
+            "skills/engineering/triage/OUT-OF-SCOPE.md",
+            "skills/engineering/triage/SKILL.md",
+            "skills/engineering/triage/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/triage/AGENT-BRIEF.md": "1462fcd9e8cc21921158c296149dc05d9be39d20",
+            "skills/engineering/triage/OUT-OF-SCOPE.md": "c9fba2f77ee0619975ec8488c0d4861a0c7e3151",
+            "skills/engineering/triage/SKILL.md": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+            "skills/engineering/triage/agents/openai.yaml": "acb366cf0f2527e8925ff1223b77610ac0b1be4c"
+          }
+        },
+        "skill:skills/engineering/wayfinder": {
+          "key": "skill:skills/engineering/wayfinder",
+          "type": "skill",
+          "path": "skills/engineering/wayfinder",
+          "name": "wayfinder",
+          "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+          "hash": "03f6f7098d31519cbdb68d89e2530aaa265f9db7434d3a989a68ad5a5522a513",
+          "files": [
+            "skills/engineering/wayfinder/SKILL.md",
+            "skills/engineering/wayfinder/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/engineering/wayfinder/SKILL.md": "ae9a3a3884a978e7661e65bf3b08c30699659e27",
+            "skills/engineering/wayfinder/agents/openai.yaml": "b37544751e0570f9df8de6c02aef238de8c3e1e0"
+          }
+        },
+        "skill:skills/engineering/wizard": {
+          "key": "skill:skills/engineering/wizard",
+          "type": "skill",
+          "path": "skills/engineering/wizard",
+          "name": "wizard",
+          "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+          "hash": "5185de906655968a591ecc369c9e9c0a07dcaad188e02edfabf7bdea6423c210",
+          "files": [
+            "skills/engineering/wizard/SKILL.md",
+            "skills/engineering/wizard/agents/openai.yaml",
+            "skills/engineering/wizard/template.sh"
+          ],
+          "fileShas": {
+            "skills/engineering/wizard/SKILL.md": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+            "skills/engineering/wizard/agents/openai.yaml": "b601bdf3a321e7d32d5714681540b811287d3988",
+            "skills/engineering/wizard/template.sh": "3373dc8f7d7b178381d58ce4b2fb48f00e2ff3e0"
+          }
+        },
+        "skill:skills/in-progress/chief-of-staff": {
+          "key": "skill:skills/in-progress/chief-of-staff",
+          "type": "skill",
+          "path": "skills/in-progress/chief-of-staff",
+          "name": "chief-of-staff",
+          "description": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
+          "hash": "d141e6df27fd91780297a2b1de6806af97da2298d5650a44f4d4aa78cf69cd47",
+          "files": [
+            "skills/in-progress/chief-of-staff/SKILL.md",
+            "skills/in-progress/chief-of-staff/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/in-progress/chief-of-staff/SKILL.md": "d823bf86956c570f74545e93b77b25338b437671",
+            "skills/in-progress/chief-of-staff/agents/openai.yaml": "d9358ad457d46f6ee33d9bbc6897216a24b25d25"
+          }
+        },
+        "skill:skills/in-progress/claude-handoff": {
+          "key": "skill:skills/in-progress/claude-handoff",
+          "type": "skill",
+          "path": "skills/in-progress/claude-handoff",
+          "name": "claude-handoff",
+          "description": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
+          "hash": "039c8f7b0783f36aec38f88c041ef49558f963a97389a086c4797c5bbd65d262",
+          "files": [
+            "skills/in-progress/claude-handoff/SKILL.md",
+            "skills/in-progress/claude-handoff/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/in-progress/claude-handoff/SKILL.md": "77f82fc59c89c3a83ed5a92521dc2869f0533724",
+            "skills/in-progress/claude-handoff/agents/openai.yaml": "0a7aa5da50d0e73248fc17fb8fe82409ec071eaf"
+          }
+        },
+        "skill:skills/in-progress/loop-me": {
+          "key": "skill:skills/in-progress/loop-me",
+          "type": "skill",
+          "path": "skills/in-progress/loop-me",
+          "name": "loop-me",
+          "description": "Grill me about specs for the workflows I want to build, within this workspace.",
+          "hash": "d439c0c9a88e0f491e2e03453ced3c5ebf7f1b412988c430a1a167bcb842ceec",
+          "files": [
+            "skills/in-progress/loop-me/SKILL.md",
+            "skills/in-progress/loop-me/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/in-progress/loop-me/SKILL.md": "e58a474ca80feffdeb28842bc3bdee37da6510e7",
+            "skills/in-progress/loop-me/agents/openai.yaml": "1a4f4111192ff75b4771e8a248c603994d5eafdc"
+          }
+        },
+        "skill:skills/in-progress/perfect-docs": {
+          "key": "skill:skills/in-progress/perfect-docs",
+          "type": "skill",
+          "path": "skills/in-progress/perfect-docs",
+          "name": "perfect-docs",
+          "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding a check that keeps docs true to the code.",
+          "hash": "4f04c91572e8f6a0b5e0a5018b9b0f427018cf6e20037bdf6cf2814b0f57e5e0",
+          "files": [
+            "skills/in-progress/perfect-docs/SKILL.md",
+            "skills/in-progress/perfect-docs/agents/openai.yaml",
+            "skills/in-progress/perfect-docs/examples.md",
+            "skills/in-progress/perfect-docs/guides.md",
+            "skills/in-progress/perfect-docs/learn.md",
+            "skills/in-progress/perfect-docs/links.md",
+            "skills/in-progress/perfect-docs/reference.md",
+            "skills/in-progress/perfect-docs/style.md"
+          ],
+          "fileShas": {
+            "skills/in-progress/perfect-docs/SKILL.md": "bc7f1c6302bd847b8a98a7e2dc9096e3c36c9379",
+            "skills/in-progress/perfect-docs/agents/openai.yaml": "a6d282c293a381c3bcc7d76153775e42c784e53d",
+            "skills/in-progress/perfect-docs/examples.md": "9fe6379de61d8e1a6cc2c1a53ba1939ecdb0fea6",
+            "skills/in-progress/perfect-docs/guides.md": "e1c56debd156dca309e2c34cef256fc4597c750b",
+            "skills/in-progress/perfect-docs/learn.md": "d3a38fafeb40986f3c98579b586db42d61f4676a",
+            "skills/in-progress/perfect-docs/links.md": "0d88c1cd246bf23f0fb8f5d919332dd783ee710e",
+            "skills/in-progress/perfect-docs/reference.md": "7a09f0f040e2aa67c85d0febe49dc56e32e37a7d",
+            "skills/in-progress/perfect-docs/style.md": "30e3a5d54e03495b5384987bc910a46af8af43bb"
+          }
+        },
+        "skill:skills/in-progress/setup-ts-deep-modules": {
+          "key": "skill:skills/in-progress/setup-ts-deep-modules",
+          "type": "skill",
+          "path": "skills/in-progress/setup-ts-deep-modules",
+          "name": "setup-ts-deep-modules",
+          "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
+          "hash": "3295b21f86bb507ad1f382e044adfe2ac1d55d2f4adcb9d47e84c3ea96eef0a5",
+          "files": [
+            "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+            "skills/in-progress/setup-ts-deep-modules/agents/openai.yaml",
+            "skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs"
+          ],
+          "fileShas": {
+            "skills/in-progress/setup-ts-deep-modules/SKILL.md": "75d5b870da2d71c08e86dbf24ebb29f78ffcbd4e",
+            "skills/in-progress/setup-ts-deep-modules/agents/openai.yaml": "5d0581bdd4f9337cfb1e13feb7e1e18f43ea9db1",
+            "skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs": "6a9d9e540f5d29346ba6169eacb2185dfd39b0f4"
+          }
+        },
+        "skill:skills/in-progress/software-factory": {
+          "key": "skill:skills/in-progress/software-factory",
+          "type": "skill",
+          "path": "skills/in-progress/software-factory",
+          "name": "software-factory",
+          "description": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.",
+          "hash": "462537be0eea440e754961c41488db8c94b188987715a7b009d5ac771b95c50d",
+          "files": [
+            "skills/in-progress/software-factory/EXAMPLE-TASKS.md",
+            "skills/in-progress/software-factory/GIT-HOSTS.md",
+            "skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md",
+            "skills/in-progress/software-factory/RUNNERS.md",
+            "skills/in-progress/software-factory/SKILL.md",
+            "skills/in-progress/software-factory/TICKET-TRACKERS.md"
+          ],
+          "fileShas": {
+            "skills/in-progress/software-factory/EXAMPLE-TASKS.md": "acb0f2b72d7075be4910b27733b788229c756d55",
+            "skills/in-progress/software-factory/GIT-HOSTS.md": "2c886f0d6c0a8ed17100d1ee7f94da4a07599a18",
+            "skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md": "6eceea324a0ec64c1313020107517e3fb8af8d96",
+            "skills/in-progress/software-factory/RUNNERS.md": "18c0be3d2397d1e9cefaf92870fbe3cf905b4a68",
+            "skills/in-progress/software-factory/SKILL.md": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+            "skills/in-progress/software-factory/TICKET-TRACKERS.md": "ffae0bd22e419b89cbd2d822a7d35d1a90e14e22"
+          }
+        },
+        "skill:skills/in-progress/writing-beats": {
+          "key": "skill:skills/in-progress/writing-beats",
+          "type": "skill",
+          "path": "skills/in-progress/writing-beats",
+          "name": "writing-beats",
+          "description": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+          "hash": "bb1492b282208adc241dbad2bfc5383b014c42d45cf7797f82e72c8c3f933857",
+          "files": [
+            "skills/in-progress/writing-beats/SKILL.md",
+            "skills/in-progress/writing-beats/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/in-progress/writing-beats/SKILL.md": "3d3b25b605491adc5c62ae5423127717a94b9632",
+            "skills/in-progress/writing-beats/agents/openai.yaml": "e8eaa188d4c70b582eed2d1775fe4c4ea3562b25"
+          }
+        },
+        "skill:skills/in-progress/writing-fragments": {
+          "key": "skill:skills/in-progress/writing-fragments",
+          "type": "skill",
+          "path": "skills/in-progress/writing-fragments",
+          "name": "writing-fragments",
+          "description": "Writing, explore: mine raw fragments, no structure yet.",
+          "hash": "7ce19f5c30d69f5c224a68ee94724a295607d55321617349a9dfff2e406c322b",
+          "files": [
+            "skills/in-progress/writing-fragments/SKILL.md",
+            "skills/in-progress/writing-fragments/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/in-progress/writing-fragments/SKILL.md": "c7c889b880cf9c8d289119dea5ff240641b615ca",
+            "skills/in-progress/writing-fragments/agents/openai.yaml": "be3713e91e3ddc6c71e04e6b512b6ad6502d7cc8"
+          }
+        },
+        "skill:skills/in-progress/writing-shape": {
+          "key": "skill:skills/in-progress/writing-shape",
+          "type": "skill",
+          "path": "skills/in-progress/writing-shape",
+          "name": "writing-shape",
+          "description": "Writing, exploit: shape raw material into an article, paragraph by paragraph.",
+          "hash": "b95e73a32d3cc6507be05b3abc664e2cba6565ee4eef3cf1b7effb292ff539d4",
+          "files": [
+            "skills/in-progress/writing-shape/SKILL.md",
+            "skills/in-progress/writing-shape/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/in-progress/writing-shape/SKILL.md": "02f2866d13e72504e010f2ad3458eb9b36b876db",
+            "skills/in-progress/writing-shape/agents/openai.yaml": "87e0c736be148002f9db275258cd2f405643ad7b"
+          }
+        },
+        "skill:skills/misc/git-guardrails-claude-code": {
+          "key": "skill:skills/misc/git-guardrails-claude-code",
+          "type": "skill",
+          "path": "skills/misc/git-guardrails-claude-code",
+          "name": "git-guardrails-claude-code",
+          "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+          "hash": "57503dcebfaa1e4e6692b77516623ade00937a16737ad45cdf21f709146eff5c",
+          "files": [
+            "skills/misc/git-guardrails-claude-code/SKILL.md",
+            "skills/misc/git-guardrails-claude-code/agents/openai.yaml",
+            "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh"
+          ],
+          "fileShas": {
+            "skills/misc/git-guardrails-claude-code/SKILL.md": "58bcdd875b164093b95f436fa32a65c6cb5eb572",
+            "skills/misc/git-guardrails-claude-code/agents/openai.yaml": "3f5d756f1b9b97d94cef1473fb480ccda5fdfbc1",
+            "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh": "c40b59cb47880fc9da8fe4179bd742f51f09d17d"
+          }
+        },
+        "skill:skills/misc/migrate-to-shoehorn": {
+          "key": "skill:skills/misc/migrate-to-shoehorn",
+          "type": "skill",
+          "path": "skills/misc/migrate-to-shoehorn",
+          "name": "migrate-to-shoehorn",
+          "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+          "hash": "34db6793c4d36e9291155de157d8e85995d1373dd49e0b13780d5dfe97a986f7",
+          "files": [
+            "skills/misc/migrate-to-shoehorn/SKILL.md",
+            "skills/misc/migrate-to-shoehorn/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/misc/migrate-to-shoehorn/SKILL.md": "ae4f965e204fc93cedbc4e2c306e92829d93f800",
+            "skills/misc/migrate-to-shoehorn/agents/openai.yaml": "3bd79ee2b502075c6d1fe40e6fe98f4fe3f3c5f5"
+          }
+        },
+        "skill:skills/misc/scaffold-exercises": {
+          "key": "skill:skills/misc/scaffold-exercises",
+          "type": "skill",
+          "path": "skills/misc/scaffold-exercises",
+          "name": "scaffold-exercises",
+          "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+          "hash": "56fa9f1a1719c1604fba0ba3f591964bcaf0ed91361dcac8224939394f21e504",
+          "files": [
+            "skills/misc/scaffold-exercises/SKILL.md",
+            "skills/misc/scaffold-exercises/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/misc/scaffold-exercises/SKILL.md": "d87df28e7d8abb4e57ecc6e47d71c274d16054c7",
+            "skills/misc/scaffold-exercises/agents/openai.yaml": "963723a58973effa256cbfe0f23a7bcc03a374b8"
+          }
+        },
+        "skill:skills/misc/setup-pre-commit": {
+          "key": "skill:skills/misc/setup-pre-commit",
+          "type": "skill",
+          "path": "skills/misc/setup-pre-commit",
+          "name": "setup-pre-commit",
+          "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
+          "hash": "002c9ad4a3c0afbbb824b7565f986664c40fb1e08ba155e2165d4d326f0faf42",
+          "files": [
+            "skills/misc/setup-pre-commit/SKILL.md",
+            "skills/misc/setup-pre-commit/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/misc/setup-pre-commit/SKILL.md": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+            "skills/misc/setup-pre-commit/agents/openai.yaml": "e5a1c63df9e0703893cdad799bd5e2a6b5e6939d"
+          }
+        },
+        "skill:skills/productivity/grill-me": {
+          "key": "skill:skills/productivity/grill-me",
+          "type": "skill",
+          "path": "skills/productivity/grill-me",
+          "name": "grill-me",
+          "description": "A relentless interview to sharpen a plan or design.",
+          "hash": "f9f7ba5564355e2c73f9f705846228eb63a60fb369e985415695532511292629",
+          "files": [
+            "skills/productivity/grill-me/SKILL.md",
+            "skills/productivity/grill-me/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/productivity/grill-me/SKILL.md": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+            "skills/productivity/grill-me/agents/openai.yaml": "4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b"
+          }
+        },
+        "skill:skills/productivity/grilling": {
+          "key": "skill:skills/productivity/grilling",
+          "type": "skill",
+          "path": "skills/productivity/grilling",
+          "name": "grilling",
+          "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+          "hash": "052ccb506ed00c5ff8baab36466f1a0fd4a99188a150dafe48f3b0765ae13d22",
+          "files": [
+            "skills/productivity/grilling/SKILL.md",
+            "skills/productivity/grilling/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/productivity/grilling/SKILL.md": "692b3210bcb2cfc964038c543634898fd20fe0ae",
+            "skills/productivity/grilling/agents/openai.yaml": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39"
+          }
+        },
+        "skill:skills/productivity/handoff": {
+          "key": "skill:skills/productivity/handoff",
+          "type": "skill",
+          "path": "skills/productivity/handoff",
+          "name": "handoff",
+          "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+          "hash": "d341cf37830528b59d1fb658fc9275e5df5ad23178dcce286ecd5416210e1ee7",
+          "files": [
+            "skills/productivity/handoff/SKILL.md",
+            "skills/productivity/handoff/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/productivity/handoff/SKILL.md": "d71825f2bcfb10e2f60ef00866952c9d28213584",
+            "skills/productivity/handoff/agents/openai.yaml": "6e1d8da121beceddc2f9ec7fa8714c1d914dd11a"
+          }
+        },
+        "skill:skills/productivity/teach": {
+          "key": "skill:skills/productivity/teach",
+          "type": "skill",
+          "path": "skills/productivity/teach",
+          "name": "teach",
+          "description": "Teach the user a new skill or concept, within this workspace.",
+          "hash": "d30fa1c68ae5a21cd345b21ec71e5b44cdb0358e2534a585ac12cb576daf5009",
+          "files": [
+            "skills/productivity/teach/LEARNING-RECORD-FORMAT.md",
+            "skills/productivity/teach/MISSION-FORMAT.md",
+            "skills/productivity/teach/RESOURCES-FORMAT.md",
+            "skills/productivity/teach/SKILL.md",
+            "skills/productivity/teach/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/productivity/teach/LEARNING-RECORD-FORMAT.md": "885e6666a97caface88cba2a77769b7af19fad29",
+            "skills/productivity/teach/MISSION-FORMAT.md": "45250bb1bad70988bf381625931df64645e10246",
+            "skills/productivity/teach/RESOURCES-FORMAT.md": "18b588c8b6f96a50ae2352f264928c643d2782e4",
+            "skills/productivity/teach/SKILL.md": "493fa3bae0dada971c4dfb965790e56920b1dced",
+            "skills/productivity/teach/agents/openai.yaml": "3452a850e3b0c1f0a3d41b2bfd45164d2d38d7f6"
+          }
+        },
+        "skill:skills/productivity/to-questionnaire": {
+          "key": "skill:skills/productivity/to-questionnaire",
+          "type": "skill",
+          "path": "skills/productivity/to-questionnaire",
+          "name": "to-questionnaire",
+          "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+          "hash": "d13de3f77a78dea12b35ae349fa3644cf07ea8f853dbdbeb963ce3ea17764947",
+          "files": [
+            "skills/productivity/to-questionnaire/SKILL.md",
+            "skills/productivity/to-questionnaire/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/productivity/to-questionnaire/SKILL.md": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+            "skills/productivity/to-questionnaire/agents/openai.yaml": "a58d14765beb4acb4c9708b516310558e1308a22"
+          }
+        },
+        "skill:skills/productivity/wait-what": {
+          "key": "skill:skills/productivity/wait-what",
+          "type": "skill",
+          "path": "skills/productivity/wait-what",
+          "name": "wait-what",
+          "description": "Stop. That last message did not land: re-pitch it.",
+          "hash": "67aa4ff517b9d682b1c8cdd8868737e4a915c012a297f37151c1432b895609ac",
+          "files": [
+            "skills/productivity/wait-what/SKILL.md",
+            "skills/productivity/wait-what/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/productivity/wait-what/SKILL.md": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+            "skills/productivity/wait-what/agents/openai.yaml": "6f7a9c33f99ec4ba70d986d6fc0de06c8b811bc3"
+          }
+        },
+        "skill:skills/productivity/writing-for-agents": {
+          "key": "skill:skills/productivity/writing-for-agents",
+          "type": "skill",
+          "path": "skills/productivity/writing-for-agents",
+          "name": "writing-for-agents",
+          "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+          "hash": "ff2c6a50dba83c7335f0db2af51a2d4182a8d3c0041d8a6ec942ab60dabb1675",
+          "files": [
+            "skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
+            "skills/productivity/writing-for-agents/SKILL.md",
+            "skills/productivity/writing-for-agents/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/productivity/writing-for-agents/SKILL-MECHANICS.md": "9cdbdb22aadc438755392216e75ad9a14cc9832e",
+            "skills/productivity/writing-for-agents/SKILL.md": "a37608daf6e835e767deecfb498facecaaba82ba",
+            "skills/productivity/writing-for-agents/agents/openai.yaml": "079c933b75743dec18b5d0c01006def20b6aad26"
+          }
+        }
+      }
+    },
+    "unslop-ui": {
+      "sourceId": "unslop-ui",
+      "repo": "felipebasurto/unslop-ui",
+      "commit": "78cf65d311da128c7f0a9ea25f62731056834251",
+      "scannedAt": "2026-12-08T17:29:15.166Z",
+      "tags": [
+        "v1.0.2",
+        "v1.0.1",
+        "v1.0.0",
+        "v0.6.0",
+        "v0.5.1",
+        "v0.5.0",
+        "v0.4.0"
+      ],
+      "releases": [
+        {
+          "tag": "v1.0.2",
+          "name": "v1.0.2",
+          "publishedAt": "2026-11-25T10:30:02Z",
+          "url": "https://github.com/felipebasurto/unslop-ui/releases/tag/v1.0.2"
+        },
+        {
+          "tag": "v1.0.1",
+          "name": "v1.0.1",
+          "publishedAt": "2026-11-22T13:26:27Z",
+          "url": "https://github.com/felipebasurto/unslop-ui/releases/tag/v1.0.1"
+        },
+        {
+          "tag": "v1.0.0",
+          "name": "v1.0.0",
+          "publishedAt": "2026-11-22T12:15:36Z",
+          "url": "https://github.com/felipebasurto/unslop-ui/releases/tag/v1.0.0"
+        },
+        {
+          "tag": "v0.6.0",
+          "name": "v0.6.0",
+          "publishedAt": "2026-11-20T11:44:55Z",
+          "url": "https://github.com/felipebasurto/unslop-ui/releases/tag/v0.6.0"
+        },
+        {
+          "tag": "v0.5.1",
+          "name": "v0.5.1",
+          "publishedAt": "2026-11-17T18:44:40Z",
+          "url": "https://github.com/felipebasurto/unslop-ui/releases/tag/v0.5.1"
+        },
+        {
+          "tag": "v0.5.0",
+          "name": "v0.5.0",
+          "publishedAt": "2026-11-17T18:42:12Z",
+          "url": "https://github.com/felipebasurto/unslop-ui/releases/tag/v0.5.0"
+        },
+        {
+          "tag": "v0.4.0",
+          "name": "v0.4.0",
+          "publishedAt": "2026-11-13T22:39:09Z",
+          "url": "https://github.com/felipebasurto/unslop-ui/releases/tag/v0.4.0"
+        }
+      ],
+      "resources": {
+        "marketplace:.claude-plugin/marketplace.json": {
+          "key": "marketplace:.claude-plugin/marketplace.json",
+          "type": "marketplace",
+          "path": ".claude-plugin/marketplace.json",
+          "name": "unslop-ui",
+          "description": "Cut AI tells from interface and chart copy",
+          "hash": "c40bd0fdcd21661d8addb2f7ba7ccbcf60efd5cab8e6269b98388841b4f44243",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/marketplace.json": "f6571a16bdf40568717b7483911707bd9397f4b0"
+          }
+        },
+        "plugin:.claude-plugin/plugin.json": {
+          "key": "plugin:.claude-plugin/plugin.json",
+          "type": "plugin",
+          "path": "",
+          "name": "unslop-ui",
+          "description": "Strip AI-generated UI copy, decorative chrome and chart clutter: eyebrow labels, 01/02/03 numbering, captions explaining what is visible, decorative badges, icons and status dots, arrows and generic names on links, edge accent stripes, equal stat cards and filler words. Also fixes gradients, off-scale spacing, heavy weights and decorative motion when asked (--surface), or shows a plan first (--plan).",
+          "version": "1.0.2",
+          "hash": "cce83735e93a9b4f2b1dddaa68fb6b89ebfee67c039f8e289adffd1860a7ad93",
+          "files": [
+            ".claude-plugin/plugin.json"
+          ],
+          "fileShas": {
+            ".claude-plugin/plugin.json": "e12ba00c84ec9495a6316ce8a0f153a5268b6f4d"
+          }
+        },
+        "plugin:.cursor-plugin/plugin.json": {
+          "key": "plugin:.cursor-plugin/plugin.json",
+          "type": "plugin",
+          "path": "",
+          "name": "unslop-ui",
+          "description": "Strip AI-generated UI copy, decorative chrome and chart clutter: eyebrow labels, 01/02/03 numbering, captions explaining what is visible, decorative badges, icons and status dots, arrows and generic names on links, edge accent stripes, equal stat cards and filler words. Also fixes gradients, off-scale spacing, heavy weights and decorative motion when asked (--surface), or shows a plan first (--plan).",
+          "version": "1.0.2",
+          "hash": "d05cb0bd7853a056f53c022f048ab8e97bea0e90cb181487c3967d36369167c3",
+          "files": [
+            ".cursor-plugin/plugin.json"
+          ],
+          "fileShas": {
+            ".cursor-plugin/plugin.json": "69e808f80bc1a504994c2b01a702e27e9ba005b2"
+          }
+        },
+        "skill:skills/unslop-ui": {
+          "key": "skill:skills/unslop-ui",
+          "type": "skill",
+          "path": "skills/unslop-ui",
+          "name": "unslop-ui",
+          "description": "Strip AI-generated UI copy, decorative chrome (eyebrows, 01/02/03 numbering, badges, dots, arrows, edge stripes) and chart clutter (titles, legends, gridlines) from web pages, apps, dashboards and charts. Use when asked to clean up, tighten, polish, declutter, unslop or humanize interface copy and visual surface (gradients, spacing, motion, edge alignment), cut filler or em dashes, when a screen looks AI-made or generic, or as a final pass once you finish building or restyling a screen. Not for the build itself: layout redesigns, new features, chart-type or data changes, logic refactors, or non-UI prose (docs, emails, blog posts).",
+          "version": "1.0.2",
+          "hash": "214beff538d8ca783137a7c2e2fea294d91da12bab40b2527faf53b702a4e7cc",
+          "files": [
+            "skills/unslop-ui/SKILL.md",
+            "skills/unslop-ui/agents/openai.yaml",
+            "skills/unslop-ui/references/examples.md",
+            "skills/unslop-ui/references/surface.md",
+            "skills/unslop-ui/references/taste.md"
+          ],
+          "fileShas": {
+            "skills/unslop-ui/SKILL.md": "3b74102e919b435dcac0b3ecb0c101c145532bc7",
+            "skills/unslop-ui/agents/openai.yaml": "eee891b08710622d69fd6ac27b5c2c078a6e47f0",
+            "skills/unslop-ui/references/examples.md": "79647af629dec58b5c8c9cac59a144d64ffdd282",
+            "skills/unslop-ui/references/surface.md": "c1af82b95d10807bcedcd2cfb3dbfc72995864fb",
+            "skills/unslop-ui/references/taste.md": "d20d9079a3c9517ea71f3a3363f090455a3e03a3"
           }
         }
       }

@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "lineage": [
+    {
+      "local": "craftflow:plugins/craftflow/agents/architecture-scanner.md",
+      "upstream": "cc10x:plugins/cc10x/agents/architecture-scanner.md",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "cc10x routes harvest (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/agents/triage-agent.md",
+      "upstream": "cc10x:plugins/cc10x/agents/triage-agent.md",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "cc10x routes harvest (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/agents/qa-researcher.md",
+      "upstream": "cc10x:plugins/cc10x/agents/qa-researcher.md",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "cc10x routes harvest (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/agents/qa-harness-builder.md",
+      "upstream": "cc10x:plugins/cc10x/agents/qa-harness-builder.md",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "cc10x routes harvest (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/agents/qa-executor.md",
+      "upstream": "cc10x:plugins/cc10x/agents/qa-executor.md",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "cc10x routes harvest (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/skills/qa-strategy",
+      "upstream": "cc10x:plugins/cc10x/skills/qa-strategy",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "cc10x routes harvest (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/skills/craftflow-router",
+      "upstream": "cc10x:plugins/cc10x/skills/cc10x-router",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "router route files and protocol (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/skills/cursor-router",
+      "upstream": "cc10x:plugins/cc10x/skills/cc10x-router",
+      "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "note": "references/routes.md (NOTICE)",
+      "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/skills/untangle-codebase",
+      "upstream": "caldoai-skills:skills/untangle-codebase",
+      "commit": "442c29918339cc8dbf09ae27aaf17b05745465a3",
+      "note": "tangle categories and five-step method, concepts only (NOTICE)",
+      "upstreamHead": "d5b68dace378219890d821adb3685538e2c69b04",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/skills/test-driven-development",
+      "upstream": "testectomy:skills/testectomy",
+      "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
+      "note": "test-value gate (NOTICE)",
+      "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": [
+        "skills/testectomy/SKILL.md",
+        "skills/testectomy/agents/openai.yaml"
+      ]
+    },
+    {
+      "local": "craftflow:plugins/craftflow/agents/integration-verifier.md",
+      "upstream": "testectomy:skills/testectomy",
+      "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
+      "note": "verifier bite check (NOTICE)",
+      "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": [
+        "skills/testectomy/SKILL.md",
+        "skills/testectomy/agents/openai.yaml"
+      ]
+    },
+    {
+      "local": "craftflow:plugins/craftflow/agents/bug-investigator.md",
+      "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
+      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "note": "repro-first feedback loop (NOTICE)",
+      "upstreamHead": "9169c92c5e536f285f006f878095963b4afc675e",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/skills/debugging-patterns",
+      "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
+      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "note": "references/feedback-loops.md (NOTICE)",
+      "upstreamHead": "9169c92c5e536f285f006f878095963b4afc675e",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": []
+    },
+    {
+      "local": "craftflow:plugins/craftflow/agents/code-reviewer.md",
+      "upstream": "mattpocock-skills:skills/engineering/code-review",
+      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "note": "Spec and Standards review axes (NOTICE)",
+      "upstreamHead": "9169c92c5e536f285f006f878095963b4afc675e",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": [
+        "skills/engineering/code-review/SKILL.md"
+      ]
+    },
+    {
+      "local": "craftflow:plugins/craftflow/skills/frontend-design-critique",
+      "upstream": "unslop-ui:skills/unslop-ui",
+      "commit": "32279dec96ef20a4a0ac47a5b113e48dda6b3b6e",
+      "note": "ui_tells counter, fixtures, taste.md; code copied with changes (NOTICE)",
+      "upstreamHead": "78cf65d311da128c7f0a9ea25f62731056834251",
+      "checkedAt": "2026-12-08T17:29:15.169Z",
+      "changedFiles": [
+        "skills/unslop-ui/SKILL.md",
+        "skills/unslop-ui/agents/openai.yaml",
+        "skills/unslop-ui/references/examples.md",
+        "skills/unslop-ui/references/surface.md",
+        "skills/unslop-ui/references/taste-example.md",
+        "skills/unslop-ui/references/taste.md",
+        "skills/unslop-ui/references/tokens.md",
+        "skills/unslop-ui/references/unslop-fallback.md",
+        "skills/unslop-ui/scripts/count_tells.py",
+        "skills/unslop-ui/scripts/load_unslop.py"
+      ]
+    }
+  ],
+  "scans": [
+    {
+      "at": "2026-12-08T17:29:15.973Z",
+      "events": [
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.51.1",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.51.1",
+          "summary": "Released v1.51.1"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "marketplace:.claude-plugin/marketplace.json",
+          "resourceType": "marketplace",
+          "resourceName": "craftflow",
+          "summary": "Marketplace \"craftflow\" 1.51.0 → 1.51.1",
+          "from": "1.51.0",
+          "to": "1.51.1",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "marketplace:plugins/craftflow/.cursor-plugin/marketplace.json",
+          "resourceType": "marketplace",
+          "resourceName": "craftflow",
+          "summary": "Marketplace \"craftflow\" 1.51.0 → 1.51.1",
+          "from": "1.51.0",
+          "to": "1.51.1",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/marketplace.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "plugin:plugins/craftflow/.claude-plugin/plugin.json",
+          "resourceType": "plugin",
+          "resourceName": "craftflow",
+          "summary": "Plugin \"craftflow\" 1.51.0 → 1.51.1",
+          "from": "1.51.0",
+          "to": "1.51.1",
+          "files": [
+            "plugins/craftflow/.claude-plugin/plugin.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "plugin:plugins/craftflow/.cursor-plugin/plugin.json",
+          "resourceType": "plugin",
+          "resourceName": "craftflow",
+          "summary": "Plugin \"craftflow\" 1.51.0 → 1.51.1",
+          "from": "1.51.0",
+          "to": "1.51.1",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/plugin.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/bug-investigator.md",
+          "resourceType": "agent",
+          "resourceName": "bug-investigator",
+          "summary": "Agent \"bug-investigator\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/bug-investigator.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/component-builder.md",
+          "resourceType": "agent",
+          "resourceName": "component-builder",
+          "summary": "Agent \"component-builder\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/component-builder.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/integration-verifier.md",
+          "resourceType": "agent",
+          "resourceName": "integration-verifier",
+          "summary": "Agent \"integration-verifier\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/integration-verifier.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "skill:plugins/craftflow/skills/finishing-a-development-branch",
+          "resourceType": "skill",
+          "resourceName": "finishing-a-development-branch",
+          "summary": "Skill \"finishing-a-development-branch\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/skills/finishing-a-development-branch/SKILL.md"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
