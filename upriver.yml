@@ -8,13 +8,86 @@ sources:
     repo: romiluz13/cc10x
     kind: watched
     # only: [skill, agent, plugin]   # optional: limit which resource types are reported
+  # Upstreams craftflow borrowed from (see craftflow NOTICE). Pinned commits are in lineage below.
+  - id: caldoai-skills
+    repo: caldoai/skills
+    kind: watched
+  - id: testectomy
+    repo: felipebasurto/testectomy
+    kind: watched
+  - id: mattpocock-skills
+    repo: mattpocock/skills
+    kind: watched
+  - id: unslop-ui
+    repo: felipebasurto/unslop-ui
+    kind: watched
 
 # "I adapted X from Y": local and upstream are "<sourceId>:<resource path>" (see `upriver list`).
 # You can also put `borrowed_from: cc10x:plugins/cc10x/skills/<name>` in a SKILL.md or agent frontmatter.
-lineage: []
-#  - local: craftflow:plugins/craftflow/skills/craftflow-router
-#    upstream: cc10x:plugins/cc10x/skills/cc10x-router
-#    note: router pattern
+# Seeded from the craftflow NOTICE file (2026-12-08). commit = the upstream commit craftflow adapted from.
+# Not tracked here: craftflow scripts and templates (upriver tracks skills, agents, hooks and plugins only),
+# xai-org/grok-build (no plugin resources or tags), deepseek-harness and stablyai/orca (not in NOTICE yet).
+lineage:
+  - local: craftflow:plugins/craftflow/agents/architecture-scanner.md
+    upstream: cc10x:plugins/cc10x/agents/architecture-scanner.md
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: cc10x routes harvest (NOTICE)
+  - local: craftflow:plugins/craftflow/agents/triage-agent.md
+    upstream: cc10x:plugins/cc10x/agents/triage-agent.md
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: cc10x routes harvest (NOTICE)
+  - local: craftflow:plugins/craftflow/agents/qa-researcher.md
+    upstream: cc10x:plugins/cc10x/agents/qa-researcher.md
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: cc10x routes harvest (NOTICE)
+  - local: craftflow:plugins/craftflow/agents/qa-harness-builder.md
+    upstream: cc10x:plugins/cc10x/agents/qa-harness-builder.md
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: cc10x routes harvest (NOTICE)
+  - local: craftflow:plugins/craftflow/agents/qa-executor.md
+    upstream: cc10x:plugins/cc10x/agents/qa-executor.md
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: cc10x routes harvest (NOTICE)
+  - local: craftflow:plugins/craftflow/skills/qa-strategy
+    upstream: cc10x:plugins/cc10x/skills/qa-strategy
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: cc10x routes harvest (NOTICE)
+  - local: craftflow:plugins/craftflow/skills/craftflow-router
+    upstream: cc10x:plugins/cc10x/skills/cc10x-router
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: router route files and protocol (NOTICE)
+  - local: craftflow:plugins/craftflow/skills/cursor-router
+    upstream: cc10x:plugins/cc10x/skills/cc10x-router
+    commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af
+    note: references/routes.md (NOTICE)
+  - local: craftflow:plugins/craftflow/skills/untangle-codebase
+    upstream: caldoai-skills:skills/untangle-codebase
+    commit: 442c29918339cc8dbf09ae27aaf17b05745465a3
+    note: tangle categories and five-step method, concepts only (NOTICE)
+  - local: craftflow:plugins/craftflow/skills/test-driven-development
+    upstream: testectomy:skills/testectomy
+    commit: 027980fae22497d6fdd5041e3c9589a2bbad67ec
+    note: test-value gate (NOTICE)
+  - local: craftflow:plugins/craftflow/agents/integration-verifier.md
+    upstream: testectomy:skills/testectomy
+    commit: 027980fae22497d6fdd5041e3c9589a2bbad67ec
+    note: verifier bite check (NOTICE)
+  - local: craftflow:plugins/craftflow/agents/bug-investigator.md
+    upstream: mattpocock-skills:skills/engineering/diagnosing-bugs
+    commit: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    note: repro-first feedback loop (NOTICE)
+  - local: craftflow:plugins/craftflow/skills/debugging-patterns
+    upstream: mattpocock-skills:skills/engineering/diagnosing-bugs
+    commit: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    note: references/feedback-loops.md (NOTICE)
+  - local: craftflow:plugins/craftflow/agents/code-reviewer.md
+    upstream: mattpocock-skills:skills/engineering/code-review
+    commit: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    note: Spec and Standards review axes (NOTICE)
+  - local: craftflow:plugins/craftflow/skills/frontend-design-critique
+    upstream: unslop-ui:skills/unslop-ui
+    commit: 32279dec96ef20a4a0ac47a5b113e48dda6b3b6e
+    note: ui_tells counter, fixtures, taste.md; code copied with changes (NOTICE)
 
 notify:
   markdownPath: digest.md
