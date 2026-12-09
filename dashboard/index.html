@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src '%APP_HASH%'; connect-src 'self' https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src '%APP_HASH%'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>upriver</title>
 <style>/*STYLE*/</style>
@@ -14,14 +14,17 @@
     <h1>upriver</h1>
     <p class="muted" id="generated"></p>
   </div>
-  <div class="sync">
-    <button id="sync" type="button" class="primary">Sync now</button>
-    <button id="token-open" type="button" class="link">Token</button>
-    <p id="sync-status" class="muted" role="status" aria-live="polite"></p>
+  <div class="controls">
+    <label id="project-pick" hidden>Repo <select id="project"></select></label>
+    <div class="sync" id="sync-box" hidden>
+      <button id="sync" type="button" class="primary">Sync now</button>
+      <p id="sync-status" class="muted" role="status" aria-live="polite"></p>
+    </div>
   </div>
 </header>
 
 <main>
+  <p id="notice" class="notice" role="alert" hidden></p>
   <section class="tiles" id="tiles"></section>
 
   <div class="toolbar">
@@ -34,9 +37,21 @@
   </div>
 
   <section id="tab-lineage" class="panel">
-    <p class="muted">Each craftflow piece you adapted, the upstream it came from, and whether that upstream changed since the commit you adopted.</p>
+    <div class="panel-head">
+      <p class="muted">Each resource you adapted, grouped by the upstream it came from, and whether that upstream changed since the commit you adopted or last reviewed.</p>
+      <button type="button" class="edit-only" id="link-open">Add link</button>
+    </div>
+    <form id="link-form" class="addform edit-only" hidden>
+      <label class="proj-field">Repo <select name="project"></select></label>
+      <label>Your resource <input name="local" list="owned-list" required placeholder="mysource:skills/my-skill" spellcheck="false"></label>
+      <label>Borrowed from <input name="upstream" list="watched-list" required placeholder="upstream:skills/their-skill" spellcheck="false"></label>
+      <label>Adopted at commit <input name="commit" placeholder="optional sha" spellcheck="false"></label>
+      <label>Note <input name="note" placeholder="optional"></label>
+      <div class="actions"><button type="button" data-cancel>Cancel</button><button type="submit" class="primary">Add link</button></div>
+      <datalist id="owned-list"></datalist><datalist id="watched-list"></datalist>
+    </form>
     <div class="scroll"><table>
-      <thead><tr><th>Your resource</th><th>Borrowed from</th><th>Adopted at</th><th>Upstream since then</th><th>Note</th></tr></thead>
+      <thead><tr><th>Your resource</th><th>Borrowed from</th><th>Adopted at</th><th>Upstream since then</th><th>Note</th><th class="edit-only"><span class="sr">Actions</span></th></tr></thead>
       <tbody id="lineage-rows"></tbody>
     </table></div>
   </section>
@@ -46,30 +61,31 @@
   </section>
 
   <section id="tab-sources" class="panel" hidden>
+    <div class="panel-head">
+      <p class="muted">Repos upriver watches. <strong>Yours</strong> are repos you publish; <strong>upstreams</strong> are repos you borrow from. Saved in each repo's upriver.yml.</p>
+      <button type="button" class="edit-only" id="source-open">Add source</button>
+    </div>
+    <form id="source-form" class="addform edit-only" hidden>
+      <label class="proj-field">Repo <select name="project"></select></label>
+      <label>Id <input name="id" required placeholder="cc10x" spellcheck="false"></label>
+      <label>Git repo <input name="repo" required placeholder="owner/name, a git URL, or . for this repo" spellcheck="false"></label>
+      <label>Kind <select name="kind"><option value="watched">upstream (I borrow from it)</option><option value="owned">mine (I publish it)</option></select></label>
+      <div class="actions"><button type="button" data-cancel>Cancel</button><button type="submit" class="primary">Add source</button></div>
+    </form>
     <div class="scroll"><table>
-      <thead><tr><th>Source</th><th>Kind</th><th>Latest release / tag</th><th>Resources</th><th>Last scanned</th><th>Commit</th></tr></thead>
+      <thead><tr><th>Source</th><th>Kind</th><th>Latest release / tag</th><th>Resources</th><th>Last scanned</th><th>Commit</th><th class="edit-only"><span class="sr">Actions</span></th></tr></thead>
       <tbody id="source-rows"></tbody>
     </table></div>
   </section>
 </main>
 
-<dialog id="token-dialog">
-  <form method="dialog" id="token-form">
-    <h2>Sync from this page</h2>
-    <p>The Sync button starts the upriver scan on GitHub. To start it from here, paste a
-      <strong>fine-grained GitHub token</strong> limited to this repository with
-      <strong>Actions: Read and write</strong>. It is stored only in this browser and sent only to api.github.com.</p>
-    <p>Without a token, Sync opens the workflow page on GitHub, where you click “Run workflow”.</p>
-    <p><a id="token-create" target="_blank" rel="noopener noreferrer">Create a token</a> · <a id="actions-link" target="_blank" rel="noopener noreferrer">Run it on GitHub instead</a></p>
-    <label for="token-input">Token</label>
-    <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
-    <p class="muted" id="token-state"></p>
-    <div class="actions">
-      <button type="button" id="token-forget">Forget token</button>
-      <button type="button" id="token-cancel">Cancel</button>
-      <button type="button" id="token-save" class="primary">Save</button>
-    </div>
-  </form>
+<dialog id="diff-dialog">
+  <div class="dialog-head">
+    <h2 id="diff-title">Upstream diff</h2>
+    <button type="button" id="diff-close">Close</button>
+  </div>
+  <p class="muted" id="diff-sub"></p>
+  <pre id="diff-body" class="diff"></pre>
 </dialog>
 
 <script id="upriver-data" type="application/json">/*DATA*/</script>

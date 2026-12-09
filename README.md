@@ -51,19 +51,48 @@ The first scan records a baseline; later scans report differences against `state
 | `SLACK_WEBHOOK_URL` | Also post the digest to a Slack channel (incoming webhook). |
 | `ANTHROPIC_API_KEY` | AI summaries of each change. |
 
-## Dashboard
+## Local UI (`upriver ui`)
 
-A static page shows what upriver tracks: **Borrowed from** (each resource you adapted, its upstream, the commit you adopted, and which upstream files changed since then, with a GitHub compare link), **Recent changes** (the last 30 scans) and **Sources** (latest release or tag, resource counts, scan errors).
+Run the dashboard on your own machine, per repo. Nothing is published: the page is served on `127.0.0.1`, and Sync runs the scan locally with your own git and GitHub token.
 
-- `.github/workflows/pages.yml` rebuilds it after every scan and publishes it to GitHub Pages. One-time setup: *Settings → Pages → Source: GitHub Actions*.
-- Locally: `node src/cli.ts dashboard` writes `site/index.html` (one self-contained file, open it directly).
-- Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
+```bash
+git clone https://github.com/aicraft-sdk/upriver && cd upriver && npm ci && npm link   # puts "upriver" on your PATH
+cd ~/code/my-skills-repo
+upriver ui                  # opens http://127.0.0.1:4477
+```
 
-**Sync now** starts the scan workflow. Without a token it opens the workflow on GitHub, where you click *Run workflow*. To start it from the page, click *Token* and paste a fine-grained token scoped to this repository with *Actions: Read and write* only. It stays in that browser's localStorage and is only sent to api.github.com; the page then follows the run and reloads when the new dashboard is published (about 2 to 3 minutes). The page has no third-party code and a Content-Security-Policy that only allows its own script, so nothing else on it can read the token.
+Each repo keeps its own `upriver.yml`: the repo itself as an `owned` source (`repo: .` works), the upstreams it borrows from as `watched` sources, and one `lineage` entry per borrowed resource. If the repo has no `upriver.yml` yet, the UI starts empty and creates the file when you add the first source. State and the git cache live next to it (`state/`, `.upriver-cache/`).
+
+What you can do in the UI. Every edit is written back to `upriver.yml`, which stays the source of truth (comments are kept):
+
+- **Borrowed from**: one row per borrowed resource, grouped by upstream source, with whether the upstream changed since the commit you adopted.
+  - **Diff** shows the upstream changes since that commit, read from the local git cache (works for private and non-GitHub repos too).
+  - **Mark reviewed** pins the link to the upstream's current commit, so it shows as up to date until the upstream moves again.
+  - **Add link** / **Remove** manage lineage entries. Links declared as `borrowed_from:` in a skill or agent's frontmatter show too; marking one reviewed adds a pinned entry for it.
+- **Sources**: add or remove a source. Removing one also removes its lineage links.
+- **Sync now**: scans every source of this repo and refreshes the page. It does not post issues or Slack messages; that stays with `upriver scan` and the daily Action.
+
+**All your repos at once.** Register repos once, then open the cross-repo view, with a repo picker and an "All repos" view:
+
+```bash
+upriver workspace add ~/code/my-skills-repo
+upriver workspace add ~/code/team-agents
+upriver ui --all
+```
+
+The list is kept in `~/.upriver/workspace.yml` (set `UPRIVER_HOME` to move it). Each repo still keeps its own `upriver.yml`; there is no central server.
+
+**Token.** Public repos need nothing. For private sources and a higher GitHub API limit, upriver uses `UPRIVER_GITHUB_TOKEN` or `GITHUB_TOKEN`, else the GitHub CLI's `gh auth token` if you are signed in. The token stays in the upriver process and is never sent to the page.
+
+**Safety.** The server listens on 127.0.0.1 only, answers only to `127.0.0.1`/`localhost` host names (so another website cannot reach it through DNS rebinding), and every API call needs a random per-run token that only the served page has. The page runs no third-party code, and its Content-Security-Policy allows only its own script.
+
+Options: `--dir <repo>` (default: current folder), `--port <n>` (default 4477, a free port is picked if it is busy), `--no-open` (print the URL instead of opening a browser), and `--no-summary` (skip AI summaries even when `ANTHROPIC_API_KEY` is set).
+
+**Snapshot.** `upriver dashboard [--all] --out site/index.html` writes the same page as one read-only HTML file, for sharing or as a CI artifact.
 
 ## Configure
 
-See `upriver.yml`. Find resource paths for lineage with `node src/cli.ts list`.
+See `upriver.yml`, or edit it from `upriver ui`. Find resource paths for lineage with `node src/cli.ts list` (the UI suggests them in Add link after a Sync). Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
 
 ## Prototype defaults (open questions from the plan)
 
@@ -73,7 +102,7 @@ See `upriver.yml`. Find resource paths for lineage with `node src/cli.ts list`.
 | Upstreams on day one | cc10x only; add more in `upriver.yml`. | You list more |
 | Where alerts land | GitHub issue in this repo (zero setup), Slack when a webhook secret is set, `digest.md` artifact always. | Slack/email/Claude Code session-start hook is preferred |
 | Personal vs company | Personal-first, but multi-source, private-repo tokens and per-source filters work for a team today. | Phase 2 (team) |
-| Self-hosted vs hosted | Runs as a scheduled GitHub Action, no servers, state in git. | Phase 1 MVP service |
+| Self-hosted vs hosted | Local-first: `upriver ui` on each machine, per repo, plus the optional daily GitHub Action. No hosted page. | Team catalog (Phase 2) |
 | APM for Cursor / custom apps | Out of prototype scope; discovery already indexes `apm.yml`. The update action will target Claude marketplaces + APM. | Act button (Phase 1) |
 
 ## Roadmap
@@ -85,9 +114,12 @@ See `upriver.yml`. Find resource paths for lineage with `node src/cli.ts list`.
 ## Layout
 
 ```
-src/cli.ts        CLI (scan, list, dashboard)
+src/cli.ts        CLI (scan, list, ui, workspace, dashboard)
+src/server.ts     upriver ui: localhost server, Sync and edit API
+src/edit.ts       edits to upriver.yml that keep comments
+src/project.ts    per-repo paths, local repo sources, ~/.upriver workspace
 src/history.ts    scan history and lineage drift (state/upriver-history.json)
-src/dashboard.ts  dashboard data model and page build (page in dashboard/)
+src/dashboard.ts  dashboard data model and page (page in dashboard/)
 src/scan.ts       one scan: snapshot sources, detect, summarize, build digest
 src/git.ts        git CLI wrapper (shallow fetch, ls-tree, tags, diff)
 src/discover.ts   resource discovery and hashing

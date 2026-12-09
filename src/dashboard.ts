@@ -1,18 +1,19 @@
-// Builds the static dashboard: one self-contained HTML page (data, CSS and JS inlined)
-// that GitHub Pages serves. The page itself lives in dashboard/ (index.html, style.css, app.js).
+// Dashboard data model and page. The page (dashboard/index.html, style.css, app.js) is one
+// self-contained HTML file: `upriver ui` serves it on localhost with a small API behind it,
+// `upriver dashboard` writes it as a read-only snapshot.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { githubSlug } from "./git.ts";
 import { splitRef, type History, type ScanRecord } from "./history.ts";
-import type { Config, SourceKind, SourceSnapshot, State } from "./types.ts";
+import type { Config, LineageLink, ResourceType, SourceKind, SourceSnapshot, State } from "./types.ts";
 
 export interface DashboardOptions {
-  /** "owner/name" of the upriver repo itself (where the scan workflow runs). */
-  repo: string;
-  workflowFile: string;
-  branch: string;
   generatedAt: string;
+  /** Include each source's resource list (the local UI uses it to pick lineage paths). */
+  includeResources?: boolean;
 }
+
+export interface ResourceRef { path: string; name: string; type: ResourceType }
 
 export interface SourceRow {
   id: string;
@@ -25,6 +26,7 @@ export interface SourceRow {
   latestRelease?: { tag: string; publishedAt: string; url: string };
   resourceCount: number;
   countsByType: Record<string, number>;
+  resources?: ResourceRef[];
   error?: string;
 }
 
@@ -44,13 +46,12 @@ export interface LineageRow {
   changedFiles: string[] | null;
   status: LineageState;
   note?: string;
+  /** "config" = a lineage entry in upriver.yml; "frontmatter" = `borrowed_from:` in the resource. */
+  origin: "config" | "frontmatter";
 }
 
 export interface DashboardData {
   generatedAt: string;
-  repo: string;
-  workflowFile: string;
-  branch: string;
   sources: SourceRow[];
   lineage: LineageRow[];
   scans: ScanRecord[];
@@ -88,14 +89,36 @@ export function buildDashboardData(config: Config, state: State, history: Histor
       latestRelease: rel ? { tag: rel.tag, publishedAt: rel.publishedAt, url: rel.url } : undefined,
       resourceCount: snap ? Object.keys(snap.resources).length : 0,
       countsByType,
+      resources: opts.includeResources && snap
+        ? Object.values(snap.resources).map((r) => ({ path: r.path, name: r.name, type: r.type })).sort((a, b) => a.path.localeCompare(b.path))
+        : undefined,
       error: lastErrors.get(s.id) ?? (snap ? undefined : "not scanned yet"),
     };
   });
 
-  // Prefer the statuses the last scan computed; fall back to the config (e.g. before the first scan).
-  const links = history.lineage.length
-    ? history.lineage
-    : config.lineage.map((l) => ({ ...l, upstreamHead: state.sources[splitRef(l.upstream)[0]]?.commit, changedFiles: null }));
+  // upriver.yml is the source of truth for which links exist; the last scan supplies their drift.
+  // A link whose pinned commit changed since that scan (marked reviewed) is re-evaluated here.
+  const key = (l: { local: string; upstream: string }) => `${l.local}\n${l.upstream}`;
+  const checked = new Map(history.lineage.map((l) => [key(l), l]));
+  const inConfig = new Set(config.lineage.map(key));
+  const fromFrontmatter: LineageLink[] = [];
+  for (const snap of Object.values(state.sources)) {
+    for (const r of Object.values(snap.resources)) {
+      const l = r.borrowedFrom ? { local: `${snap.sourceId}:${r.path}`, upstream: r.borrowedFrom } : undefined;
+      if (l && !inConfig.has(key(l))) fromFrontmatter.push(l);
+    }
+  }
+  const links = [
+    ...config.lineage.map((l) => ({ ...l, origin: "config" as const })),
+    ...fromFrontmatter.map((l) => ({ ...l, origin: "frontmatter" as const })),
+  ].map((l) => {
+    const last = checked.get(key(l));
+    const upstreamHead = state.sources[splitRef(l.upstream)[0]]?.commit ?? last?.upstreamHead;
+    const changedFiles = l.commit && l.commit === upstreamHead ? []
+      : last && last.commit === l.commit && last.upstreamHead === upstreamHead ? last.changedFiles
+      : null;
+    return { ...l, upstreamHead, changedFiles };
+  });
 
   const lineage: LineageRow[] = links.map((l) => {
     const [localId, localPath] = splitRef(l.local);
@@ -120,15 +143,13 @@ export function buildDashboardData(config: Config, state: State, history: Histor
       changedFiles: l.changedFiles,
       status,
       note: l.note,
+      origin: l.origin,
     };
   });
   lineage.sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || a.local.localeCompare(b.local));
 
   return {
     generatedAt: opts.generatedAt,
-    repo: opts.repo,
-    workflowFile: opts.workflowFile,
-    branch: opts.branch,
     sources,
     lineage,
     scans: history.scans.slice(0, MAX_DASHBOARD_SCANS),
@@ -142,14 +163,33 @@ export function scriptJson(value: unknown): string {
   return JSON.stringify(value).replace(/</g, "\\u003c"); // no "</script>" can close the block early
 }
 
-export function renderDashboard(data: DashboardData): string {
+/** One project (a repo with an upriver.yml) as the page sees it. */
+export interface ProjectView {
+  id: string;
+  name: string;
+  dir?: string;
+  data?: DashboardData;
+  /** Set when the project's upriver.yml or state could not be read. */
+  error?: string;
+}
+
+export interface PageData {
+  /** "local" = served by `upriver ui` (Sync and editing on); "static" = read-only snapshot. */
+  mode: "local" | "static";
+  generatedAt: string;
+  projects: ProjectView[];
+  /** Per-run secret the page sends with every API call (local mode only). */
+  apiToken?: string;
+}
+
+export function renderPage(page: PageData): string {
   const app = asset("app.js");
-  // The Content-Security-Policy allows only this exact inline script (no other script can run or read the token).
+  // The Content-Security-Policy allows only this exact inline script.
   const appHash = `sha256-${createHash("sha256").update(app).digest("base64")}`;
   // Function replacers so "$&"-style patterns in the assets or data are never interpreted.
   return asset("index.html")
     .replace("%APP_HASH%", () => appHash)
     .replace("/*STYLE*/", () => asset("style.css"))
-    .replace("/*DATA*/", () => scriptJson(data))
+    .replace("/*DATA*/", () => scriptJson(page))
     .replace("/*APP*/", () => app);
 }

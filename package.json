@@ -14,7 +14,8 @@
     "scan": "node src/cli.ts scan",
     "list": "node src/cli.ts list",
     "test": "node --test test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ui": "node src/cli.ts ui"
   },
   "license": "MIT",
   "dependencies": {
