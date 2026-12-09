@@ -6,10 +6,21 @@ import type { Config, LineageLink, SourceConfig, State } from "./types.ts";
 
 const KINDS = new Set(["owned", "watched"]);
 
-export function loadConfig(file: string): Config {
-  const raw = (parseYaml(readFileSync(file, "utf8")) ?? {}) as Record<string, unknown>;
+export interface LoadOptions {
+  /** Accept a missing file or an empty "sources" list (the local UI starts from nothing). */
+  allowEmpty?: boolean;
+}
+
+export function loadConfig(file: string, opts: LoadOptions = {}): Config {
+  if (opts.allowEmpty && !existsSync(file)) return { sources: [], lineage: [], notify: {} };
+  return parseConfig(readFileSync(file, "utf8"), file, opts);
+}
+
+export function parseConfig(text: string, file: string, opts: LoadOptions = {}): Config {
+  const raw = (parseYaml(text) ?? {}) as Record<string, unknown>;
   const sources = (raw.sources ?? []) as SourceConfig[];
-  if (!Array.isArray(sources) || sources.length === 0) throw new Error(`${file}: "sources" must be a non-empty list`);
+  if (!Array.isArray(sources)) throw new Error(`${file}: "sources" must be a list`);
+  if (sources.length === 0 && !opts.allowEmpty) throw new Error(`${file}: "sources" must be a non-empty list`);
   const ids = new Set<string>();
   for (const s of sources) {
     if (!s.id || !s.repo) throw new Error(`${file}: every source needs "id" and "repo"`);
@@ -18,6 +29,7 @@ export function loadConfig(file: string): Config {
     ids.add(s.id);
   }
   const lineage = (raw.lineage ?? []) as LineageLink[];
+  if (!Array.isArray(lineage)) throw new Error(`${file}: "lineage" must be a list`);
   for (const l of lineage) {
     if (!l.local?.includes(":") || !l.upstream?.includes(":")) {
       throw new Error(`${file}: lineage entries need local and upstream as "<sourceId>:<path>"`);

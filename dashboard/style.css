@@ -23,7 +23,7 @@ header.top, main { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-top: 24px; flex-wrap: wrap; }
 h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
 h2 { font-size: 16px; margin: 0 0 8px; }
-.sync { text-align: right; max-width: 420px; }
+.sync { text-align: right; max-width: 460px; }
 .sync p { margin-top: 6px; }
 button { font: inherit; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; cursor: pointer; }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
@@ -62,9 +62,34 @@ details ul { margin: 4px 0 0; padding-left: 18px; }
 .scan li .src { color: var(--muted); min-width: 120px; }
 .scan li .by { display: block; color: var(--amber); font-size: 12px; }
 .empty { padding: 24px; text-align: center; color: var(--muted); }
-dialog { border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--text); max-width: 480px; padding: 20px; }
+dialog { border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--text); width: min(1000px, 94vw); padding: 20px; }
 dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
-dialog label { display: block; font-weight: 600; margin-top: 8px; }
-dialog input { width: 100%; margin: 4px 0; }
-dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dialog-head h2 { margin: 0; }
+pre.diff { max-height: 70vh; overflow: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+pre.diff .line { display: block; min-width: max-content; }
+pre.diff .add { color: var(--green); background: var(--green-bg); }
+pre.diff .del { color: var(--red); background: color-mix(in srgb, var(--red) 10%, transparent); }
+pre.diff .hunk { color: var(--accent); }
+pre.diff .file { font-weight: 700; }
+.controls { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; }
+.controls label { color: var(--muted); font-size: 13px; }
+select { font: inherit; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); }
+.notice { background: var(--amber-bg); color: var(--amber); border-radius: 8px; padding: 8px 12px; margin: 16px 0 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.panel-head p.muted { margin: 0; }
+.panel-head button { white-space: nowrap; }
+.addform { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.addform label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.addform input { font: inherit; font-weight: 400; padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+.addform .actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }
+tr.group th { background: var(--bg); text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--text); font-weight: 400; }
+tr.group th .badge { margin-left: 8px; }
+.b-project { background: var(--grey-bg); color: var(--grey); margin-left: 6px; }
+.row-actions { white-space: nowrap; text-align: right; }
+.row-actions button { margin-left: 6px; padding: 3px 10px; font-size: 13px; }
+.row-actions .sub { display: inline; }
+button.danger { color: var(--red); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+[hidden] { display: none !important; }
 footer { max-width: 1200px; margin: 24px auto; padding: 0 20px; }

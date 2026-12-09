@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { request as httpRequest } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, test } from "node:test";
@@ -8,10 +9,14 @@ import { detectChanges } from "../src/detect.ts";
 import { buildDigest } from "../src/digest.ts";
 import { discoverResources, parseFrontmatter } from "../src/discover.ts";
 import { compareSemver, redact, repoUrl } from "../src/git.ts";
-import { buildDashboardData, renderDashboard } from "../src/dashboard.ts";
+import { loadConfig } from "../src/config.ts";
+import { buildDashboardData, renderPage, type PageData } from "../src/dashboard.ts";
+import { addLineage, addSource, EditError, markReviewed, removeLineage, removeSource } from "../src/edit.ts";
 import { MAX_SCANS, recordScan, type History } from "../src/history.ts";
+import { addToWorkspace, projectAt, readWorkspace, removeFromWorkspace, resolveRepos, workspaceProjects } from "../src/project.ts";
 import { runScan } from "../src/scan.ts";
-import type { ChangeEvent, Config, SourceConfig, SourceSnapshot, State } from "../src/types.ts";
+import { startUi } from "../src/server.ts";
+import type { ChangeEvent, Config, SourceConfig, SourceKind, SourceSnapshot, State } from "../src/types.ts";
 
 const tmp = mkdtempSync(join(tmpdir(), "upriver-test-"));
 after(() => rmSync(tmp, { recursive: true, force: true }));
@@ -169,42 +174,248 @@ describe("history and dashboard", () => {
   const state: State = {
     version: 1,
     sources: {
-      mine: { ...snap({ "skill:s/x": res("skill:s/x", "s/x", "1") }), sourceId: "mine", repo: "o/mine" },
+      mine: { ...snap({ "skill:s/x": res("skill:s/x", "s/x", "1"), "skill:s/fm": { ...res("skill:s/fm", "s/fm", "1"), borrowedFrom: "up:s/y" } }), sourceId: "mine", repo: "o/mine" },
       up: { ...snap({ "skill:a:b": res("skill:a:b", "a:b", "1"), "skill:s/y": res("skill:s/y", "s/y", "1") }), sourceId: "up", repo: "o/up", commit: "head" },
     },
   };
+  const links = [
+    { local: "mine:s/x", upstream: "up:s/y", commit: "old" },
+    { local: "mine:s/x", upstream: "up:a:b", commit: "old" },
+    { local: "mine:s/x", upstream: "up:gone" },
+  ];
   const config: Config = {
     sources: [{ id: "mine", repo: "o/mine", kind: "owned" }, { id: "up", repo: "o/up", kind: "watched" }],
-    lineage: [],
+    lineage: links,
     notify: {},
   };
-  const opts = { repo: "o/upriver", workflowFile: "upriver.yml", branch: "main", generatedAt: "2026-12-08T00:00:00Z" };
+  const history: History = {
+    version: 1,
+    scans: [{ at: "t", events: [], errors: [{ sourceId: "up", error: "boom" }] }],
+    lineage: [
+      { ...links[0], upstreamHead: "head", checkedAt: "t", changedFiles: [] },
+      { ...links[1], upstreamHead: "head", checkedAt: "t", changedFiles: ["a:b/SKILL.md"] },
+      { ...links[2], upstreamHead: "head", checkedAt: "t", changedFiles: null },
+    ],
+  };
+  const opts = { generatedAt: "2026-12-08T00:00:00Z" };
 
-  test("lineage status: changed first, paths with colons, missing upstreams", () => {
-    const history: History = {
-      version: 1,
-      scans: [{ at: "t", events: [], errors: [{ sourceId: "up", error: "boom" }] }],
-      lineage: [
-        { local: "mine:s/x", upstream: "up:s/y", commit: "old", upstreamHead: "head", checkedAt: "t", changedFiles: [] },
-        { local: "mine:s/x", upstream: "up:a:b", commit: "old", upstreamHead: "head", checkedAt: "t", changedFiles: ["a:b/SKILL.md"] },
-        { local: "mine:s/x", upstream: "up:gone", checkedAt: "t", changedFiles: null },
-      ],
-    };
+  test("lineage status: changed first, paths with colons, missing upstreams, frontmatter links", () => {
     const d = buildDashboardData(config, state, history, opts);
-    assert.deepEqual(d.lineage.map((l) => l.status), ["changed", "missing", "in-sync"]);
+    assert.deepEqual(d.lineage.map((l) => `${l.status}:${l.origin}`), ["changed:config", "missing:config", "unknown:frontmatter", "in-sync:config"]);
     assert.equal(d.lineage[0].upstreamName, "a:b");
     assert.equal(d.lineage[0].compareUrl, "https://github.com/o/up/compare/old...head");
+    assert.equal(d.lineage[2].local, "mine:s/fm");
     assert.equal(d.sources[1].error, "boom");
     assert.equal(d.sources[0].url, "https://github.com/o/mine");
+    assert.equal(d.sources[0].resources, undefined);
+    assert.deepEqual(buildDashboardData(config, state, history, { ...opts, includeResources: true }).sources[1].resources!.map((r) => r.path), ["a:b", "s/y"]);
   });
 
-  test("renderDashboard embeds data that cannot break out of its script tag", () => {
+  test("upriver.yml decides which links exist; a link pinned to the upstream head is up to date", () => {
+    const reviewed: Config = { ...config, lineage: [{ ...links[1], commit: "head" }, { local: "mine:s/new", upstream: "up:s/y", commit: "zzz" }] };
+    const d = buildDashboardData(reviewed, state, history, opts);
+    const status = Object.fromEntries(d.lineage.map((l) => [`${l.local}>${l.upstream}`, l.status]));
+    assert.equal(status["mine:s/x>up:a:b"], "in-sync"); // marked reviewed since the last scan
+    assert.equal(status["mine:s/new>up:s/y"], "unknown"); // added since the last scan
+    assert.equal(status["mine:s/x>up:s/y"], undefined); // removed from upriver.yml
+  });
+
+  test("renderPage embeds data that cannot break out of its script tag", () => {
     const evil: History = { version: 1, lineage: [], scans: [{ at: "t", events: [{ ...ev("changed"), summary: "</script><script>alert(1)</script>" }], errors: [] }] };
-    const html = renderDashboard(buildDashboardData(config, state, evil, opts));
+    const page: PageData = { mode: "static", generatedAt: "t", projects: [{ id: "p", name: "p", data: buildDashboardData(config, state, evil, opts) }] };
+    const html = renderPage(page);
     assert.equal(html.split("</script>").length - 1, 2); // only the data block and the app script close
     assert.match(html, /script-src 'sha256-[A-Za-z0-9+/=]+'/);
+    assert.match(html, /connect-src 'self';/);
     assert.doesNotMatch(html, /\/\*(STYLE|DATA|APP)\*\/|%APP_HASH%/);
     const data = JSON.parse(html.match(/<script id="upriver-data" type="application\/json">(.*?)<\/script>/s)![1]);
-    assert.equal(data.scans[0].events[0].summary, "</script><script>alert(1)</script>");
+    assert.equal(data.projects[0].data.scans[0].events[0].summary, "</script><script>alert(1)</script>");
+  });
+});
+
+describe("editing upriver.yml", () => {
+  const yml = `# top comment
+sources:
+  - id: mine
+    repo: o/mine
+    kind: owned # keep me
+  - id: up
+    repo: o/up
+    kind: watched
+
+lineage:
+  - local: mine:s/x
+    upstream: up:s/y
+    commit: 1111111
+notify:
+  markdownPath: digest.md
+`;
+  const fresh = () => {
+    const f = join(mkdtempSync(join(tmp, "edit-")), "upriver.yml");
+    writeFileSync(f, yml);
+    return f;
+  };
+
+  test("add source keeps comments and refuses duplicates and bad ids", () => {
+    const f = fresh();
+    addSource(f, { id: "cc10x", repo: "romiluz13/cc10x", kind: "watched" });
+    const text = readFileSync(f, "utf8");
+    assert.match(text, /# top comment/);
+    assert.match(text, /kind: owned # keep me/);
+    assert.deepEqual(loadConfig(f).sources.map((s) => s.id), ["mine", "up", "cc10x"]);
+    assert.throws(() => addSource(f, { id: "up", repo: "x/y", kind: "watched" }), EditError);
+    assert.throws(() => addSource(f, { id: "bad id", repo: "x/y", kind: "watched" }), EditError);
+    assert.throws(() => addSource(f, { id: "ok", repo: "x/y", kind: "nope" as SourceKind }), EditError);
+  });
+
+  test("removing a source removes its links; links can be added, reviewed and removed", () => {
+    const f = fresh();
+    addLineage(f, { local: "mine:s/z", upstream: "up:s/w", note: "idea" });
+    assert.throws(() => addLineage(f, { local: "mine:s/z", upstream: "up:s/w" }), EditError);
+    assert.throws(() => addLineage(f, { local: "no-colon", upstream: "up:s/w" }), EditError);
+    markReviewed(f, { local: "mine:s/z", upstream: "up:s/w" }, "abcdef1234567");
+    markReviewed(f, { local: "mine:fm", upstream: "up:s/y" }, "abcdef1234567"); // frontmatter-only link gets an entry
+    let c = loadConfig(f);
+    assert.deepEqual(c.lineage.map((l) => `${l.local}@${l.commit}`), ["mine:s/x@1111111", "mine:s/z@abcdef1234567", "mine:fm@abcdef1234567"]);
+    removeLineage(f, { local: "mine:s/x", upstream: "up:s/y" });
+    assert.equal(removeSource(f, "up"), 2);
+    c = loadConfig(f, { allowEmpty: true });
+    assert.deepEqual(c.sources.map((s) => s.id), ["mine"]);
+    assert.deepEqual(c.lineage, []);
+    assert.equal(c.notify.markdownPath, "digest.md");
+  });
+
+  test("creates upriver.yml on the first add", () => {
+    const f = join(mkdtempSync(join(tmp, "edit-")), "upriver.yml");
+    assert.deepEqual(loadConfig(f, { allowEmpty: true }).sources, []);
+    addSource(f, { id: "me", repo: ".", kind: "owned" });
+    addSource(f, { id: "up", repo: "o/up", kind: "watched" });
+    assert.match(readFileSync(f, "utf8"), /sources:\n {2}- id: me\n/);
+    assert.equal(loadConfig(f).sources.length, 2);
+  });
+});
+
+describe("projects and workspace", () => {
+  test("local repo paths resolve against the folder of upriver.yml", () => {
+    const c = resolveRepos({ sources: [{ id: "a", repo: ".", kind: "owned" }, { id: "b", repo: "../x", kind: "watched" }, { id: "c", repo: "o/c", kind: "watched" }], lineage: [], notify: {} }, "/w/proj/upriver.yml");
+    assert.deepEqual(c.sources.map((s) => s.repo), ["/w/proj", "/w/x", "o/c"]);
+  });
+
+  test("workspace add, list, remove and unique project ids", () => {
+    process.env.UPRIVER_HOME = join(tmp, "home");
+    try {
+      assert.deepEqual(readWorkspace(), []);
+      assert.equal(addToWorkspace("/a/skills"), true);
+      assert.equal(addToWorkspace("/a/skills"), false);
+      addToWorkspace("/b/skills");
+      assert.deepEqual(workspaceProjects(readWorkspace()).map((p) => p.id), ["skills", "skills-2"]);
+      assert.equal(removeFromWorkspace("/a/skills"), true);
+      assert.deepEqual(readWorkspace(), ["/b/skills"]);
+    } finally {
+      delete process.env.UPRIVER_HOME;
+    }
+  });
+});
+
+describe("upriver ui server", () => {
+  async function setup() {
+    const root = mkdtempSync(join(tmp, "ui-"));
+    const upstream = join(root, "upstream");
+    mkdirSync(upstream);
+    sh(upstream, "init", "-q", "-b", "main");
+    write(upstream, { "skills/router/SKILL.md": "---\nname: router\n---\nv1" });
+    commit(upstream, "init");
+    const adopted = sh(upstream, "rev-parse", "HEAD");
+    const proj = join(root, "proj");
+    mkdirSync(proj);
+    sh(proj, "init", "-q", "-b", "main");
+    write(proj, { "skills/mine/SKILL.md": "---\nname: mine\n---\nmine" });
+    commit(proj, "init");
+    const p = projectAt(proj);
+    const srv = await startUi({ projects: [p], port: 0 });
+    const call = async (method: string, path: string, body?: unknown, headers: Record<string, string> = {}) => {
+      const res = await fetch(new URL(path, srv.url), {
+        method,
+        headers: { "x-upriver-token": srv.apiToken, ...(body ? { "content-type": "application/json" } : {}), ...headers },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      return { status: res.status, body: (await res.json().catch(() => null)) as Record<string, any> };
+    };
+    const waitSync = async () => {
+      for (let i = 0; i < 200; i++) {
+        const { body } = await call("GET", "/api/sync");
+        if (!body.running) return body;
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      throw new Error("sync did not finish");
+    };
+    return { upstream, adopted, proj, p, srv, call, waitSync };
+  }
+
+  test("serves the page and refuses foreign hosts, origins and missing tokens", async () => {
+    const { srv, call } = await setup();
+    try {
+      const page = await fetch(srv.url);
+      assert.equal(page.status, 200);
+      const html = await page.text();
+      assert.match(html, /"mode":"local"/);
+      assert.ok(html.includes(srv.apiToken));
+      assert.equal((await call("GET", "/api/data", undefined, { "x-upriver-token": "nope" })).status, 401);
+      assert.equal((await call("POST", "/api/sources/add", { project: "proj" }, { origin: "https://evil.example" })).status, 403);
+      const rebinding = await new Promise<number>((done) => {
+        const u = new URL(srv.url);
+        httpRequest({ host: u.hostname, port: u.port, path: "/", headers: { host: "evil.example" } }, (r) => { r.resume(); done(r.statusCode!); }).end();
+      });
+      assert.equal(rebinding, 403);
+      const form = await fetch(new URL("/api/sync", srv.url), { method: "POST", headers: { "x-upriver-token": srv.apiToken, "content-type": "text/plain" }, body: "{}" });
+      assert.equal(form.status, 415);
+    } finally {
+      await srv.close();
+    }
+  });
+
+  test("add sources and a link, sync, see the upstream change, open the diff, mark it reviewed", async () => {
+    const { upstream, adopted, proj, p, srv, call, waitSync } = await setup();
+    try {
+      const pid = p.id;
+      assert.equal((await call("POST", "/api/sources/add", { project: pid, id: "me", repo: ".", kind: "owned" })).status, 200);
+      assert.equal((await call("POST", "/api/sources/add", { project: pid, id: "up", repo: upstream, kind: "watched" })).status, 200);
+      const dup = await call("POST", "/api/sources/add", { project: pid, id: "up", repo: upstream, kind: "watched" });
+      assert.equal(dup.status, 400);
+      assert.match(dup.body.error, /already exists/);
+      assert.equal((await call("POST", "/api/lineage/add", { project: pid, local: "me:skills/mine", upstream: "up:skills/router", commit: adopted })).status, 200);
+      assert.match(readFileSync(join(proj, "upriver.yml"), "utf8"), /upstream: up:skills\/router/);
+
+      await call("POST", "/api/sync", { project: pid });
+      const first = await waitSync();
+      assert.deepEqual(first.errors, []);
+      let data = (await call("GET", "/api/data")).body.projects[0].data;
+      assert.equal(data.sources.find((s: any) => s.id === "me").resourceCount, 1);
+      assert.equal(data.lineage[0].status, "in-sync");
+
+      write(upstream, { "skills/router/SKILL.md": "---\nname: router\n---\nv2 adds a step" });
+      commit(upstream, "change");
+      await call("POST", "/api/sync", {});
+      await waitSync();
+      data = (await call("GET", "/api/data")).body.projects[0].data;
+      assert.equal(data.lineage[0].status, "changed");
+      assert.deepEqual(data.lineage[0].changedFiles, ["skills/router/SKILL.md"]);
+
+      const q = `?project=${pid}&local=${encodeURIComponent("me:skills/mine")}&upstream=${encodeURIComponent("up:skills/router")}`;
+      const diff = await call("GET", `/api/diff${q}`);
+      assert.equal(diff.status, 200);
+      assert.match(diff.body.diff, /\+v2 adds a step/);
+
+      const reviewed = await call("POST", "/api/lineage/reviewed", { project: pid, local: "me:skills/mine", upstream: "up:skills/router" });
+      assert.equal(reviewed.body.commit, sh(upstream, "rev-parse", "HEAD"));
+      data = (await call("GET", "/api/data")).body.projects[0].data;
+      assert.equal(data.lineage[0].status, "in-sync");
+      assert.equal(loadConfig(join(proj, "upriver.yml")).lineage[0].commit, reviewed.body.commit);
+
+      assert.equal((await call("POST", "/api/sources/remove", { project: pid, id: "up" })).body.linksRemoved, 1);
+      assert.equal((await call("POST", "/api/sources/add", { project: "other", id: "x", repo: "o/x", kind: "owned" })).status, 404);
+    } finally {
+      await srv.close();
+    }
   });
 });

@@ -61,9 +61,13 @@ export async function snapshotSource(source: SourceConfig, opts: ScanOptions): P
 /** Lineage from config plus `borrowed_from:` frontmatter found in owned resources. */
 export function collectLineage(config: Config, snaps: SourceSnapshot[]): LineageLink[] {
   const links = [...config.lineage];
+  const seen = new Set(links.map((l) => `${l.local}\n${l.upstream}`));
   for (const snap of snaps) {
     for (const r of Object.values(snap.resources)) {
-      if (r.borrowedFrom) links.push({ local: `${snap.sourceId}:${r.path}`, upstream: r.borrowedFrom });
+      if (!r.borrowedFrom) continue;
+      const link = { local: `${snap.sourceId}:${r.path}`, upstream: r.borrowedFrom };
+      // An upriver.yml entry for the same pair wins: it may carry the reviewed commit.
+      if (!seen.has(`${link.local}\n${link.upstream}`)) links.push(link);
     }
   }
   return links;
