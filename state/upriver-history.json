@@ -7,7 +7,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -16,7 +16,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -25,7 +25,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -34,7 +34,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -43,7 +43,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -52,7 +52,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -61,7 +61,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "router route files and protocol (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -70,7 +70,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "references/routes.md (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -79,7 +79,7 @@
       "commit": "442c29918339cc8dbf09ae27aaf17b05745465a3",
       "note": "tangle categories and five-step method, concepts only (NOTICE)",
       "upstreamHead": "d5b68dace378219890d821adb3685538e2c69b04",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -88,7 +88,7 @@
       "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
       "note": "test-value gate (NOTICE)",
       "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": [
         "skills/testectomy/SKILL.md",
         "skills/testectomy/agents/openai.yaml"
@@ -100,7 +100,7 @@
       "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
       "note": "verifier bite check (NOTICE)",
       "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": [
         "skills/testectomy/SKILL.md",
         "skills/testectomy/agents/openai.yaml"
@@ -111,8 +111,8 @@
       "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "repro-first feedback loop (NOTICE)",
-      "upstreamHead": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "upstreamHead": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -120,8 +120,8 @@
       "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "references/feedback-loops.md (NOTICE)",
-      "upstreamHead": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "upstreamHead": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": []
     },
     {
@@ -129,8 +129,8 @@
       "upstream": "mattpocock-skills:skills/engineering/code-review",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "Spec and Standards review axes (NOTICE)",
-      "upstreamHead": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "upstreamHead": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": [
         "skills/engineering/code-review/SKILL.md"
       ]
@@ -141,7 +141,7 @@
       "commit": "32279dec96ef20a4a0ac47a5b113e48dda6b3b6e",
       "note": "ui_tells counter, fixtures, taste.md; code copied with changes (NOTICE)",
       "upstreamHead": "78cf65d311da128c7f0a9ea25f62731056834251",
-      "checkedAt": "2026-12-09T19:46:27.181Z",
+      "checkedAt": "2026-12-10T21:42:42.715Z",
       "changedFiles": [
         "skills/unslop-ui/SKILL.md",
         "skills/unslop-ui/agents/openai.yaml",
@@ -157,6 +157,353 @@
     }
   ],
   "scans": [
+    {
+      "at": "2026-12-10T21:42:44.166Z",
+      "events": [
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.59.0",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.59.0",
+          "summary": "Released v1.59.0"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.58.2",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.58.2",
+          "summary": "Released v1.58.2"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.58.1",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.58.1",
+          "summary": "Released v1.58.1"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.58.0",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.58.0",
+          "summary": "Released v1.58.0"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.57.0",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.57.0",
+          "summary": "Released v1.57.0"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.56.0",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.56.0",
+          "summary": "Released v1.56.0"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.55.1",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.55.1",
+          "summary": "Released v1.55.1"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.55.0",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.55.0",
+          "summary": "Released v1.55.0"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "marketplace:.claude-plugin/marketplace.json",
+          "resourceType": "marketplace",
+          "resourceName": "craftflow",
+          "summary": "Marketplace \"craftflow\" 1.54.0 → 1.59.0",
+          "from": "1.54.0",
+          "to": "1.59.0",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "marketplace:plugins/craftflow/.cursor-plugin/marketplace.json",
+          "resourceType": "marketplace",
+          "resourceName": "craftflow",
+          "summary": "Marketplace \"craftflow\" 1.54.0 → 1.59.0",
+          "from": "1.54.0",
+          "to": "1.59.0",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/marketplace.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "plugin:plugins/craftflow/.claude-plugin/plugin.json",
+          "resourceType": "plugin",
+          "resourceName": "craftflow",
+          "summary": "Plugin \"craftflow\" 1.54.0 → 1.59.0",
+          "from": "1.54.0",
+          "to": "1.59.0",
+          "files": [
+            "plugins/craftflow/.claude-plugin/plugin.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "plugin:plugins/craftflow/.cursor-plugin/plugin.json",
+          "resourceType": "plugin",
+          "resourceName": "craftflow",
+          "summary": "Plugin \"craftflow\" 1.54.0 → 1.59.0",
+          "from": "1.54.0",
+          "to": "1.59.0",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/plugin.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/bug-investigator.md",
+          "resourceType": "agent",
+          "resourceName": "bug-investigator",
+          "summary": "Agent \"bug-investigator\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/bug-investigator.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/code-reviewer.md",
+          "resourceType": "agent",
+          "resourceName": "code-reviewer",
+          "summary": "Agent \"code-reviewer\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/code-reviewer.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/component-builder.md",
+          "resourceType": "agent",
+          "resourceName": "component-builder",
+          "summary": "Agent \"component-builder\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/component-builder.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/doc-syncer.md",
+          "resourceType": "agent",
+          "resourceName": "doc-syncer",
+          "summary": "Agent \"doc-syncer\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/doc-syncer.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/doubt-verifier.md",
+          "resourceType": "agent",
+          "resourceName": "doubt-verifier",
+          "summary": "Agent \"doubt-verifier\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/doubt-verifier.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/github-researcher.md",
+          "resourceType": "agent",
+          "resourceName": "github-researcher",
+          "summary": "Agent \"github-researcher\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/github-researcher.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/integration-verifier.md",
+          "resourceType": "agent",
+          "resourceName": "integration-verifier",
+          "summary": "Agent \"integration-verifier\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/integration-verifier.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/learn-distiller.md",
+          "resourceType": "agent",
+          "resourceName": "learn-distiller",
+          "summary": "Agent \"learn-distiller\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/learn-distiller.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/plan-gap-reviewer.md",
+          "resourceType": "agent",
+          "resourceName": "plan-gap-reviewer",
+          "summary": "Agent \"plan-gap-reviewer\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/plan-gap-reviewer.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/planner.md",
+          "resourceType": "agent",
+          "resourceName": "planner",
+          "summary": "Agent \"planner\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/planner.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/silent-failure-hunter.md",
+          "resourceType": "agent",
+          "resourceName": "silent-failure-hunter",
+          "summary": "Agent \"silent-failure-hunter\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/silent-failure-hunter.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/skill-author.md",
+          "resourceType": "agent",
+          "resourceName": "skill-author",
+          "summary": "Agent \"skill-author\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/skill-author.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "agent:plugins/craftflow/agents/web-researcher.md",
+          "resourceType": "agent",
+          "resourceName": "web-researcher",
+          "summary": "Agent \"web-researcher\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/agents/web-researcher.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "hooks:plugins/craftflow/hooks.json",
+          "resourceType": "hooks",
+          "resourceName": "hooks",
+          "summary": "Hooks \"hooks\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/hooks.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "hooks:plugins/craftflow/hooks/hooks.json",
+          "resourceType": "hooks",
+          "resourceName": "hooks",
+          "summary": "Hooks \"hooks\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/hooks/hooks.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "skill:plugins/craftflow/skills/craftflow-router",
+          "resourceType": "skill",
+          "resourceName": "craftflow-router",
+          "summary": "Skill \"craftflow-router\" changed (5 files)",
+          "files": [
+            "plugins/craftflow/skills/craftflow-router/SKILL.md",
+            "plugins/craftflow/skills/craftflow-router/references/build-graph-standard.md",
+            "plugins/craftflow/skills/craftflow-router/references/distill-gates.md",
+            "plugins/craftflow/skills/craftflow-router/references/fast-path.md",
+            "plugins/craftflow/skills/craftflow-router/references/verify-dispatch.md"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "skill:plugins/craftflow/skills/cursor-router",
+          "resourceType": "skill",
+          "resourceName": "cursor-router",
+          "summary": "Skill \"cursor-router\" changed (2 files)",
+          "files": [
+            "plugins/craftflow/skills/cursor-router/SKILL.md",
+            "plugins/craftflow/skills/cursor-router/references/routes.md"
+          ]
+        },
+        {
+          "sourceId": "mattpocock-skills",
+          "sourceKind": "watched",
+          "kind": "changed",
+          "resourceKey": "skill:skills/engineering/ask-matt",
+          "resourceType": "skill",
+          "resourceName": "ask-matt",
+          "summary": "Skill \"ask-matt\" changed (1 file)",
+          "files": [
+            "skills/engineering/ask-matt/SKILL.md"
+          ]
+        }
+      ],
+      "errors": []
+    },
     {
       "at": "2026-12-09T19:46:29.544Z",
       "events": [
