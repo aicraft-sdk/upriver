@@ -4,9 +4,12 @@
     "craftflow": {
       "sourceId": "craftflow",
       "repo": "aicraft-sdk/craftflow",
-      "commit": "fea41b93567a3218a03582e4cd238331f5c55f04",
-      "scannedAt": "2026-12-10T21:42:37.764Z",
+      "commit": "d9a7efd4d02ffd42c6de0675fe98522043765883",
+      "scannedAt": "2026-12-11T22:42:25.542Z",
       "tags": [
+        "v1.61.0",
+        "v1.60.0",
+        "v1.59.1",
         "v1.59.0",
         "v1.58.2",
         "v1.58.1",
@@ -88,6 +91,24 @@
         "v1.1.0"
       ],
       "releases": [
+        {
+          "tag": "v1.61.0",
+          "name": "v1.61.0",
+          "publishedAt": "2026-12-11T14:25:08Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.61.0"
+        },
+        {
+          "tag": "v1.60.0",
+          "name": "v1.60.0",
+          "publishedAt": "2026-12-11T09:16:23Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.60.0"
+        },
+        {
+          "tag": "v1.59.1",
+          "name": "v1.59.1",
+          "publishedAt": "2026-12-10T22:59:34Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.59.1"
+        },
         {
           "tag": "v1.59.0",
           "name": "v1.59.0",
@@ -189,24 +210,6 @@
           "name": "v1.48.1",
           "publishedAt": "2026-12-04T17:44:52Z",
           "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.48.1"
-        },
-        {
-          "tag": "v1.48.0",
-          "name": "v1.48.0",
-          "publishedAt": "2026-12-04T13:35:34Z",
-          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.48.0"
-        },
-        {
-          "tag": "v1.47.0",
-          "name": "v1.47.0",
-          "publishedAt": "2026-12-04T08:46:41Z",
-          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.47.0"
-        },
-        {
-          "tag": "v1.46.0",
-          "name": "v1.46.0",
-          "publishedAt": "2026-12-02T12:59:08Z",
-          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.46.0"
         }
       ],
       "resources": {
@@ -522,12 +525,12 @@
           "type": "hooks",
           "path": "plugins/craftflow/hooks/hooks.json",
           "name": "hooks",
-          "hash": "49cbcae99bf0f4c19eb7652dca4e3667a6ea7e9189c6a7ca49309e87ec7e9523",
+          "hash": "77f945426dc888f7c7a852437212f5527e47a0961c2a2a15963e85ebcc57e388",
           "files": [
             "plugins/craftflow/hooks/hooks.json"
           ],
           "fileShas": {
-            "plugins/craftflow/hooks/hooks.json": "059e42dcc52dbd0769a849d607f3f949428ca6cc"
+            "plugins/craftflow/hooks/hooks.json": "16887009cbe2dc35da7eeca3bbd725676513d906"
           }
         },
         "marketplace:.claude-plugin/marketplace.json": {
@@ -535,14 +538,14 @@
           "type": "marketplace",
           "path": ".claude-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.59.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.59.0",
-          "hash": "c608a6f36123e6ede2e1591049ca0d33eeb0f8b1b16971e043220d29398c16a1",
+          "description": "craftflow v1.61.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.61.0",
+          "hash": "7e3d9de6b0c7f4b1e58ae337653e878e0d1c3312f7b03c72ba01ec49e8297ff9",
           "files": [
             ".claude-plugin/marketplace.json"
           ],
           "fileShas": {
-            ".claude-plugin/marketplace.json": "f6a00f4c9671e23fecd1aeb1d31df73d042c5e26"
+            ".claude-plugin/marketplace.json": "a5833472c747c21e43219b8c8698c7f0171857b6"
           }
         },
         "marketplace:plugins/craftflow/.claude-plugin/marketplace.json": {
@@ -564,14 +567,14 @@
           "type": "marketplace",
           "path": "plugins/craftflow/.cursor-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.59.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.59.0",
-          "hash": "66f1567b959b96f7bc016153551761e39d741ecc541fb8b786d3a01cc8bcdd71",
+          "description": "craftflow v1.61.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.61.0",
+          "hash": "1647439892a1dd40c2add96a7d151310c17a10244e39f27692023b8e2764a536",
           "files": [
             "plugins/craftflow/.cursor-plugin/marketplace.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/marketplace.json": "bfd5bdbb9853209b0a9efe8e84faad166a50c851"
+            "plugins/craftflow/.cursor-plugin/marketplace.json": "65cef4f8a01e5781f814ed1d8b1484e4063effc1"
           }
         },
         "plugin:plugins/craftflow/.claude-plugin/plugin.json": {
@@ -580,13 +583,13 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.59.0",
-          "hash": "7491360cace29b7b34e2490ad773bfbeedb526ad7f04d206c5ff7afad32b813d",
+          "version": "1.61.0",
+          "hash": "23fac32900d8ad7588e43da2a964fac8d642f94711450055c01e1b3cbacfd332",
           "files": [
             "plugins/craftflow/.claude-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.claude-plugin/plugin.json": "650e1f7157f1e7e7c460eba813f8f8eefe102d80"
+            "plugins/craftflow/.claude-plugin/plugin.json": "7031c21b55b143787ea61146d29c286302bd6023"
           }
         },
         "plugin:plugins/craftflow/.cursor-plugin/plugin.json": {
@@ -595,13 +598,13 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.59.0",
-          "hash": "021c5f3de5ea09aa006f7f394200e799da6404d2bf354480329d9cbe4a782c3e",
+          "version": "1.61.0",
+          "hash": "6cc567039fd463344e1fa42319d4711ccafb96a1ff58b119ac861310aca5dfca",
           "files": [
             "plugins/craftflow/.cursor-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/plugin.json": "ed0d6c295192c5d90c4f8afec479bbfd7fd5a29e"
+            "plugins/craftflow/.cursor-plugin/plugin.json": "cd183fd94ff6135bbd0202589ee62e8e28f332b1"
           }
         },
         "skill:plugins/craftflow/skills/agent-native-repo": {
@@ -862,7 +865,7 @@
           "path": "plugins/craftflow/skills/craftflow-router",
           "name": "craftflow-router",
           "description": "THE ONLY ENTRY POINT FOR CRAFTFLOW. Activate this skill for build, debug, review, plan, QA/testing, triage, codebase-health and explain-the-code requests.\n\nUse when the user asks to implement, fix, review, plan, test, refactor, or continue code work.\n\nCRITICAL: Route and execute immediately. Do not stop at describing capabilities.",
-          "hash": "da97175871a7f942fcfab2c3f198eeda02b7a32829ccbf333748f6a7362c3595",
+          "hash": "dc1c464d80fbe933ff8b6cedb097734021a045605707df175f587a1d5403f642",
           "files": [
             "plugins/craftflow/skills/craftflow-router/SKILL.md",
             "plugins/craftflow/skills/craftflow-router/references/build-fast-path-escalation.md",
@@ -908,7 +911,7 @@
             "plugins/craftflow/skills/craftflow-router/references/context-boundary.md": "e4c6ae9932a1130906482207ced8d68145787cc8",
             "plugins/craftflow/skills/craftflow-router/references/debug-workflow.md": "c10fb808054b1db0ca3c5721f94b8acd091ce680",
             "plugins/craftflow/skills/craftflow-router/references/distill-gates.md": "035d5ae078c0617731c25e9e781a52c04887bbac",
-            "plugins/craftflow/skills/craftflow-router/references/fast-path.md": "3f6944885e28ef54ef51457af0e49fb81faa2f0b",
+            "plugins/craftflow/skills/craftflow-router/references/fast-path.md": "b5e93ec28187e798ebe720c04f1c281f8190c2e7",
             "plugins/craftflow/skills/craftflow-router/references/harness-self-checks.md": "1a1103b47368c99ea41f93a54df838658c5fc5e4",
             "plugins/craftflow/skills/craftflow-router/references/memory-finalize.md": "32dbc9ccc87b6406c2ce6cafba2532d95c4945b0",
             "plugins/craftflow/skills/craftflow-router/references/memory-load-workspace.md": "7d30e735e56af12edbcac7526384b167db7dc16f",
@@ -1430,7 +1433,7 @@
       "sourceId": "cc10x",
       "repo": "romiluz13/cc10x",
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "scannedAt": "2026-12-10T21:42:38.860Z",
+      "scannedAt": "2026-12-11T22:42:26.497Z",
       "tags": [
         "v12.10.0",
         "v12.9.1",
@@ -2220,7 +2223,7 @@
       "sourceId": "caldoai-skills",
       "repo": "caldoai/skills",
       "commit": "d5b68dace378219890d821adb3685538e2c69b04",
-      "scannedAt": "2026-12-10T21:42:39.515Z",
+      "scannedAt": "2026-12-11T22:42:26.930Z",
       "tags": [],
       "releases": [],
       "resources": {
@@ -2272,7 +2275,7 @@
       "sourceId": "testectomy",
       "repo": "felipebasurto/testectomy",
       "commit": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "scannedAt": "2026-12-10T21:42:40.840Z",
+      "scannedAt": "2026-12-11T22:42:27.777Z",
       "tags": [
         "v1.4.1"
       ],
@@ -2357,8 +2360,8 @@
     "mattpocock-skills": {
       "sourceId": "mattpocock-skills",
       "repo": "mattpocock/skills",
-      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-      "scannedAt": "2026-12-10T21:42:41.733Z",
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "scannedAt": "2026-12-11T22:42:28.401Z",
       "tags": [
         "v1.3.2",
         "v1.3.1",
@@ -2736,7 +2739,7 @@
           "path": "skills/engineering/tdd",
           "name": "tdd",
           "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
-          "hash": "cae20dcca8d5857453c202607a7ad8440b7e18806c4e7ceae5a5cf4ce0a844c0",
+          "hash": "a3c0f04fe0f5a09c6913ae235fbecc27d0ab129c9861a34a21ddfef584ebd498",
           "files": [
             "skills/engineering/tdd/SKILL.md",
             "skills/engineering/tdd/agents/openai.yaml",
@@ -2744,7 +2747,7 @@
             "skills/engineering/tdd/tests.md"
           ],
           "fileShas": {
-            "skills/engineering/tdd/SKILL.md": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+            "skills/engineering/tdd/SKILL.md": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
             "skills/engineering/tdd/agents/openai.yaml": "651b838a7663e027b1b8884491e867f26bb9a021",
             "skills/engineering/tdd/mocking.md": "71cbfee674d93244ce81d1830b930ca9a69200bd",
             "skills/engineering/tdd/tests.md": "7ab86479f925a1f9e8ba680af33cb3b12e015381"
@@ -3194,7 +3197,7 @@
       "sourceId": "unslop-ui",
       "repo": "felipebasurto/unslop-ui",
       "commit": "78cf65d311da128c7f0a9ea25f62731056834251",
-      "scannedAt": "2026-12-10T21:42:42.712Z",
+      "scannedAt": "2026-12-11T22:42:29.036Z",
       "tags": [
         "v1.0.2",
         "v1.0.1",

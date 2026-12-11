@@ -7,7 +7,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -16,7 +16,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -25,7 +25,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -34,7 +34,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -43,7 +43,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -52,7 +52,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -61,7 +61,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "router route files and protocol (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -70,7 +70,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "references/routes.md (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -79,7 +79,7 @@
       "commit": "442c29918339cc8dbf09ae27aaf17b05745465a3",
       "note": "tangle categories and five-step method, concepts only (NOTICE)",
       "upstreamHead": "d5b68dace378219890d821adb3685538e2c69b04",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -88,7 +88,7 @@
       "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
       "note": "test-value gate (NOTICE)",
       "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": [
         "skills/testectomy/SKILL.md",
         "skills/testectomy/agents/openai.yaml"
@@ -100,7 +100,7 @@
       "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
       "note": "verifier bite check (NOTICE)",
       "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": [
         "skills/testectomy/SKILL.md",
         "skills/testectomy/agents/openai.yaml"
@@ -111,8 +111,8 @@
       "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "repro-first feedback loop (NOTICE)",
-      "upstreamHead": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "upstreamHead": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -120,8 +120,8 @@
       "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "references/feedback-loops.md (NOTICE)",
-      "upstreamHead": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "upstreamHead": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": []
     },
     {
@@ -129,8 +129,8 @@
       "upstream": "mattpocock-skills:skills/engineering/code-review",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "Spec and Standards review axes (NOTICE)",
-      "upstreamHead": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "upstreamHead": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": [
         "skills/engineering/code-review/SKILL.md"
       ]
@@ -141,7 +141,7 @@
       "commit": "32279dec96ef20a4a0ac47a5b113e48dda6b3b6e",
       "note": "ui_tells counter, fixtures, taste.md; code copied with changes (NOTICE)",
       "upstreamHead": "78cf65d311da128c7f0a9ea25f62731056834251",
-      "checkedAt": "2026-12-10T21:42:42.715Z",
+      "checkedAt": "2026-12-11T22:42:29.039Z",
       "changedFiles": [
         "skills/unslop-ui/SKILL.md",
         "skills/unslop-ui/agents/openai.yaml",
@@ -157,6 +157,128 @@
     }
   ],
   "scans": [
+    {
+      "at": "2026-12-11T22:42:29.818Z",
+      "events": [
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.61.0",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.61.0",
+          "summary": "Released v1.61.0"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.60.0",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.60.0",
+          "summary": "Released v1.60.0"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "release",
+          "to": "v1.59.1",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.59.1",
+          "summary": "Released v1.59.1"
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "marketplace:.claude-plugin/marketplace.json",
+          "resourceType": "marketplace",
+          "resourceName": "craftflow",
+          "summary": "Marketplace \"craftflow\" 1.59.0 → 1.61.0",
+          "from": "1.59.0",
+          "to": "1.61.0",
+          "files": [
+            ".claude-plugin/marketplace.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "marketplace:plugins/craftflow/.cursor-plugin/marketplace.json",
+          "resourceType": "marketplace",
+          "resourceName": "craftflow",
+          "summary": "Marketplace \"craftflow\" 1.59.0 → 1.61.0",
+          "from": "1.59.0",
+          "to": "1.61.0",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/marketplace.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "plugin:plugins/craftflow/.claude-plugin/plugin.json",
+          "resourceType": "plugin",
+          "resourceName": "craftflow",
+          "summary": "Plugin \"craftflow\" 1.59.0 → 1.61.0",
+          "from": "1.59.0",
+          "to": "1.61.0",
+          "files": [
+            "plugins/craftflow/.claude-plugin/plugin.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "version-bump",
+          "resourceKey": "plugin:plugins/craftflow/.cursor-plugin/plugin.json",
+          "resourceType": "plugin",
+          "resourceName": "craftflow",
+          "summary": "Plugin \"craftflow\" 1.59.0 → 1.61.0",
+          "from": "1.59.0",
+          "to": "1.61.0",
+          "files": [
+            "plugins/craftflow/.cursor-plugin/plugin.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "hooks:plugins/craftflow/hooks/hooks.json",
+          "resourceType": "hooks",
+          "resourceName": "hooks",
+          "summary": "Hooks \"hooks\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/hooks/hooks.json"
+          ]
+        },
+        {
+          "sourceId": "craftflow",
+          "sourceKind": "owned",
+          "kind": "changed",
+          "resourceKey": "skill:plugins/craftflow/skills/craftflow-router",
+          "resourceType": "skill",
+          "resourceName": "craftflow-router",
+          "summary": "Skill \"craftflow-router\" changed (1 file)",
+          "files": [
+            "plugins/craftflow/skills/craftflow-router/references/fast-path.md"
+          ]
+        },
+        {
+          "sourceId": "mattpocock-skills",
+          "sourceKind": "watched",
+          "kind": "changed",
+          "resourceKey": "skill:skills/engineering/tdd",
+          "resourceType": "skill",
+          "resourceName": "tdd",
+          "summary": "Skill \"tdd\" changed (1 file)",
+          "files": [
+            "skills/engineering/tdd/SKILL.md"
+          ]
+        }
+      ],
+      "errors": []
+    },
     {
       "at": "2026-12-10T21:42:44.166Z",
       "events": [
