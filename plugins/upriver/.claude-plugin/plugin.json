@@ -1,0 +1,19 @@
+{
+  "name": "upriver",
+  "version": "0.1.0",
+  "description": "Set up upriver, track your AI resources and what you borrowed them from, check for upstream changes, and configure notifications.",
+  "homepage": "https://github.com/aicraft-sdk/upriver",
+  "repository": "https://github.com/aicraft-sdk/upriver",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agents",
+    "plugins",
+    "lineage",
+    "updates"
+  ],
+  "author": {
+    "name": "aicraft-sdk",
+    "url": "https://github.com/aicraft-sdk"
+  }
+}
