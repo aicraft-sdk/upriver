@@ -8,7 +8,7 @@ import { loadConfig, loadState, saveState } from "./config.ts";
 import { renderPage } from "./dashboard.ts";
 import { loadHistory, recordScan, saveHistory } from "./history.ts";
 import { deliver } from "./notify.ts";
-import { addToWorkspace, projectAt, projectView, readWorkspace, removeFromWorkspace, workspaceProjects, type Project } from "./project.ts";
+import { addToWorkspace, projectAt, projectView, readWorkspace, removeFromWorkspace, resolveRepos, workspaceProjects, type Project } from "./project.ts";
 import { runScan, snapshotSource } from "./scan.ts";
 import { startUi } from "./server.ts";
 
@@ -55,8 +55,11 @@ const { values, positionals } = parseArgs({
 const log = (m: string) => process.stderr.write(`${m}\n`);
 const token = process.env.UPRIVER_GITHUB_TOKEN || process.env.GITHUB_TOKEN || undefined;
 
+/** upriver.yml with local repo paths ("repo: .") resolved against the file's folder, as "upriver ui" does. */
+const loadScanConfig = () => resolveRepos(loadConfig(values.config!), values.config!);
+
 async function scan(): Promise<number> {
-  const config = loadConfig(values.config!);
+  const config = loadScanConfig();
   const state = loadState(values.state!);
   const result = await runScan(config, state, { cacheDir: values.cache!, token, log, summarize: !values["no-summary"] });
   process.stdout.write(result.digest.markdown);
@@ -75,7 +78,7 @@ async function scan(): Promise<number> {
 }
 
 async function list(): Promise<number> {
-  const config = loadConfig(values.config!);
+  const config = loadScanConfig();
   const sources = config.sources.filter((s) => !values.source || s.id === values.source);
   for (const source of sources) {
     const { snap } = await snapshotSource(source, { cacheDir: values.cache!, token, log });

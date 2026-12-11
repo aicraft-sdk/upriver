@@ -27,6 +27,21 @@ Example (craftflow v1.47.0 → HEAD and cc10x v12.8.0 → HEAD):
 ...
 ```
 
+## Use it with a coding agent
+
+Tell your agent, in the repo that holds your skills, agents or plugins:
+
+```text
+Set up upriver (https://github.com/aicraft-sdk/upriver) in this repo, following docs/agents/setup.md there.
+```
+
+Then ask things like "track that skills/router was borrowed from romiluz13/cc10x", "what changed upstream?" or "post the digest to Slack every day". The agent guides are in [docs/agents/](docs/agents/README.md) and work with any agent that reads Markdown. Claude Code users can install them as skills:
+
+```text
+/plugin marketplace add aicraft-sdk/upriver
+/plugin install upriver@upriver
+```
+
 ## Run it
 
 Requires Node 22.18+ (runs TypeScript directly, no build step) and git.

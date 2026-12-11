@@ -301,6 +301,22 @@ describe("projects and workspace", () => {
     assert.deepEqual(c.sources.map((s) => s.repo), ["/w/proj", "/w/x", "o/c"]);
   });
 
+  test("upriver list and scan accept repo: . like the ui does", () => {
+    const repo = join(tmp, "cli-local");
+    mkdirSync(repo);
+    sh(repo, "init", "-q", "-b", "main");
+    write(repo, {
+      "skills/hello/SKILL.md": "---\nname: hello\n---\nhi",
+      "upriver.yml": "sources:\n  - id: mine\n    repo: .\n    kind: owned\n",
+    });
+    commit(repo, "init");
+    const cli = join(import.meta.dirname, "..", "src", "cli.ts");
+    const out = execFileSync(process.execPath, [cli, "list"], { cwd: repo, stdio: "pipe" }).toString();
+    assert.match(out, /skill\s+hello\s+skills\/hello/);
+    const digest = execFileSync(process.execPath, [cli, "scan", "--dry-run", "--no-summary"], { cwd: repo, stdio: "pipe" }).toString();
+    assert.match(digest, /Now tracking 1 resource/);
+  });
+
   test("workspace add, list, remove and unique project ids", () => {
     process.env.UPRIVER_HOME = join(tmp, "home");
     try {

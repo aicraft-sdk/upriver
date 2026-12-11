@@ -1,0 +1,34 @@
+{
+  "name": "upriver",
+  "owner": {
+    "name": "aicraft-sdk",
+    "url": "https://github.com/aicraft-sdk"
+  },
+  "metadata": {
+    "description": "Skills that teach a coding agent to install, configure and run upriver.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "upriver",
+      "description": "Set up upriver, track your AI resources and what you borrowed them from, check for upstream changes, and configure notifications.",
+      "version": "0.1.0",
+      "homepage": "https://github.com/aicraft-sdk/upriver",
+      "repository": "https://github.com/aicraft-sdk/upriver",
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "agents",
+        "plugins",
+        "lineage",
+        "updates"
+      ],
+      "category": "development-tools",
+      "source": "./plugins/upriver",
+      "author": {
+        "name": "aicraft-sdk",
+        "url": "https://github.com/aicraft-sdk"
+      }
+    }
+  ]
+}
