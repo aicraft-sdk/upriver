@@ -21,6 +21,7 @@ Run everything from the folder holding `upriver.yml`: state and cache paths are 
    git -C "$C" diff <commit> <upstreamHead> -- <upstream path>
    ```
    Summarize what changed and whether it looks worth porting into the user's resource. Do not edit their resource unless asked.
-5. **Mark reviewed** only when the user says so: set that lineage entry's `commit:` in `upriver.yml` to its `upstreamHead`, then run `upriver scan --no-summary` again.
+5. **Mark reviewed** only when the user says so: set that lineage entry's `commit:` in `upriver.yml` to its `upstreamHead`, then run `upriver scan --no-summary` again. To decline instead (reviewed, not taken), set `declined:` to the `upstreamHead` and keep `commit:`. If `review.repo` is set, the team may prefer review PRs: see the upriver-govern skill.
+6. **Policy.** If `upriver.yml` has a `policy:` block, `upriver check --offline` lists rule violations from the scan just saved.
 
 Report the attention items first, then a short list of other changes, then any sources that errored (the scan prints them, and exits 1 only if every source failed).

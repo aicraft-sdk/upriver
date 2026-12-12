@@ -3,7 +3,7 @@
 import type { ChangeEvent, ChangeKind, Digest } from "./types.ts";
 
 const ICONS: Record<ChangeKind, string> = {
-  release: "🚀", tag: "🏷️", "version-bump": "⬆️", added: "✨", removed: "🗑️", changed: "✏️", "version-drift": "⚠️", "first-scan": "📋",
+  release: "🚀", tag: "🏷️", "version-bump": "⬆️", added: "✨", removed: "🗑️", changed: "✏️", "version-drift": "⚠️", "first-scan": "📋", "license-change": "⚖️",
 };
 const MAX_CHANGED = 15;
 const SHOW_CHANGED = 10;
@@ -17,6 +17,8 @@ export interface DigestOptions {
   generatedAt: string;
   repoUrlOf: (sourceId: string) => string | undefined;
   aiSummaries: Map<ChangeEvent, string>;
+  /** Replaces "upriver digest" in the title, e.g. for a team's routed digest. */
+  heading?: string;
 }
 
 const t = (text: string): Inline => ({ text });
@@ -53,7 +55,7 @@ function buildSections(events: ChangeEvent[], opts: DigestOptions): Section[] {
     : "No changes since the last scan.";
   if (baselines) totals += ` Baseline recorded for ${baselines} new source${baselines === 1 ? "" : "s"}.`;
 
-  const sections: Section[] = [{ heading: `upriver digest — ${opts.generatedAt.slice(0, 10)}`, level: 1, lines: [{ indent: -1, parts: [t(totals)] }] }];
+  const sections: Section[] = [{ heading: `${opts.heading ?? "upriver digest"} — ${opts.generatedAt.slice(0, 10)}`, level: 1, lines: [{ indent: -1, parts: [t(totals)] }] }];
 
   const attention = events.filter((e) => e.borrowedBy?.length);
   if (attention.length) {

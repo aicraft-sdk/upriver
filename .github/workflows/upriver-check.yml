@@ -1,0 +1,27 @@
+name: upriver check
+
+# Blocks a pull request that breaks the policy in upriver.yml (unpinned or unowned links,
+# disallowed upstream hosts or licenses, upstream changes left unreviewed too long).
+on:
+  pull_request:
+    paths:
+      - upriver.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Policy check
+        env:
+          UPRIVER_GITHUB_TOKEN: ${{ secrets.UPRIVER_GITHUB_TOKEN }}
+        run: node src/cli.ts check

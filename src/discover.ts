@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { posix as path } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { spdxFromField } from "./license.ts";
 import type { FileEntry, Resource, ResourceType } from "./types.ts";
 
 const IGNORED = ["node_modules/", "/.git/", "test/fixtures/", "tests/fixtures/"];
@@ -110,6 +111,7 @@ export async function discoverResources(
       files: c.files,
       fileShas: Object.fromEntries(c.files.map((f) => [f, shaOf.get(f) ?? ""])),
       borrowedFrom: str(meta.borrowed_from),
+      license: spdxFromField(meta.license),
     });
   }
   return resources.sort((a, b) => a.key.localeCompare(b.key));

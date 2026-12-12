@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { githubSlug } from "./git.ts";
-import { splitRef, type History, type ScanRecord } from "./history.ts";
+import { baselineOf, splitRef, type History, type ScanRecord } from "./history.ts";
 import type { Config, LineageLink, ResourceType, SourceKind, SourceSnapshot, State } from "./types.ts";
 
 export interface DashboardOptions {
@@ -40,6 +40,9 @@ export interface LineageRow {
   localUrl?: string;
   upstreamUrl?: string;
   commit?: string;
+  /** Upstream commit reviewed and not taken; drift counts from here when set. */
+  declined?: string;
+  kind?: string;
   upstreamHead?: string;
   compareUrl?: string;
   /** Upstream files changed since the pinned commit; null = unknown. */
@@ -114,8 +117,9 @@ export function buildDashboardData(config: Config, state: State, history: Histor
   ].map((l) => {
     const last = checked.get(key(l));
     const upstreamHead = state.sources[splitRef(l.upstream)[0]]?.commit ?? last?.upstreamHead;
-    const changedFiles = l.commit && l.commit === upstreamHead ? []
-      : last && last.commit === l.commit && last.upstreamHead === upstreamHead ? last.changedFiles
+    const base = baselineOf(l);
+    const changedFiles = base && base === upstreamHead ? []
+      : last && baselineOf(last) === base && last.upstreamHead === upstreamHead ? last.changedFiles
       : null;
     return { ...l, upstreamHead, changedFiles };
   });
@@ -136,9 +140,11 @@ export function buildDashboardData(config: Config, state: State, history: Histor
       localUrl: treeUrl(localSnap, localPath),
       upstreamUrl: treeUrl(upSnap, upPath),
       commit: l.commit,
+      ...(l.declined ? { declined: l.declined } : {}),
+      ...(l.kind ? { kind: l.kind } : {}),
       upstreamHead: l.upstreamHead,
-      compareUrl: slug && l.commit && l.upstreamHead && l.commit !== l.upstreamHead
-        ? `https://github.com/${slug}/compare/${l.commit}...${l.upstreamHead}`
+      compareUrl: slug && baselineOf(l) && l.upstreamHead && baselineOf(l) !== l.upstreamHead
+        ? `https://github.com/${slug}/compare/${baselineOf(l)}...${l.upstreamHead}`
         : undefined,
       changedFiles: l.changedFiles,
       status,

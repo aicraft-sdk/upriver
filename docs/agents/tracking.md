@@ -10,11 +10,16 @@ sources:
     branch: main              # optional, default: the remote's default branch
     include: [plugins/foo/]   # optional: only index paths starting with these prefixes
     only: [skill, agent]      # optional: only report these types in the digest
+    owners: ["@alice"]        # optional: owners of this source's resources (else CODEOWNERS, else top-level owners)
+    license: MIT              # optional: SPDX id, overrides the one detected from the repo's LICENSE file
 
 lineage:
   - local: mine:skills/router                 # your resource
     upstream: cc10x:plugins/cc10x/skills/cc10x-router
     commit: 36c7b06a7c846d18cfbf33969ee0a7a2483985af   # upstream commit you adopted (full sha); optional but needed for drift
+    kind: adapted                             # optional: copied | adapted (default) | inspired (ideas only)
+    declined: <sha>                           # optional: upstream commit reviewed and not taken; drift counts from here
+    owners: ["@alice"]                        # optional: who reviews upstream changes for this link
     note: router protocol                     # optional, free text
 
 notify:
@@ -22,6 +27,9 @@ notify:
   githubIssueRepo: owner/name                 # optional: post each digest as an issue there
   slackWebhookEnv: SLACK_WEBHOOK_URL          # optional: env var holding a Slack incoming webhook
 
+owners: ["@acme/platform"]                    # optional: fallback owners
+policy: {}                                    # optional: rules for `upriver check`, see governance.md
+review: { repo: owner/name }                  # optional: where `upriver review` opens PRs, see governance.md
 summaryModel: claude-opus-5-5                 # optional; AI summaries only run when ANTHROPIC_API_KEY is set
 ```
 
@@ -60,6 +68,7 @@ Two ways; use the first unless the user prefers frontmatter.
      - local: mine:skills/hello
        upstream: mp:skills/engineering/diagnosing-bugs
        commit: <full sha>
+       kind: adapted            # copied, adapted or inspired: ask the user if unclear
        note: <what was borrowed>
    ```
 

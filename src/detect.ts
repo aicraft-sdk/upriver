@@ -5,7 +5,7 @@ import type { ChangeEvent, ChangeKind, LineageLink, Resource, SourceConfig, Sour
 
 const TYPE_ORDER = ["plugin", "marketplace", "skill", "agent", "command", "hooks", "cursor-rule", "mcp", "apm"];
 const KIND_ORDER: Record<ChangeKind, number> = {
-  release: 0, "version-drift": 1, tag: 2, "version-bump": 3, added: 4, changed: 5, removed: 6, "first-scan": 7,
+  release: 0, "license-change": 0, "version-drift": 1, tag: 2, "version-bump": 3, added: 4, changed: 5, removed: 6, "first-scan": 7,
 };
 
 export function isUpstreamRef(ref: string, sourceId: string, resourcePath: string): boolean {
@@ -107,6 +107,11 @@ function attachLineage(source: SourceConfig, events: ChangeEvent[], prev: Source
   }
 }
 
+function borrowedFromSource(sourceId: string, lineage: LineageLink[]): Partial<ChangeEvent> {
+  const by = [...new Set(lineage.filter((l) => l.upstream.startsWith(`${sourceId}:`)).map((l) => l.local))];
+  return by.length ? { borrowedBy: by } : {};
+}
+
 export function detectChanges(source: SourceConfig, prev: SourceSnapshot | undefined, next: SourceSnapshot, lineage: LineageLink[]): ChangeEvent[] {
   const events: ChangeEvent[] = [];
   if (!prev) {
@@ -123,6 +128,14 @@ export function detectChanges(source: SourceConfig, prev: SourceSnapshot | undef
       events.push({ sourceId: source.id, sourceKind: source.kind, kind: "tag", to: tag, summary: `Tagged ${tag}` });
     }
     events.push(...diffResources(source, prev, next));
+    // Snapshots from before license tracking have no license: no event for those.
+    if (prev.license !== undefined && next.license !== undefined && prev.license !== next.license) {
+      events.push({
+        sourceId: source.id, sourceKind: source.kind, kind: "license-change", from: prev.license, to: next.license,
+        summary: `License changed from ${prev.license} to ${next.license}`,
+        ...(source.kind === "watched" ? borrowedFromSource(source.id, lineage) : {}),
+      });
+    }
   }
   const drift = driftEvent(source, prev, next);
   if (drift) events.push(drift);

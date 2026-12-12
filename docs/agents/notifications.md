@@ -5,6 +5,25 @@
 - **GitHub issue**: set `notify.githubIssueRepo: owner/name` and provide `GITHUB_TOKEN` or `UPRIVER_GITHUB_TOKEN` with issues write on that repo. Issues are titled `upriver digest YYYY-MM-DD` with the label `upriver-digest`.
 - **Slack**: set the `SLACK_WEBHOOK_URL` env var to an incoming-webhook URL (or name another env var with `notify.slackWebhookEnv`).
 
+## Routes
+
+Send a team only the changes it owns, in its own channel, besides the main digest. A route matches an event when every criterion it sets matches; `owners` are compared with the event's owners (see [governance.md](governance.md#owners)).
+
+```yaml
+notify:
+  routes:
+    - name: platform team
+      owners: ["@acme/platform"]     # changes owned by this team
+      sources: [cc10x]               # optional: only these sources
+      kinds: [changed, release, license-change]   # optional
+      borrowedOnly: true             # optional: only upstream changes to things they borrowed
+      slackWebhookEnv: SLACK_PLATFORM_WEBHOOK_URL # env var with that channel's webhook
+      githubIssueRepo: acme/ai-registry           # optional: also an issue, titled "...: platform team"
+      assignees: [alice]             # optional: issue assignees (users, not teams)
+```
+
+`upriver scan --dry-run` prints how many events each route would get.
+
 A scan with no real changes (including the first, baseline scan) posts nothing; add `--notify-empty` to post anyway, for example to test the setup once.
 
 ## Secrets
@@ -38,6 +57,8 @@ To scan a different repo's `upriver.yml` from Actions instead, copy the workflow
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 ```
 
-Keep the `permissions` (`contents: write`, `issues: write`) and the "Commit state" step.
+Keep the `permissions` (`contents: write`, `issues: write`, `pull-requests: write`) and the "Commit state" step.
+
+The workflow also runs `upriver review` (one PR per borrowed resource whose upstream moved; see [governance.md](governance.md#review-prs-upriver-review)) and a report-only `upriver check --offline` into the run summary. For the review step, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**, or delete the step.
 
 Changing the schedule: edit the `cron` line (UTC).
