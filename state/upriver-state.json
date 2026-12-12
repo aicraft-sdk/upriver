@@ -4,9 +4,11 @@
     "craftflow": {
       "sourceId": "craftflow",
       "repo": "aicraft-sdk/craftflow",
-      "commit": "d9a7efd4d02ffd42c6de0675fe98522043765883",
-      "scannedAt": "2026-12-11T22:42:25.542Z",
+      "commit": "cd5703f219d3b824f65d8fa81ecb7fdb7945a97c",
+      "scannedAt": "2026-12-12T21:21:49.872Z",
       "tags": [
+        "v1.62.1",
+        "v1.62.0",
         "v1.61.0",
         "v1.60.0",
         "v1.59.1",
@@ -91,6 +93,18 @@
         "v1.1.0"
       ],
       "releases": [
+        {
+          "tag": "v1.62.1",
+          "name": "v1.62.1",
+          "publishedAt": "2026-12-12T12:00:54Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.62.1"
+        },
+        {
+          "tag": "v1.62.0",
+          "name": "v1.62.0",
+          "publishedAt": "2026-12-12T10:06:50Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.62.0"
+        },
         {
           "tag": "v1.61.0",
           "name": "v1.61.0",
@@ -198,18 +212,6 @@
           "name": "v1.50.0",
           "publishedAt": "2026-12-07T01:51:10Z",
           "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.50.0"
-        },
-        {
-          "tag": "v1.49.0",
-          "name": "v1.49.0",
-          "publishedAt": "2026-12-06T11:30:02Z",
-          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.49.0"
-        },
-        {
-          "tag": "v1.48.1",
-          "name": "v1.48.1",
-          "publishedAt": "2026-12-04T17:44:52Z",
-          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.48.1"
         }
       ],
       "resources": {
@@ -538,14 +540,14 @@
           "type": "marketplace",
           "path": ".claude-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.61.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.61.0",
-          "hash": "7e3d9de6b0c7f4b1e58ae337653e878e0d1c3312f7b03c72ba01ec49e8297ff9",
+          "description": "craftflow v1.62.1 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.62.1",
+          "hash": "f79d970e4c6b0a7d1c897a706af5909227b795d7f98a2f35cb039efe574e22d1",
           "files": [
             ".claude-plugin/marketplace.json"
           ],
           "fileShas": {
-            ".claude-plugin/marketplace.json": "a5833472c747c21e43219b8c8698c7f0171857b6"
+            ".claude-plugin/marketplace.json": "f7fe472144b1327c03eb8495388b87958d3d566a"
           }
         },
         "marketplace:plugins/craftflow/.claude-plugin/marketplace.json": {
@@ -567,14 +569,14 @@
           "type": "marketplace",
           "path": "plugins/craftflow/.cursor-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.61.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.61.0",
-          "hash": "1647439892a1dd40c2add96a7d151310c17a10244e39f27692023b8e2764a536",
+          "description": "craftflow v1.62.1 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.62.1",
+          "hash": "dbde773f2fe0ba003fea330fde6b54912ca64831f9efe8751b0a07430f8d5f4c",
           "files": [
             "plugins/craftflow/.cursor-plugin/marketplace.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/marketplace.json": "65cef4f8a01e5781f814ed1d8b1484e4063effc1"
+            "plugins/craftflow/.cursor-plugin/marketplace.json": "e79751451144871215ec41c1a0031fbfa2aa3e0c"
           }
         },
         "plugin:plugins/craftflow/.claude-plugin/plugin.json": {
@@ -583,14 +585,15 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.61.0",
-          "hash": "23fac32900d8ad7588e43da2a964fac8d642f94711450055c01e1b3cbacfd332",
+          "version": "1.62.1",
+          "hash": "f792c9734accf8ce7239f9f7980a311b03a02d48001349ae2ab502919dcd9265",
           "files": [
             "plugins/craftflow/.claude-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.claude-plugin/plugin.json": "7031c21b55b143787ea61146d29c286302bd6023"
-          }
+            "plugins/craftflow/.claude-plugin/plugin.json": "4f58a8f61a6fe729ac9a8e55a80d508cfa63621a"
+          },
+          "license": "MIT"
         },
         "plugin:plugins/craftflow/.cursor-plugin/plugin.json": {
           "key": "plugin:plugins/craftflow/.cursor-plugin/plugin.json",
@@ -598,14 +601,15 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.61.0",
-          "hash": "6cc567039fd463344e1fa42319d4711ccafb96a1ff58b119ac861310aca5dfca",
+          "version": "1.62.1",
+          "hash": "cfe14f8b168b79134d3de69af51202dbace09196c63a6c33f9020e68a39879da",
           "files": [
             "plugins/craftflow/.cursor-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/plugin.json": "cd183fd94ff6135bbd0202589ee62e8e28f332b1"
-          }
+            "plugins/craftflow/.cursor-plugin/plugin.json": "bc7c8d50b70a200a1daef23a4ea64e387103bdb3"
+          },
+          "license": "MIT"
         },
         "skill:plugins/craftflow/skills/agent-native-repo": {
           "key": "skill:plugins/craftflow/skills/agent-native-repo",
@@ -943,13 +947,13 @@
           "path": "plugins/craftflow/skills/cursor-router",
           "name": "cursor-router",
           "description": "Craftflow router for Cursor agent mode; loaded by the Cursor rule, not by Claude Code.",
-          "hash": "5075108c54dd0c4c9ccc0beaad81b6a68bea332b321bca7917583c96e8c90e77",
+          "hash": "7b868845a5e85c5d35e9691a6bf94ef37a83aac691feba29ab5fc995bd7ec639",
           "files": [
             "plugins/craftflow/skills/cursor-router/SKILL.md",
             "plugins/craftflow/skills/cursor-router/references/routes.md"
           ],
           "fileShas": {
-            "plugins/craftflow/skills/cursor-router/SKILL.md": "93ae9c3112007a8a37fb24a559cb51d03902679e",
+            "plugins/craftflow/skills/cursor-router/SKILL.md": "d8985c741b7b5f58ed9fb4c0a10eca9c9ec13c7c",
             "plugins/craftflow/skills/cursor-router/references/routes.md": "ebd8aa8e6e98a33ac908ce9253ca40511f4e5f2c"
           }
         },
@@ -1427,13 +1431,14 @@
             "plugins/craftflow/skills/workspace-setup/SKILL.md": "67a327080f91eb735370481814913691efed2ef6"
           }
         }
-      }
+      },
+      "license": "none"
     },
     "cc10x": {
       "sourceId": "cc10x",
       "repo": "romiluz13/cc10x",
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "scannedAt": "2026-12-11T22:42:26.497Z",
+      "scannedAt": "2026-12-12T21:21:50.887Z",
       "tags": [
         "v12.10.0",
         "v12.9.1",
@@ -1811,7 +1816,8 @@
           ],
           "fileShas": {
             "plugins/cc10x/.claude-plugin/plugin.json": "af676bd489d13fc22a6a2dcf60aee1ac743d4326"
-          }
+          },
+          "license": "MIT"
         },
         "skill:plugins/cc10x/skills/agent-common": {
           "key": "skill:plugins/cc10x/skills/agent-common",
@@ -2217,13 +2223,14 @@
             "plugins/cc10x/skills/verification/references/live-production-testing.md": "7242bc0bee50f63130618522e78ec0f922a1c091"
           }
         }
-      }
+      },
+      "license": "MIT"
     },
     "caldoai-skills": {
       "sourceId": "caldoai-skills",
       "repo": "caldoai/skills",
       "commit": "d5b68dace378219890d821adb3685538e2c69b04",
-      "scannedAt": "2026-12-11T22:42:26.930Z",
+      "scannedAt": "2026-12-12T21:21:51.399Z",
       "tags": [],
       "releases": [],
       "resources": {
@@ -2269,13 +2276,14 @@
             "skills/untangle-codebase/SKILL.md": "102ff57803e504876f6eb9b412e4eb0f6c576350"
           }
         }
-      }
+      },
+      "license": "MIT"
     },
     "testectomy": {
       "sourceId": "testectomy",
       "repo": "felipebasurto/testectomy",
       "commit": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "scannedAt": "2026-12-11T22:42:27.777Z",
+      "scannedAt": "2026-12-12T21:21:52.350Z",
       "tags": [
         "v1.4.1"
       ],
@@ -2315,7 +2323,8 @@
           ],
           "fileShas": {
             ".claude-plugin/plugin.json": "1df860aead5ade4a9707c9b1e01bb19ff922f59b"
-          }
+          },
+          "license": "MIT"
         },
         "plugin:.cursor-plugin/plugin.json": {
           "key": "plugin:.cursor-plugin/plugin.json",
@@ -2330,7 +2339,8 @@
           ],
           "fileShas": {
             ".cursor-plugin/plugin.json": "5f140beb3b8a2807949b7098509812db6e5b8e8c"
-          }
+          },
+          "license": "MIT"
         },
         "skill:skills/testectomy": {
           "key": "skill:skills/testectomy",
@@ -2353,15 +2363,17 @@
             "skills/testectomy/agents/openai.yaml": "8630db1e966ea87657e12e5ade17846bff08387b",
             "skills/testectomy/expect-tests.md": "e462f7b1749391cf0a6c2835cf12d429726950ea",
             "skills/testectomy/spec-format.md": "93c767b90501137a7af6b0fc449fb0d72f4266d0"
-          }
+          },
+          "license": "MIT"
         }
-      }
+      },
+      "license": "MIT"
     },
     "mattpocock-skills": {
       "sourceId": "mattpocock-skills",
       "repo": "mattpocock/skills",
-      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-      "scannedAt": "2026-12-11T22:42:28.401Z",
+      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "scannedAt": "2026-12-12T21:21:53.103Z",
       "tags": [
         "v1.3.2",
         "v1.3.1",
@@ -2477,7 +2489,8 @@
           ],
           "fileShas": {
             ".claude-plugin/plugin.json": "c4d506e7313e47a225263f8ea882f83b3dff1bf9"
-          }
+          },
+          "license": "MIT"
         },
         "skill:skills/engineering/ask-matt": {
           "key": "skill:skills/engineering/ask-matt",
@@ -2713,7 +2726,7 @@
           "path": "skills/engineering/setup-matt-pocock-skills",
           "name": "setup-matt-pocock-skills",
           "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
-          "hash": "89b12b70be4b10a8879859b2c971279882c2190cc20b7306b51976464322747a",
+          "hash": "d30966576aaaa7c14396b27dffaeaafe00e6ab4ff5cbb861b7885b1d77f5968d",
           "files": [
             "skills/engineering/setup-matt-pocock-skills/SKILL.md",
             "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml",
@@ -2727,9 +2740,9 @@
             "skills/engineering/setup-matt-pocock-skills/SKILL.md": "200b2da1d7b759971d3c2fa9a2f4aabfe671c9e0",
             "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml": "65a0da8128c98051183235e490767a8065310868",
             "skills/engineering/setup-matt-pocock-skills/domain.md": "4032de016c1e91119d33d477633e2b8f265f4195",
-            "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": "b23302054118ffad6000140da3980ad6c1e0c4d7",
-            "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
-            "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md": "0209a19af92c9c485cf3acc3d9e253171517ea17",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": "46a25ac868f7d8e645022ac473ddb66cd82ddb77",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": "8a1195db864dbf6a8b2f32350a648c7c98916800",
+            "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md": "8b26afbb7579a0cb7c63a84b21747b55e240a09b",
             "skills/engineering/setup-matt-pocock-skills/triage-labels.md": "5276464244857a3cc29890ff4a978a197b21f3fc"
           }
         },
@@ -2811,13 +2824,13 @@
           "path": "skills/engineering/wayfinder",
           "name": "wayfinder",
           "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
-          "hash": "03f6f7098d31519cbdb68d89e2530aaa265f9db7434d3a989a68ad5a5522a513",
+          "hash": "331c86b410424ec194d219421c5821dce8c03f8ba64d2acf415205d72060b13f",
           "files": [
             "skills/engineering/wayfinder/SKILL.md",
             "skills/engineering/wayfinder/agents/openai.yaml"
           ],
           "fileShas": {
-            "skills/engineering/wayfinder/SKILL.md": "ae9a3a3884a978e7661e65bf3b08c30699659e27",
+            "skills/engineering/wayfinder/SKILL.md": "34e2fcad2a5deb7a0e45bf4d59edaed82664b7b7",
             "skills/engineering/wayfinder/agents/openai.yaml": "b37544751e0570f9df8de6c02aef238de8c3e1e0"
           }
         },
@@ -3191,13 +3204,14 @@
             "skills/productivity/writing-for-agents/agents/openai.yaml": "079c933b75743dec18b5d0c01006def20b6aad26"
           }
         }
-      }
+      },
+      "license": "MIT"
     },
     "unslop-ui": {
       "sourceId": "unslop-ui",
       "repo": "felipebasurto/unslop-ui",
       "commit": "78cf65d311da128c7f0a9ea25f62731056834251",
-      "scannedAt": "2026-12-11T22:42:29.036Z",
+      "scannedAt": "2026-12-12T21:21:53.833Z",
       "tags": [
         "v1.0.2",
         "v1.0.1",
@@ -3279,7 +3293,8 @@
           ],
           "fileShas": {
             ".claude-plugin/plugin.json": "e12ba00c84ec9495a6316ce8a0f153a5268b6f4d"
-          }
+          },
+          "license": "MIT"
         },
         "plugin:.cursor-plugin/plugin.json": {
           "key": "plugin:.cursor-plugin/plugin.json",
@@ -3294,7 +3309,8 @@
           ],
           "fileShas": {
             ".cursor-plugin/plugin.json": "69e808f80bc1a504994c2b01a702e27e9ba005b2"
-          }
+          },
+          "license": "MIT"
         },
         "skill:skills/unslop-ui": {
           "key": "skill:skills/unslop-ui",
@@ -3317,9 +3333,11 @@
             "skills/unslop-ui/references/examples.md": "79647af629dec58b5c8c9cac59a144d64ffdd282",
             "skills/unslop-ui/references/surface.md": "c1af82b95d10807bcedcd2cfb3dbfc72995864fb",
             "skills/unslop-ui/references/taste.md": "d20d9079a3c9517ea71f3a3363f090455a3e03a3"
-          }
+          },
+          "license": "MIT"
         }
-      }
+      },
+      "license": "MIT"
     }
   }
 }
