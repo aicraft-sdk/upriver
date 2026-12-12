@@ -1,6 +1,6 @@
 {
   "name": "upriver",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Set up upriver, track your AI resources and what you borrowed them from, check for upstream changes, and configure notifications.",
   "homepage": "https://github.com/aicraft-sdk/upriver",
   "repository": "https://github.com/aicraft-sdk/upriver",

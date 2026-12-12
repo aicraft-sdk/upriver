@@ -5,6 +5,13 @@ import { parse as parseYaml } from "yaml";
 import type { Config, LineageLink, SourceConfig, State } from "./types.ts";
 
 const KINDS = new Set(["owned", "watched"]);
+const LINEAGE_KINDS = new Set(["copied", "adapted", "inspired"]);
+
+function stringList(v: unknown, what: string, file: string): void {
+  if (v !== undefined && (!Array.isArray(v) || v.some((x) => typeof x !== "string"))) {
+    throw new Error(`${file}: ${what} must be a list of strings`);
+  }
+}
 
 export interface LoadOptions {
   /** Accept a missing file or an empty "sources" list (the local UI starts from nothing). */
@@ -25,6 +32,7 @@ export function parseConfig(text: string, file: string, opts: LoadOptions = {}):
   for (const s of sources) {
     if (!s.id || !s.repo) throw new Error(`${file}: every source needs "id" and "repo"`);
     if (!KINDS.has(s.kind)) throw new Error(`${file}: source "${s.id}" kind must be owned or watched`);
+    stringList(s.owners, `source "${s.id}" owners`, file);
     if (ids.has(s.id)) throw new Error(`${file}: duplicate source id "${s.id}"`);
     ids.add(s.id);
   }
@@ -34,11 +42,28 @@ export function parseConfig(text: string, file: string, opts: LoadOptions = {}):
     if (!l.local?.includes(":") || !l.upstream?.includes(":")) {
       throw new Error(`${file}: lineage entries need local and upstream as "<sourceId>:<path>"`);
     }
+    if (l.kind !== undefined && !LINEAGE_KINDS.has(l.kind)) {
+      throw new Error(`${file}: lineage kind must be copied, adapted or inspired (${l.local})`);
+    }
+    stringList(l.owners, `lineage owners (${l.local})`, file);
   }
+  stringList(raw.owners, "owners", file);
+  const notify = (raw.notify ?? {}) as Config["notify"];
+  if (notify.routes !== undefined && !Array.isArray(notify.routes)) throw new Error(`${file}: notify.routes must be a list`);
+  for (const r of notify.routes ?? []) {
+    for (const k of ["owners", "sources", "kinds", "assignees"] as const) stringList(r[k], `notify.routes ${k}`, file);
+    if (!r.slackWebhookEnv && !r.githubIssueRepo) throw new Error(`${file}: each notify route needs slackWebhookEnv or githubIssueRepo`);
+  }
+  const policy = raw.policy as Config["policy"];
+  if (policy !== undefined && (typeof policy !== "object" || policy === null)) throw new Error(`${file}: policy must be a map`);
+  for (const k of ["allowedHosts", "allowedOwners", "allowedLicenses"] as const) stringList(policy?.[k], `policy.${k}`, file);
   return {
     sources,
     lineage,
-    notify: (raw.notify ?? {}) as Config["notify"],
+    notify,
+    ...(raw.owners ? { owners: raw.owners as string[] } : {}),
+    ...(policy ? { policy } : {}),
+    ...(raw.review ? { review: raw.review as Config["review"] } : {}),
     summaryModel: raw.summaryModel as string | undefined,
   };
 }

@@ -12,6 +12,7 @@ It does not install anything. Claude Code and Cursor marketplaces, Microsoft APM
 - **Lineage ("borrowed from")**: declare it in `upriver.yml` or as `borrowed_from: <source>:<path>` in a skill or agent frontmatter. Changes to those upstream resources go to the top of the digest under *Needs your attention*.
 - **AI summaries** (optional): with `ANTHROPIC_API_KEY`, each changed resource gets a one or two sentence summary of its diff, plus a "worth pulling in?" note for borrowed ones.
 - **Digest**: Markdown file always; a GitHub issue and/or Slack message when something changed.
+- **Team features**: owners (with CODEOWNERS fallback), license tracking, per-team notification routes, a `upriver check` policy gate for CI, one review PR per borrowed resource whose upstream moved, and a generated NOTICE. See [Team use](#team-use).
 
 Example (craftflow v1.47.0 → HEAD and cc10x v12.8.0 → HEAD):
 
@@ -51,6 +52,9 @@ npm ci
 node src/cli.ts list                 # inventory of every source
 node src/cli.ts scan --dry-run       # print the digest, change nothing
 node src/cli.ts scan                 # save state, write digest.md, notify
+node src/cli.ts check                # policy check (exit 1 on errors), writes nothing
+node src/cli.ts review --dry-run     # review PRs it would open for upstream changes
+node src/cli.ts notice               # attribution for everything borrowed
 npm test
 ```
 
@@ -105,6 +109,17 @@ Options: `--dir <repo>` (default: current folder), `--port <n>` (default 4477, a
 
 **Snapshot.** `upriver dashboard [--all] --out site/index.html` writes the same page as one read-only HTML file, for sharing or as a CI artifact.
 
+## Team use
+
+Everything stays in `upriver.yml`; no server. Full reference: [docs/agents/governance.md](docs/agents/governance.md).
+
+- **Owners.** `owners: ["@alice", "@org/team"]` on a lineage link, a source, or the whole file; otherwise the source repo's CODEOWNERS for the resource path. Each change in the digest carries its owners.
+- **Licenses.** Each scan records the SPDX license of every source (repo-root LICENSE) and of resources with a `license:` field, and reports license changes. Lineage links say how much was taken: `kind: copied | adapted | inspired`.
+- **Routes.** `notify.routes` sends a team only its changes (by owner, source, change kind or "borrowed only"), to its own Slack webhook or GitHub issue.
+- **Policy check.** A `policy:` block (allowed hosts, owners and licenses, pinned links, owners required, max days an upstream change may wait) checked by `upriver check`, which exits 1 on errors. `.github/workflows/upriver-check.yml` runs it on PRs that change `upriver.yml`.
+- **Review PRs.** `upriver review` opens one PR per borrowed resource whose upstream moved: it moves the link's pinned commit and shows the upstream diff, license, owners and an optional AI summary, with the owners requested as reviewers. Merge to adopt; close to decline (the next run records `declined:` and stays quiet until the upstream moves again). The daily Action runs it; it needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+- **NOTICE.** `upriver notice` writes the attribution file from lineage.
+
 ## Configure
 
 See `upriver.yml`, or edit it from `upriver ui`. Find resource paths for lineage with `node src/cli.ts list` (the UI suggests them in Add link after a Sync). Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
@@ -124,16 +139,23 @@ See `upriver.yml`, or edit it from `upriver ui`. Find resource paths for lineage
 
 - **Phase 0 (this)**: scheduled scan, digest, lineage, AI summaries.
 - **Phase 1**: small service + dashboard (catalog, version timeline, "N versions behind"), GitHub webhooks for owned repos, one-click update PRs (marketplace entry, `apm.yml` pin, `borrowed_from` commit), instant alerts and per-source rules.
+- **Phase A (team-ready repo, done)**: owners, licenses, routes, `upriver check`, review PRs, NOTICE.
+- **Phase B (org hub)**: an org hub repo with a GitHub App that discovers every repo and aggregates one catalog; risk scan of borrowed hooks/MCP/scripts; who consumes which plugin.
 - **Phase 2/3**: team and company catalog (GitHub App for org repos, SSO), MCP Registry-shaped read API.
 
 ## Layout
 
 ```
-src/cli.ts        CLI (scan, list, ui, workspace, dashboard)
+src/cli.ts        CLI (scan, list, check, review, notice, ui, workspace, dashboard)
 src/server.ts     upriver ui: localhost server, Sync and edit API
 src/edit.ts       edits to upriver.yml that keep comments
 src/project.ts    per-repo paths, local repo sources, ~/.upriver workspace
 src/history.ts    scan history and lineage drift (state/upriver-history.json)
+src/owners.ts     owners: lineage, source, CODEOWNERS, top level
+src/license.ts    SPDX detection from LICENSE files
+src/policy.ts     upriver check: policy rules
+src/review.ts     upriver review: one PR per upstream change to a borrowed resource
+src/notice.ts     upriver notice: attribution from lineage
 src/dashboard.ts  dashboard data model and page (page in dashboard/)
 src/scan.ts       one scan: snapshot sources, detect, summarize, build digest
 src/git.ts        git CLI wrapper (shallow fetch, ls-tree, tags, diff)

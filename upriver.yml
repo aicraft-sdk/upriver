@@ -1,9 +1,14 @@
 # What upriver watches. "owned" = repos you publish; "watched" = upstreams you borrow ideas from.
 # Private repos work with UPRIVER_GITHUB_TOKEN (fine-grained, read-only Contents + Metadata).
+
+# Who owns what. Order: lineage owners, then source owners, then the repo's CODEOWNERS, then this.
+owners: ["@volkz"]
+
 sources:
   - id: craftflow
     repo: aicraft-sdk/craftflow
     kind: owned
+    owners: ["@volkz"]   # requested as reviewers on review PRs for craftflow's borrowed resources
   - id: cc10x
     repo: romiluz13/cc10x
     kind: watched
@@ -23,6 +28,8 @@ sources:
     kind: watched
 
 # "I adapted X from Y": local and upstream are "<sourceId>:<resource path>" (see `upriver list`).
+# kind: copied (code or text), adapted (reworked, the default) or inspired (ideas only).
+# declined: an upstream commit whose changes were reviewed and not taken (written by `upriver review`).
 # You can also put `borrowed_from: cc10x:plugins/cc10x/skills/<name>` in a SKILL.md or agent frontmatter.
 # Seeded from the craftflow NOTICE file (2026-12-08). commit = the upstream commit craftflow adapted from.
 # Not tracked here: craftflow scripts and templates (upriver tracks skills, agents, hooks and plugins only),
@@ -63,6 +70,7 @@ lineage:
   - local: craftflow:plugins/craftflow/skills/untangle-codebase
     upstream: caldoai-skills:skills/untangle-codebase
     commit: 442c29918339cc8dbf09ae27aaf17b05745465a3
+    kind: inspired
     note: tangle categories and five-step method, concepts only (NOTICE)
   - local: craftflow:plugins/craftflow/skills/test-driven-development
     upstream: testectomy:skills/testectomy
@@ -87,9 +95,32 @@ lineage:
   - local: craftflow:plugins/craftflow/skills/frontend-design-critique
     upstream: unslop-ui:skills/unslop-ui
     commit: 32279dec96ef20a4a0ac47a5b113e48dda6b3b6e
+    kind: copied
     note: ui_tells counter, fixtures, taste.md; code copied with changes (NOTICE)
 
 notify:
   markdownPath: digest.md
   githubIssueRepo: aicraft-sdk/upriver   # post each digest as an issue here (Actions GITHUB_TOKEN can do this)
   # slackWebhookEnv: SLACK_WEBHOOK_URL
+  # Routes send matching changes to a team's own channel, besides the main digest:
+  # routes:
+  #   - name: platform team
+  #     owners: ["@aicraft-sdk/platform"]   # changes owned by this team
+  #     borrowedOnly: true                  # only upstream changes to things they borrowed
+  #     slackWebhookEnv: SLACK_PLATFORM_WEBHOOK_URL
+  #     githubIssueRepo: aicraft-sdk/upriver
+  #     assignees: ["volkz"]
+
+# `upriver check` fails CI when one of these rules is broken.
+policy:
+  allowedHosts: [github.com]
+  allowedLicenses: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC]   # for copied and adapted upstreams
+  requirePinned: true     # every lineage link records the upstream commit it came from
+  requireOwners: true     # every owned source and link has someone to review upstream changes
+  maxReviewDays: 30       # an upstream change waits at most this long for adopt or decline
+  # allowedOwners: [romiluz13, caldoai, felipebasurto, mattpocock]
+
+# `upriver review` opens one PR per borrowed resource whose upstream moved, here.
+review:
+  repo: aicraft-sdk/upriver
+  # reviewers: ["@aicraft-sdk/security"]   # also requested on every review PR

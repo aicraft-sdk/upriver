@@ -11,8 +11,9 @@ on:
         default: false
 
 permissions:
-  contents: write # commit state/upriver-state.json back
+  contents: write # commit state/ and recorded declines in upriver.yml back; push review branches
   issues: write # post the digest as an issue
+  pull-requests: write # open one review PR per borrowed resource whose upstream moved
 
 concurrency:
   group: upriver-scan
@@ -37,11 +38,20 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node src/cli.ts scan ${{ inputs.notify_empty && '--notify-empty' || '' }}
+      # Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+      - name: Open review PRs for upstream changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node src/cli.ts review
+      - name: Policy check (report only)
+        continue-on-error: true
+        run: node src/cli.ts check --offline >> "$GITHUB_STEP_SUMMARY"
       - name: Commit state
         run: |
           git config user.name "upriver[bot]"
           git config user.email "upriver-bot@users.noreply.github.com"
-          git add state/
+          git add state/ upriver.yml
           git diff --cached --quiet || git commit -m "chore(state): upriver scan $(date -u +%F)"
           git push
       - uses: actions/upload-artifact@v4

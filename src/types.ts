@@ -25,6 +25,10 @@ export interface SourceConfig {
   include?: string[];
   /** Only report these resource types for this source. Default: all. */
   only?: ResourceType[];
+  /** GitHub users or teams ("@alice", "@org/team") who own this source's resources. */
+  owners?: string[];
+  /** SPDX license id; overrides the one detected from the repo's LICENSE file. */
+  license?: string;
 }
 
 export interface LineageLink {
@@ -34,7 +38,59 @@ export interface LineageLink {
   upstream: string;
   /** Upstream commit that was last reviewed/adopted. Optional. */
   commit?: string;
+  /** Upstream commit whose changes were reviewed and not taken. Drift is counted from here when set. */
+  declined?: string;
+  /** How much was taken: copied (code or text), adapted (reworked), inspired (ideas only). Default adapted. */
+  kind?: LineageKind;
+  /** Who reviews upstream changes for this link; default: the local source's owners or CODEOWNERS. */
+  owners?: string[];
   note?: string;
+}
+
+export type LineageKind = "copied" | "adapted" | "inspired";
+
+/** Send the events that match to their own channel, in addition to the main digest. */
+export interface NotifyRoute {
+  /** Label used in logs, e.g. "platform team". */
+  name?: string;
+  /** Match events whose owners include one of these. */
+  owners?: string[];
+  /** Match events from these source ids. */
+  sources?: string[];
+  /** Match these change kinds. */
+  kinds?: ChangeKind[];
+  /** Match only changes to upstream resources you borrowed from. */
+  borrowedOnly?: boolean;
+  slackWebhookEnv?: string;
+  githubIssueRepo?: string;
+  /** GitHub users assigned to the route's issue (without "@"; teams are skipped). */
+  assignees?: string[];
+}
+
+export interface PolicyConfig {
+  /** Hosts watched sources may live on, e.g. ["github.com"]. Local paths are always allowed. */
+  allowedHosts?: string[];
+  /** GitHub owners (users or orgs) watched sources may belong to. */
+  allowedOwners?: string[];
+  /** SPDX ids allowed for upstreams you copied or adapted from. */
+  allowedLicenses?: string[];
+  /** Every lineage link must carry the upstream commit it was taken from. */
+  requirePinned?: boolean;
+  /** Every owned source and lineage link must resolve to an owner. */
+  requireOwners?: boolean;
+  /** Days an upstream change may wait for review before it is a violation. */
+  maxReviewDays?: number;
+}
+
+export interface ReviewConfig {
+  /** "owner/name" of the repo that holds this upriver.yml; review PRs open there. Default: $GITHUB_REPOSITORY. */
+  repo?: string;
+  /** Base branch of review PRs. Default: the repo's default branch. */
+  base?: string;
+  /** Path of upriver.yml inside that repo. Default: upriver.yml. */
+  configPath?: string;
+  /** Reviewers added to every review PR besides the link's owners, e.g. a security team. */
+  reviewers?: string[];
 }
 
 export interface NotifyConfig {
@@ -44,12 +100,17 @@ export interface NotifyConfig {
   githubIssueRepo?: string;
   /** Write the digest markdown here. Default "digest.md". */
   markdownPath?: string;
+  routes?: NotifyRoute[];
 }
 
 export interface Config {
   sources: SourceConfig[];
   lineage: LineageLink[];
   notify: NotifyConfig;
+  /** Default owners for anything without its own owners or CODEOWNERS entry. */
+  owners?: string[];
+  policy?: PolicyConfig;
+  review?: ReviewConfig;
   /** Claude model for change summaries; summaries are off when ANTHROPIC_API_KEY is unset. */
   summaryModel?: string;
 }
@@ -76,6 +137,8 @@ export interface Resource {
   fileShas: Record<string, string>;
   /** From SKILL.md / agent frontmatter `borrowed_from:` ("<sourceId>:<path>" or a URL). */
   borrowedFrom?: string;
+  /** `license:` from the manifest or frontmatter. */
+  license?: string;
 }
 
 export interface SourceSnapshot {
@@ -86,6 +149,10 @@ export interface SourceSnapshot {
   tags: string[]; // tag names, newest first by semver where possible
   releases: { tag: string; name: string; publishedAt: string; url: string }[];
   resources: Record<string, Resource>; // by key
+  /** SPDX id detected from the repo-root LICENSE file. */
+  license?: string;
+  /** CODEOWNERS rules of the repo, in file order: [pattern, owners]. */
+  codeowners?: [string, string[]][];
 }
 
 export interface State {
@@ -101,6 +168,7 @@ export type ChangeKind =
   | "added"
   | "removed"
   | "changed"
+  | "license-change"
   | "version-drift"; // manifest version is ahead of the latest tag/release (untagged release)
 
 export interface ChangeEvent {
@@ -118,6 +186,8 @@ export interface ChangeEvent {
   summary: string;
   /** Local resources that borrowed from this resource (filled for watched sources). */
   borrowedBy?: string[];
+  /** Who owns this change: the owners of the borrowing links, or of the owned source. */
+  owners?: string[];
   url?: string;
 }
 

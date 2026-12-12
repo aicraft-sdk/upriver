@@ -5,6 +5,8 @@ import { buildDigest } from "./digest.ts";
 import { discoverResources } from "./discover.ts";
 import * as git from "./git.ts";
 import { lineageStatus, type LineageStatus } from "./history.ts";
+import { detectLicense, LICENSE_FILE } from "./license.ts";
+import { CODEOWNERS_PATHS, ownersOfLink, ownersOfRef, parseCodeowners } from "./owners.ts";
 import { DEFAULT_MODEL, summariesEnabled, summarizeChange } from "./summarize.ts";
 import type { ChangeEvent, Config, Digest, LineageLink, SourceConfig, SourceSnapshot, State } from "./types.ts";
 
@@ -14,6 +16,8 @@ export interface ScanOptions {
   log: (msg: string) => void;
   summarize?: boolean;
   now?: Date;
+  /** Last scan's lineage statuses, so review deadlines survive across scans. */
+  previousLineage?: LineageStatus[];
 }
 
 export interface ScanResult {
@@ -22,6 +26,8 @@ export interface ScanResult {
   errors: { sourceId: string; error: string }[];
   /** Each lineage link checked against the upstream's current commit. */
   lineage: LineageStatus[];
+  /** Builds a digest of a subset of this scan's events (for notification routes). */
+  digestOf: (events: ChangeEvent[], heading?: string) => Digest;
 }
 
 async function fetchReleases(repo: string, token?: string): Promise<SourceSnapshot["releases"]> {
@@ -43,7 +49,13 @@ export async function snapshotSource(source: SourceConfig, opts: ScanOptions): P
     fetchReleases(source.repo, opts.token).catch(() => []),
     git.lsTree(dir, commit),
   ]);
-  const resources = await discoverResources(files, (p) => git.readFile(dir, commit, p), source.include);
+  const read = (p: string) => git.readFile(dir, commit, p);
+  const resources = await discoverResources(files, read, source.include);
+  const licenseFile = files.find((f) => LICENSE_FILE.test(f.path));
+  const license = source.license
+    ?? (licenseFile ? detectLicense(await read(licenseFile.path).catch(() => "")) ?? "unknown" : "none");
+  const ownersFile = CODEOWNERS_PATHS.find((p) => files.some((f) => f.path === p));
+  const codeowners = ownersFile ? parseCodeowners(await read(ownersFile).catch(() => "")) : undefined;
   return {
     dir,
     snap: {
@@ -54,6 +66,8 @@ export async function snapshotSource(source: SourceConfig, opts: ScanOptions): P
       tags,
       releases,
       resources: Object.fromEntries(resources.map((r) => [r.key, r])),
+      license,
+      ...(codeowners?.length ? { codeowners } : {}),
     },
   };
 }
@@ -101,6 +115,22 @@ async function addSummaries(
   return out;
 }
 
+/** Fills ChangeEvent.owners: the owners of the links that borrowed it, else of the resource itself. */
+export function assignOwners(events: ChangeEvent[], config: Config, snaps: Record<string, SourceSnapshot>, lineage: LineageLink[]): void {
+  for (const e of events) {
+    const owners = new Set<string>();
+    if (e.borrowedBy?.length) {
+      for (const l of lineage.filter((x) => e.borrowedBy!.includes(x.local))) {
+        for (const o of ownersOfLink(config, snaps, l)) owners.add(o);
+      }
+    } else {
+      const r = e.resourceKey ? snaps[e.sourceId]?.resources[e.resourceKey] : undefined;
+      for (const o of ownersOfRef(config, snaps, `${e.sourceId}:${r?.path ?? ""}`)) owners.add(o);
+    }
+    if (owners.size) e.owners = [...owners];
+  }
+}
+
 export async function runScan(config: Config, state: State, opts: ScanOptions): Promise<ScanResult> {
   const errors: ScanResult["errors"] = [];
   const nextState: State = { version: 1, sources: {} };
@@ -127,22 +157,25 @@ export async function runScan(config: Config, state: State, opts: ScanOptions): 
     const c = ctx.get(source.id);
     if (c) events.push(...detectChanges(source, c.prev, c.next, lineage));
   }
+  assignOwners(events, config, nextState.sources, lineage);
 
   const ai = opts.summarize && summariesEnabled()
     ? await addSummaries(events, ctx, config.summaryModel ?? DEFAULT_MODEL, opts.log)
     : new Map<ChangeEvent, string>();
 
   const kinds = new Map(config.sources.map((s) => [s.id, s.repo]));
-  const digest = buildDigest(events, {
+  const digestOf = (subset: ChangeEvent[], heading?: string) => buildDigest(subset, {
     generatedAt: (opts.now ?? new Date()).toISOString(),
     repoUrlOf: (id) => (kinds.get(id) ? repoWebUrl(kinds.get(id)!) : undefined),
     aiSummaries: ai,
+    heading,
   });
+  const digest = digestOf(events);
   if (errors.length) {
     const lines = errors.map((e) => `- ${e.sourceId}: ${e.error}`).join("\n");
     digest.markdown += `\n## Scan errors\n\n${lines}\n`;
     digest.slackText += `\n*Scan errors*\n${lines.replace(/^- /gm, "• ")}\n`;
   }
-  const lineageChecked = await lineageStatus(lineage, ctx, opts.now ?? new Date());
-  return { state: nextState, digest, errors, lineage: lineageChecked };
+  const lineageChecked = await lineageStatus(lineage, ctx, opts.now ?? new Date(), opts.previousLineage);
+  return { state: nextState, digest, errors, lineage: lineageChecked, digestOf };
 }

@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// upriver CLI: scan | list | ui | workspace | dashboard
+// upriver CLI: scan | list | check | review | notice | ui | workspace | dashboard
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { loadConfig, loadState, saveState } from "./config.ts";
 import { renderPage } from "./dashboard.ts";
 import { loadHistory, recordScan, saveHistory } from "./history.ts";
-import { deliver } from "./notify.ts";
+import { renderNotice } from "./notice.ts";
+import { checkPolicy, formatFindings } from "./policy.ts";
+import { applyDeclines, runReview } from "./review.ts";
+import { deliver, deliverRoute, matchesRoute, routeName } from "./notify.ts";
 import { addToWorkspace, projectAt, projectView, readWorkspace, removeFromWorkspace, resolveRepos, workspaceProjects, type Project } from "./project.ts";
 import { runScan, snapshotSource } from "./scan.ts";
 import { startUi } from "./server.ts";
@@ -18,6 +21,14 @@ Usage:
   upriver scan [--config upriver.yml] [--state state/upriver-state.json] [--cache .upriver-cache]
                [--dry-run] [--no-summary] [--notify-empty]
   upriver list [--config upriver.yml] [--source <id>]
+  upriver check [--offline] [--json]
+               policy check for CI: exits 1 when a rule in the policy block of upriver.yml is broken
+               (scans first; --offline uses the last saved scan instead)
+  upriver review [--repo owner/name] [--dry-run]
+               open or update one pull request per borrowed resource whose upstream moved, and record
+               closed ones as declined in upriver.yml (uses the last saved scan)
+  upriver notice [--source <ownedId>] [--out NOTICE.md]
+               attribution file generated from lineage
   upriver ui [--dir .] [--all] [--port 4477] [--no-open]
                local dashboard: Sync, add/remove sources and borrowed-from links, mark updates reviewed
   upriver workspace add|remove [path] | list
@@ -40,7 +51,7 @@ const { values, positionals } = parseArgs({
     cache: { type: "string", default: ".upriver-cache" },
     source: { type: "string" },
     history: { type: "string", default: "state/upriver-history.json" },
-    out: { type: "string", default: "site/index.html" },
+    out: { type: "string" },
     dir: { type: "string", default: "." },
     all: { type: "boolean", default: false },
     port: { type: "string", default: "4477" },
@@ -48,6 +59,9 @@ const { values, positionals } = parseArgs({
     "dry-run": { type: "boolean", default: false },
     "no-summary": { type: "boolean", default: false },
     "notify-empty": { type: "boolean", default: false },
+    offline: { type: "boolean", default: false },
+    json: { type: "boolean", default: false },
+    repo: { type: "string" },
     help: { type: "boolean", short: "h", default: false },
   },
 });
@@ -61,7 +75,8 @@ const loadScanConfig = () => resolveRepos(loadConfig(values.config!), values.con
 async function scan(): Promise<number> {
   const config = loadScanConfig();
   const state = loadState(values.state!);
-  const result = await runScan(config, state, { cacheDir: values.cache!, token, log, summarize: !values["no-summary"] });
+  const previousLineage = loadHistory(values.history!).lineage;
+  const result = await runScan(config, state, { cacheDir: values.cache!, token, log, summarize: !values["no-summary"], previousLineage });
   process.stdout.write(result.digest.markdown);
   if (values["dry-run"]) {
     log("dry run: state and notifications skipped");
@@ -70,6 +85,15 @@ async function scan(): Promise<number> {
     const rec = { at: new Date().toISOString(), events: result.digest.events, errors: result.errors };
     saveHistory(values.history!, recordScan(loadHistory(values.history!), rec, result.lineage));
     for (const r of await deliver(result.digest, config.notify, { quietIfEmpty: !values["notify-empty"] })) {
+      log(`${r.ok ? "sent" : "FAILED"} ${r.channel}: ${r.detail}`);
+    }
+  }
+  for (const [i, route] of (config.notify.routes ?? []).entries()) {
+    const name = routeName(route, i);
+    const events = result.digest.events.filter((e) => matchesRoute(e, route));
+    if (!events.length) continue;
+    if (values["dry-run"]) { log(`route "${name}": ${events.length} event(s) would be sent`); continue; }
+    for (const r of await deliverRoute(result.digestOf(events, `upriver digest for ${name}`), route, name)) {
       log(`${r.ok ? "sent" : "FAILED"} ${r.channel}: ${r.detail}`);
     }
   }
@@ -91,6 +115,48 @@ async function list(): Promise<number> {
   return 0;
 }
 
+async function check(): Promise<number> {
+  const config = loadScanConfig();
+  let snaps = loadState(values.state!).sources;
+  let lineage = loadHistory(values.history!).lineage;
+  if (!values.offline) {
+    const result = await runScan(config, loadState(values.state!), { cacheDir: values.cache!, token, log, summarize: false, previousLineage: lineage });
+    snaps = result.state.sources;
+    lineage = result.lineage;
+  }
+  const findings = checkPolicy(config, snaps, lineage, new Date());
+  process.stdout.write(values.json ? `${JSON.stringify(findings, null, 2)}\n` : formatFindings(findings));
+  return findings.some((f) => f.severity === "error") ? 1 : 0;
+}
+
+async function review(): Promise<number> {
+  const config = loadScanConfig();
+  const repo = values.repo ?? config.review?.repo ?? process.env.GITHUB_REPOSITORY;
+  if (!repo) throw new Error("no repo for review PRs: pass --repo owner/name or set review.repo in upriver.yml");
+  const writeToken = process.env.GITHUB_TOKEN || process.env.UPRIVER_GITHUB_TOKEN;
+  if (!writeToken) throw new Error("upriver review needs GITHUB_TOKEN (or UPRIVER_GITHUB_TOKEN) with contents and pull-requests write");
+  const history = loadHistory(values.history!);
+  if (!history.lineage.length) log("no saved lineage status: run upriver scan first");
+  const result = await runReview(config, loadState(values.state!).sources, history.lineage, {
+    repo, token: writeToken, configPath: config.review?.configPath ?? "upriver.yml", base: config.review?.base,
+    cacheDir: values.cache!, dryRun: values["dry-run"]!, summarize: !values["no-summary"], log,
+  });
+  if (result.declined.length && !values["dry-run"]) {
+    writeFileSync(values.config!, applyDeclines(readFileSync(values.config!, "utf8"), values.config!, result.declined));
+    log(`recorded ${result.declined.length} decline(s) in ${values.config}`);
+  }
+  return 0;
+}
+
+async function notice(): Promise<number> {
+  const text = renderNotice(loadScanConfig(), loadState(values.state!).sources, values.source);
+  if (values.out) {
+    writeFileSync(values.out, text);
+    log(`wrote ${values.out}`);
+  } else process.stdout.write(text);
+  return 0;
+}
+
 /** The repos a ui/dashboard run covers: the workspace list with --all, else --dir. */
 function selectedProjects(): Project[] {
   if (!values.all) {
@@ -104,9 +170,10 @@ function selectedProjects(): Project[] {
 async function dashboard(): Promise<number> {
   const generatedAt = new Date().toISOString();
   const projects = selectedProjects().map((p) => projectView(p, generatedAt));
-  mkdirSync(dirname(values.out!), { recursive: true });
-  writeFileSync(values.out!, renderPage({ mode: "static", generatedAt, projects }));
-  log(`wrote ${values.out}`);
+  const out = values.out ?? "site/index.html";
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, renderPage({ mode: "static", generatedAt, projects }));
+  log(`wrote ${out}`);
   return 0;
 }
 
@@ -179,7 +246,7 @@ if (values.help || !command) {
   process.stdout.write(HELP);
   process.exit(command || values.help ? 0 : 1);
 }
-const commands: Record<string, () => Promise<number>> = { scan, list, ui, workspace, dashboard };
+const commands: Record<string, () => Promise<number>> = { scan, list, check, review, notice, ui, workspace, dashboard };
 const run = Object.hasOwn(commands, command) ? commands[command] : undefined;
 if (!run) {
   log(`unknown command "${command}"\n\n${HELP}`);

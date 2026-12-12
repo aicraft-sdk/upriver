@@ -19,13 +19,19 @@ export class EditError extends Error {}
 
 type Edit = (doc: Document) => void;
 
-/** Applies one edit, checks the result still loads, then replaces the file atomically. */
-export function editConfig(file: string, edit: Edit): void {
-  const doc = parseDocument(existsSync(file) ? readFileSync(file, "utf8") : EMPTY);
+/** Applies one edit to upriver.yml text and checks the result still loads. */
+export function editText(source: string, file: string, edit: Edit): string {
+  const doc = parseDocument(source);
   if (doc.errors.length) throw new EditError(`${file} is not valid YAML: ${doc.errors[0].message}`);
   edit(doc);
   const text = doc.toString();
   parseConfig(text, file, { allowEmpty: true }); // never write a file upriver cannot read back
+  return text;
+}
+
+/** Applies one edit, checks the result still loads, then replaces the file atomically. */
+export function editConfig(file: string, edit: Edit): void {
+  const text = editText(existsSync(file) ? readFileSync(file, "utf8") : EMPTY, file, edit);
   const tmp = `${file}.upriver-tmp`;
   writeFileSync(tmp, text);
   renameSync(tmp, file);
@@ -112,6 +118,21 @@ export function removeLineage(file: string, ref: { local: string; upstream: stri
   });
 }
 
+/** "Declined": the upstream changes up to `commit` were reviewed and not taken. The adopted pin stays. */
+export function markDeclined(file: string, ref: { local: string; upstream: string }, commit: string): void {
+  if (!SHA.test(commit)) throw new EditError("Commit must be a git commit sha.");
+  editConfig(file, declineEdit(ref, commit));
+}
+
+export function declineEdit(ref: { local: string; upstream: string }, commit: string): Edit {
+  return (doc) => {
+    const node = doc.get("lineage");
+    const i = isSeq(node) ? node.items.findIndex((it) => isMap(it) && sameLink(it.toJSON() as LineageLink, ref)) : -1;
+    if (i >= 0) doc.setIn(["lineage", i, "declined"], commit);
+    else append(doc, "lineage", { local: ref.local, upstream: ref.upstream, declined: commit, note: "borrowed_from frontmatter" });
+  };
+}
+
 /**
  * "Reviewed": pin the link to the upstream commit you looked at, so it shows as up to date
  * until the upstream moves again. A link that only exists as `borrowed_from:` frontmatter
@@ -119,10 +140,16 @@ export function removeLineage(file: string, ref: { local: string; upstream: stri
  */
 export function markReviewed(file: string, ref: { local: string; upstream: string }, commit: string): void {
   if (!SHA.test(commit)) throw new EditError("Nothing to mark: the upstream has not been scanned yet.");
-  editConfig(file, (doc) => {
+  editConfig(file, adoptEdit(ref, commit));
+}
+
+export function adoptEdit(ref: { local: string; upstream: string }, commit: string): Edit {
+  return (doc) => {
     const node = doc.get("lineage");
     const i = isSeq(node) ? node.items.findIndex((it) => isMap(it) && sameLink(it.toJSON() as LineageLink, ref)) : -1;
-    if (i >= 0) doc.setIn(["lineage", i, "commit"], commit);
-    else append(doc, "lineage", { local: ref.local, upstream: ref.upstream, commit, note: "borrowed_from frontmatter" });
-  });
+    if (i >= 0) {
+      doc.setIn(["lineage", i, "commit"], commit);
+      doc.deleteIn(["lineage", i, "declined"]); // adopted: an older decline no longer applies
+    } else append(doc, "lineage", { local: ref.local, upstream: ref.upstream, commit, note: "borrowed_from frontmatter" });
+  };
 }

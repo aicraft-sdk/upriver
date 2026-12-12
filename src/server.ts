@@ -78,7 +78,8 @@ export async function startUi(opts: UiOptions): Promise<UiServer> {
       try {
         const { scan } = loadProjectConfig(p);
         if (!scan.sources.length) { say("no sources yet: add one first"); continue; }
-        const result = await runScan(scan, loadState(p.state), { cacheDir: p.cache, token: opts.token, log: say, summarize: opts.summarize });
+        const previousLineage = loadHistory(p.history).lineage;
+        const result = await runScan(scan, loadState(p.state), { cacheDir: p.cache, token: opts.token, log: say, summarize: opts.summarize, previousLineage });
         saveState(p.state, result.state);
         saveHistory(p.history, recordScan(loadHistory(p.history), { at: new Date().toISOString(), events: result.digest.events, errors: result.errors }, result.lineage));
         const n = result.digest.events.filter((e) => e.kind !== "first-scan").length;
@@ -99,15 +100,16 @@ export async function startUi(opts: UiOptions): Promise<UiServer> {
     const view = projectView(p);
     const link = view.data?.lineage.find((l) => l.local === local && l.upstream === upstream);
     if (!link) throw new HttpError(404, "No such borrowed-from link.");
-    if (!link.commit) throw new HttpError(409, "No commit is pinned for this link, so there is nothing to compare. Mark it reviewed to pin the current upstream.");
+    const base = link.declined ?? link.commit;
+    if (!base) throw new HttpError(409, "No commit is pinned for this link, so there is nothing to compare. Mark it reviewed to pin the current upstream.");
     if (!link.upstreamHead) throw new HttpError(409, "The upstream has not been scanned yet. Run Sync first.");
     const [upId, upPath] = splitRef(upstream);
     const dir = join(p.cache, upId);
-    if (!(await git.fetchCommit(dir, link.commit)) || !(await git.fetchCommit(dir, link.upstreamHead))) {
+    if (!(await git.fetchCommit(dir, base)) || !(await git.fetchCommit(dir, link.upstreamHead))) {
       throw new HttpError(409, "These commits are not in the local cache and could not be fetched. Run Sync, or use the GitHub compare link.");
     }
-    const diff = await git.diff(dir, link.commit, link.upstreamHead, [upPath], 400_000);
-    return { from: link.commit, to: link.upstreamHead, diff };
+    const diff = await git.diff(dir, base, link.upstreamHead, [upPath], 400_000);
+    return { from: base, to: link.upstreamHead, diff };
   }
 
   async function api(req: IncomingMessage, url: URL): Promise<unknown> {

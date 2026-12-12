@@ -17,7 +17,13 @@ export interface LineageStatus extends LineageLink {
   /** Files under the upstream path that changed between `commit` and upstreamHead.
    *  null = could not tell (no pin, source missing, or pinned commit unreachable). */
   changedFiles: string[] | null;
+  /** When upriver first saw this link's upstream move past its baseline (for review deadlines). */
+  driftSince?: string;
 }
+
+/** The upstream commit a link's drift is counted from: the declined commit if any, else the adopted one. */
+export const baselineOf = (link: LineageLink): string | undefined => link.declined ?? link.commit;
+const linkId = (l: LineageLink) => `${l.local}\n${l.upstream}`;
 
 export interface ScanRecord { at: string; events: ChangeEvent[]; errors: { sourceId: string; error: string }[] }
 export interface History { version: 1; lineage: LineageStatus[]; scans: ScanRecord[] }
@@ -53,26 +59,34 @@ async function changedPaths(dir: string, from: string, to: string, path: string)
   return stdout.split("\n").filter(Boolean);
 }
 
-/** Never throws: anything it cannot determine is reported as changedFiles: null. */
+/** Never throws: anything it cannot determine is reported as changedFiles: null.
+ *  `previous` (the last scan's statuses) carries driftSince forward. */
 export async function lineageStatus(
   links: LineageLink[],
   ctx: Map<string, { dir: string; next: SourceSnapshot }>,
   now: Date,
+  previous: LineageStatus[] = [],
 ): Promise<LineageStatus[]> {
   const out: LineageStatus[] = [];
+  const prevById = new Map(previous.map((p) => [linkId(p), p]));
   for (const link of links) {
+    const base = baselineOf(link);
     const [sourceId, path] = splitRef(link.upstream);
     const entry = ctx.get(sourceId);
     const status: LineageStatus = { ...link, upstreamHead: entry?.next.commit, checkedAt: now.toISOString(), changedFiles: null };
-    if (entry && link.commit) {
-      if (link.commit === entry.next.commit) status.changedFiles = [];
+    if (entry && base) {
+      if (base === entry.next.commit) status.changedFiles = [];
       else {
         try {
-          if (await fetchCommit(entry.dir, link.commit)) status.changedFiles = await changedPaths(entry.dir, link.commit, entry.next.commit, path);
+          if (await fetchCommit(entry.dir, base)) status.changedFiles = await changedPaths(entry.dir, base, entry.next.commit, path);
         } catch {
           // leave null: unknown
         }
       }
+    }
+    if (status.changedFiles?.length) {
+      const prev = prevById.get(linkId(link));
+      status.driftSince = prev?.driftSince && baselineOf(prev) === base ? prev.driftSince : now.toISOString();
     }
     out.push(status);
   }
