@@ -5,7 +5,7 @@
       "sourceId": "craftflow",
       "repo": "aicraft-sdk/craftflow",
       "commit": "cd5703f219d3b824f65d8fa81ecb7fdb7945a97c",
-      "scannedAt": "2026-12-12T21:21:49.872Z",
+      "scannedAt": "2026-12-13T20:41:25.504Z",
       "tags": [
         "v1.62.1",
         "v1.62.0",
@@ -1438,7 +1438,7 @@
       "sourceId": "cc10x",
       "repo": "romiluz13/cc10x",
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "scannedAt": "2026-12-12T21:21:50.887Z",
+      "scannedAt": "2026-12-13T20:41:26.336Z",
       "tags": [
         "v12.10.0",
         "v12.9.1",
@@ -2230,7 +2230,7 @@
       "sourceId": "caldoai-skills",
       "repo": "caldoai/skills",
       "commit": "d5b68dace378219890d821adb3685538e2c69b04",
-      "scannedAt": "2026-12-12T21:21:51.399Z",
+      "scannedAt": "2026-12-13T20:41:27.005Z",
       "tags": [],
       "releases": [],
       "resources": {
@@ -2283,7 +2283,7 @@
       "sourceId": "testectomy",
       "repo": "felipebasurto/testectomy",
       "commit": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "scannedAt": "2026-12-12T21:21:52.350Z",
+      "scannedAt": "2026-12-13T20:41:27.869Z",
       "tags": [
         "v1.4.1"
       ],
@@ -2372,8 +2372,8 @@
     "mattpocock-skills": {
       "sourceId": "mattpocock-skills",
       "repo": "mattpocock/skills",
-      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
-      "scannedAt": "2026-12-12T21:21:53.103Z",
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "scannedAt": "2026-12-13T20:41:28.553Z",
       "tags": [
         "v1.3.2",
         "v1.3.1",
@@ -3211,7 +3211,7 @@
       "sourceId": "unslop-ui",
       "repo": "felipebasurto/unslop-ui",
       "commit": "78cf65d311da128c7f0a9ea25f62731056834251",
-      "scannedAt": "2026-12-12T21:21:53.833Z",
+      "scannedAt": "2026-12-13T20:41:29.143Z",
       "tags": [
         "v1.0.2",
         "v1.0.1",

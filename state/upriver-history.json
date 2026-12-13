@@ -7,7 +7,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -16,7 +16,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -25,7 +25,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -34,7 +34,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -43,7 +43,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -52,7 +52,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "cc10x routes harvest (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -61,7 +61,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "router route files and protocol (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -70,7 +70,7 @@
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
       "note": "references/routes.md (NOTICE)",
       "upstreamHead": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -80,7 +80,7 @@
       "kind": "inspired",
       "note": "tangle categories and five-step method, concepts only (NOTICE)",
       "upstreamHead": "d5b68dace378219890d821adb3685538e2c69b04",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -89,7 +89,7 @@
       "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
       "note": "test-value gate (NOTICE)",
       "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": [
         "skills/testectomy/SKILL.md",
         "skills/testectomy/agents/openai.yaml"
@@ -102,7 +102,7 @@
       "commit": "027980fae22497d6fdd5041e3c9589a2bbad67ec",
       "note": "verifier bite check (NOTICE)",
       "upstreamHead": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": [
         "skills/testectomy/SKILL.md",
         "skills/testectomy/agents/openai.yaml"
@@ -114,8 +114,8 @@
       "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "repro-first feedback loop (NOTICE)",
-      "upstreamHead": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "upstreamHead": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -123,8 +123,8 @@
       "upstream": "mattpocock-skills:skills/engineering/diagnosing-bugs",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "references/feedback-loops.md (NOTICE)",
-      "upstreamHead": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "upstreamHead": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": []
     },
     {
@@ -132,8 +132,8 @@
       "upstream": "mattpocock-skills:skills/engineering/code-review",
       "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
       "note": "Spec and Standards review axes (NOTICE)",
-      "upstreamHead": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "upstreamHead": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": [
         "skills/engineering/code-review/SKILL.md"
       ],
@@ -146,7 +146,7 @@
       "kind": "copied",
       "note": "ui_tells counter, fixtures, taste.md; code copied with changes (NOTICE)",
       "upstreamHead": "78cf65d311da128c7f0a9ea25f62731056834251",
-      "checkedAt": "2026-12-12T21:21:53.835Z",
+      "checkedAt": "2026-12-13T20:41:29.145Z",
       "changedFiles": [
         "skills/unslop-ui/SKILL.md",
         "skills/unslop-ui/agents/openai.yaml",
@@ -163,6 +163,11 @@
     }
   ],
   "scans": [
+    {
+      "at": "2026-12-13T20:41:30.180Z",
+      "events": [],
+      "errors": []
+    },
     {
       "at": "2026-12-12T21:21:55.178Z",
       "events": [
