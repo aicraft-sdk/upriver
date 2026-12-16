@@ -4,9 +4,10 @@
     "craftflow": {
       "sourceId": "craftflow",
       "repo": "aicraft-sdk/craftflow",
-      "commit": "7ca424128ae78630ce6f19376f019d2d8c15154f",
-      "scannedAt": "2026-12-14T23:59:55.155Z",
+      "commit": "9ed50474c05ea6db9ca68f7bde18f98d590a09b5",
+      "scannedAt": "2026-12-16T01:46:42.317Z",
       "tags": [
+        "v1.65.0",
         "v1.64.0",
         "v1.63.0",
         "v1.62.2",
@@ -96,6 +97,12 @@
         "v1.1.0"
       ],
       "releases": [
+        {
+          "tag": "v1.65.0",
+          "name": "v1.65.0",
+          "publishedAt": "2026-12-15T21:30:10Z",
+          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.65.0"
+        },
         {
           "tag": "v1.64.0",
           "name": "v1.64.0",
@@ -209,12 +216,6 @@
           "name": "v1.52.1",
           "publishedAt": "2026-12-09T07:52:49Z",
           "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.52.1"
-        },
-        {
-          "tag": "v1.52.0",
-          "name": "v1.52.0",
-          "publishedAt": "2026-12-08T22:37:26Z",
-          "url": "https://github.com/aicraft-sdk/craftflow/releases/tag/v1.52.0"
         }
       ],
       "resources": {
@@ -224,12 +225,12 @@
           "path": "plugins/craftflow/agents/architecture-scanner.md",
           "name": "architecture-scanner",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "233eb2e01aac986e5f7db970d8f104d49397456d158ce460592e15561703982b",
+          "hash": "840d439c77467e2b18fdf5862fd76c95ef27233f0cc6d65ea174f8b8b1cfdfd6",
           "files": [
             "plugins/craftflow/agents/architecture-scanner.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/architecture-scanner.md": "eaa78fc2add141facee3ec005c3956d5800ff660"
+            "plugins/craftflow/agents/architecture-scanner.md": "508af9d74d2b3cbaa780cea9b0cf4d819d78c40f"
           }
         },
         "agent:plugins/craftflow/agents/bug-investigator.md": {
@@ -238,12 +239,12 @@
           "path": "plugins/craftflow/agents/bug-investigator.md",
           "name": "bug-investigator",
           "description": "Investigate bugs, failing tests, and broken behavior when root cause must be proven before code is changed.",
-          "hash": "a69b45593ffa2cc98dc75b0429fca2d658e87e50bd55b9b6e16ea16aaf358eaf",
+          "hash": "fbd0f86958e2dacf7a1201304a5bfe11d23482d004944359058e7da317f3e619",
           "files": [
             "plugins/craftflow/agents/bug-investigator.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/bug-investigator.md": "eed23e95a2adb0493c29180932d9ab3b3a74169b"
+            "plugins/craftflow/agents/bug-investigator.md": "9ff7034b07896ec2f33449c57d11fd8cc83341e7"
           }
         },
         "agent:plugins/craftflow/agents/code-reviewer.md": {
@@ -252,12 +253,12 @@
           "path": "plugins/craftflow/agents/code-reviewer.md",
           "name": "code-reviewer",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "1d5d4ada1721eb30a6b72cb46808b875913bd323df71406d4d052ed2549fa9f2",
+          "hash": "0d578106107498c438fc139f5709c399c3c66d666062fa7ff58c6e46a9977982",
           "files": [
             "plugins/craftflow/agents/code-reviewer.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/code-reviewer.md": "53e36d4afb9dd825a30594ba9d34f0ffe8d35aa3"
+            "plugins/craftflow/agents/code-reviewer.md": "009ad0c91f7b47e43b9d85ebfb694cdffda8ffd9"
           }
         },
         "agent:plugins/craftflow/agents/component-builder.md": {
@@ -266,12 +267,12 @@
           "path": "plugins/craftflow/agents/component-builder.md",
           "name": "component-builder",
           "description": "Execute the current approved build phase with TDD when implementation work is ready to be carried out.",
-          "hash": "83fc8f29c8ae629cceb34b8b905d205bba7d17c3a85e2df74aa91abc6f9708a5",
+          "hash": "08387b55ae2ccf746a1d399607f68ab7a9a6dd23bf04f0b59bf7e92a54c62c74",
           "files": [
             "plugins/craftflow/agents/component-builder.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/component-builder.md": "5a8ee3fd933ccdaf338dbe15072a4e3a04d5e7fc"
+            "plugins/craftflow/agents/component-builder.md": "666453ac252f2c772778c3e11c2edd487679e648"
           }
         },
         "agent:plugins/craftflow/agents/doc-syncer.md": {
@@ -280,12 +281,12 @@
           "path": "plugins/craftflow/agents/doc-syncer.md",
           "name": "doc-syncer",
           "description": "Sync documentation to reflect the current diff — updates business, technical, and audit doc layers, then reports what changed.",
-          "hash": "79379e152a7b93b20d5428f70a4512c09b2b11307ec5b0f960b2a06f3c10b965",
+          "hash": "8caa41f8f75f19e3740e1987c063ec16b7cde2458ca4148434712ac4da1820d7",
           "files": [
             "plugins/craftflow/agents/doc-syncer.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/doc-syncer.md": "c0050cb65686b11334b51ccfc89ad1b39b335663"
+            "plugins/craftflow/agents/doc-syncer.md": "0860b061a2bf46119c9bac2b35c7736fee4aae65"
           }
         },
         "agent:plugins/craftflow/agents/doubt-verifier.md": {
@@ -294,12 +295,12 @@
           "path": "plugins/craftflow/agents/doubt-verifier.md",
           "name": "doubt-verifier",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "1660358433b8e3641845f05b68131752142fa5291854275fb2e3105c86af8217",
+          "hash": "3ede93bc8745fec62059e37e6272e6ecf6f1c45c342aacd36fb2632091bbe503",
           "files": [
             "plugins/craftflow/agents/doubt-verifier.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/doubt-verifier.md": "c473029f6e4498ab9488f5f13881cca5db2f34a2"
+            "plugins/craftflow/agents/doubt-verifier.md": "97253da7d5dcffdee31feeda6d9a92703725f338"
           }
         },
         "agent:plugins/craftflow/agents/github-researcher.md": {
@@ -308,12 +309,12 @@
           "path": "plugins/craftflow/agents/github-researcher.md",
           "name": "github-researcher",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "0859d2e0e4afa1baaca2bc5b78f3775635ea44eda4908ad912f1fcdf50d7d81e",
+          "hash": "e14c6fe15c524501726dbed06b7385e8a021052b672f7ae84abeeedaca646dff",
           "files": [
             "plugins/craftflow/agents/github-researcher.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/github-researcher.md": "c7dc82d86c77b342cd2fd72fe2b5cba30d90fad0"
+            "plugins/craftflow/agents/github-researcher.md": "f83433c98c8e21bfb8c129ba5bbb015cb96faaa6"
           }
         },
         "agent:plugins/craftflow/agents/integration-verifier.md": {
@@ -322,12 +323,12 @@
           "path": "plugins/craftflow/agents/integration-verifier.md",
           "name": "integration-verifier",
           "description": "Verify built or fixed work end-to-end before any pass, completion, or workflow-advance claim, and classify proof work for latency telemetry.",
-          "hash": "cb252f9ccc1255c34dbf671f1ded32096aa5085e264487afdb424ccf9bbb4310",
+          "hash": "bcd81465a0b7b6fb681987dc3862b1fd08261e125eb854cd7b87756c378520bb",
           "files": [
             "plugins/craftflow/agents/integration-verifier.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/integration-verifier.md": "bfbedfa24c769d97f4f52cbda1fb6d676e09c7d4"
+            "plugins/craftflow/agents/integration-verifier.md": "0a4c08ad66818eb2526bfc75d33f2ad8a7b2cb11"
           }
         },
         "agent:plugins/craftflow/agents/learn-distiller.md": {
@@ -336,12 +337,12 @@
           "path": "plugins/craftflow/agents/learn-distiller.md",
           "name": "learn-distiller",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "0c2f2264ccd6fa6069ac0d98d37984ac7bee393b8c9f390ad21ba4bed6e4c883",
+          "hash": "95e6e26fd33a05a2d3f7010d4f74b628494f06969b2ec64ce174e70c246c9033",
           "files": [
             "plugins/craftflow/agents/learn-distiller.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/learn-distiller.md": "14baed48c0163e0a0aa6203cfebec396de21110e"
+            "plugins/craftflow/agents/learn-distiller.md": "6c56fff89b50920f9fd60e3d8962e4ab1746d86e"
           }
         },
         "agent:plugins/craftflow/agents/plan-bakeoff-judge.md": {
@@ -350,12 +351,12 @@
           "path": "plugins/craftflow/agents/plan-bakeoff-judge.md",
           "name": "plan-bakeoff-judge",
           "description": "Compare N surviving parallel-model plan/decision-RFC candidates for the same request and synthesize exactly one canonical plan artifact, deleting the non-winning candidate files.",
-          "hash": "756a3bcf6ba543d12e5dfdf5a65e1ff1e25cf6751d572ac1e7b74b792cb78a30",
+          "hash": "a22154d49df7dc4885918ed884169491a363064bfc6f4fcd511b30a05d2222f1",
           "files": [
             "plugins/craftflow/agents/plan-bakeoff-judge.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/plan-bakeoff-judge.md": "614012ca5d03f96450eb3831625f0ef1d3ed363b"
+            "plugins/craftflow/agents/plan-bakeoff-judge.md": "5ac15e1d84ff8add5a73882a9731ef82e4cc139d"
           }
         },
         "agent:plugins/craftflow/agents/plan-gap-reviewer.md": {
@@ -378,12 +379,12 @@
           "path": "plugins/craftflow/agents/planner.md",
           "name": "planner",
           "description": "Create a saved execution plan or decision RFC when implementation work needs an agreement-first artifact before execution.",
-          "hash": "e00d681043ea57add577f5c413a5e4af3f36ca0d54011990772f71c9b249ac47",
+          "hash": "44d24e4278ae5c5b328448a6436d6e3bfb1e5fc14181f87ee10e1b5cf0e96ab2",
           "files": [
             "plugins/craftflow/agents/planner.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/planner.md": "f1e259c3c921dac376e511e3c1151f2e90b901c7"
+            "plugins/craftflow/agents/planner.md": "c217f82bfff19e14b6f65d5dafbbdaf21e83a6e6"
           }
         },
         "agent:plugins/craftflow/agents/qa-executor.md": {
@@ -392,12 +393,12 @@
           "path": "plugins/craftflow/agents/qa-executor.md",
           "name": "qa-executor",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "fdf3a622d90484a6b88d0e5cb34059e590121a1dbb67e4f4d0a9612e110aab17",
+          "hash": "2d1b33a667f5ef2da0b194e26bb690c7acc97f03be6bd4e7ee98775842cbed26",
           "files": [
             "plugins/craftflow/agents/qa-executor.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/qa-executor.md": "e830b69f87ef82affe5e048fbabb3017dcd01fa7"
+            "plugins/craftflow/agents/qa-executor.md": "7f793c474bfb1f7795d5c6d32dab1558165810c8"
           }
         },
         "agent:plugins/craftflow/agents/qa-harness-builder.md": {
@@ -406,12 +407,12 @@
           "path": "plugins/craftflow/agents/qa-harness-builder.md",
           "name": "qa-harness-builder",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "608c28a2875d2f98815dab771a2426d7794ea0a8ad12b85725a63a8a334da7ca",
+          "hash": "5db1ecdde79552813f90f505b0a5dc164a34109575b818e0d9644b04c70d5beb",
           "files": [
             "plugins/craftflow/agents/qa-harness-builder.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/qa-harness-builder.md": "e64b2ae828b553a156860cb275a0146b6e0e55fd"
+            "plugins/craftflow/agents/qa-harness-builder.md": "1610360f68772f1514771240cab4fe226dcfe6ba"
           }
         },
         "agent:plugins/craftflow/agents/qa-researcher.md": {
@@ -420,12 +421,12 @@
           "path": "plugins/craftflow/agents/qa-researcher.md",
           "name": "qa-researcher",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "36fd2037047c58d1dedf49aa3d2e6fecb8ec06c48dafe6ff314e3bee98610fc9",
+          "hash": "0e95de65c94fae1480485da80c53a03bb3ee388122d79efd72da712bc1cf91b6",
           "files": [
             "plugins/craftflow/agents/qa-researcher.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/qa-researcher.md": "4962683c4e23bbb44383e7d4e0bb5143c04244ea"
+            "plugins/craftflow/agents/qa-researcher.md": "0240d044c3d1fe301825752d69279b8980e1502a"
           }
         },
         "agent:plugins/craftflow/agents/silent-failure-hunter.md": {
@@ -434,12 +435,12 @@
           "path": "plugins/craftflow/agents/silent-failure-hunter.md",
           "name": "silent-failure-hunter",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "0463b772536b4edec3228b36e00637ce58a93a8317a18f2266366ad9b1b7d431",
+          "hash": "bfdbceeb025116cfba01b71ea7742242babbc453a881ee67c5d494750ed5ddc3",
           "files": [
             "plugins/craftflow/agents/silent-failure-hunter.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/silent-failure-hunter.md": "792e0ede193be20682c18c1cc81b34a3b193f250"
+            "plugins/craftflow/agents/silent-failure-hunter.md": "23bb81df54efa9c1019e86e04adca1913f500a1e"
           }
         },
         "agent:plugins/craftflow/agents/skill-author.md": {
@@ -448,12 +449,12 @@
           "path": "plugins/craftflow/agents/skill-author.md",
           "name": "skill-author",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "13a69b22cd1fe264ebc173229ca38a06504e079f268abf1ad346022f375c7549",
+          "hash": "6a7c1f32bb7ae98eba4a0f27ec01195d7473c32850e87ec46e1d78253efa06b3",
           "files": [
             "plugins/craftflow/agents/skill-author.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/skill-author.md": "e468b8aed253098efd7ce944a3a02dd039ea8af0"
+            "plugins/craftflow/agents/skill-author.md": "bff2a231e9634726ab4fc223e797f1b983194672"
           }
         },
         "agent:plugins/craftflow/agents/triage-agent.md": {
@@ -462,12 +463,12 @@
           "path": "plugins/craftflow/agents/triage-agent.md",
           "name": "triage-agent",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "7efdd5a0e1d9ae79e0dfc18202acce7fa9ac50d9f61ed4dab01f35471ae2df3c",
+          "hash": "4f62eaffea6bafe07badacef67b37eacfc7f5ce29e7eda66329cc566da861d66",
           "files": [
             "plugins/craftflow/agents/triage-agent.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/triage-agent.md": "3de7bf8cf8342245825d055fbb392c8678134c41"
+            "plugins/craftflow/agents/triage-agent.md": "8f825577ae49af88b54fbea2d569a577271e8215"
           }
         },
         "agent:plugins/craftflow/agents/web-researcher.md": {
@@ -476,12 +477,12 @@
           "path": "plugins/craftflow/agents/web-researcher.md",
           "name": "web-researcher",
           "description": "Internal agent. Use craftflow-router for all development tasks.",
-          "hash": "5a643d735e46285177e4f3c1055b9a460b684fb1c3760c1bd358d5f0999b2387",
+          "hash": "43235550f6d4533821bff7a1d85ef0a755b43528e3d05ff743dc5e8b988c00ba",
           "files": [
             "plugins/craftflow/agents/web-researcher.md"
           ],
           "fileShas": {
-            "plugins/craftflow/agents/web-researcher.md": "be5d86cc6549523dffad91dd45b4d14ed958f584"
+            "plugins/craftflow/agents/web-researcher.md": "e117e0b9642bf7f6bc0e8b71328d3e0d2f1f9a4b"
           }
         },
         "cursor-rule:plugins/craftflow/rules/craftflow-router.mdc": {
@@ -530,12 +531,12 @@
           "type": "hooks",
           "path": "plugins/craftflow/hooks/hooks.json",
           "name": "hooks",
-          "hash": "767a18f6138549a1f6a4da636d3e897287434633e6c28b253f48e2f18a540acc",
+          "hash": "3787c0361b24b7a98fe27450dc5b8925435b3c5b6b70cae4ae2edeeaa2399250",
           "files": [
             "plugins/craftflow/hooks/hooks.json"
           ],
           "fileShas": {
-            "plugins/craftflow/hooks/hooks.json": "31e597d8ef6d26e56c5a5e52b7a80562d1fa71f1"
+            "plugins/craftflow/hooks/hooks.json": "1d13293dcf8a18984f2ba257b889705477f4f588"
           }
         },
         "marketplace:.claude-plugin/marketplace.json": {
@@ -543,14 +544,14 @@
           "type": "marketplace",
           "path": ".claude-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.64.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.64.0",
-          "hash": "563b78bbba7aa0056181038ebb0eacd77ebb19467c05230555ad9b28c93cd6b3",
+          "description": "craftflow v1.65.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.65.0",
+          "hash": "9d2f2b4967969c52c9267f518798f8deb47f271faae9057357ad3849b915df57",
           "files": [
             ".claude-plugin/marketplace.json"
           ],
           "fileShas": {
-            ".claude-plugin/marketplace.json": "7222543175df4d73766dbdebe17a437c0e2a358c"
+            ".claude-plugin/marketplace.json": "32a0f9b79e1aebb8280f4c4bec0b05ed94a9e1b6"
           }
         },
         "marketplace:plugins/craftflow/.claude-plugin/marketplace.json": {
@@ -572,14 +573,14 @@
           "type": "marketplace",
           "path": "plugins/craftflow/.cursor-plugin/marketplace.json",
           "name": "craftflow",
-          "description": "craftflow v1.64.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
-          "version": "1.64.0",
-          "hash": "c5d6a47cda87d36ba299ebb8f7c71c89d6dd3d3ed20837091af077664581d3c6",
+          "description": "craftflow v1.65.0 — David's owned AI-development orchestration flow, continuously extended as part of ai-craft.",
+          "version": "1.65.0",
+          "hash": "d08de9556610a82448384e5addbec59ff0b43333b54dd7a0c9046b3b7a2cb087",
           "files": [
             "plugins/craftflow/.cursor-plugin/marketplace.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/marketplace.json": "9f71a564ada8523af5ddc103b48ab9fe0bbfbdbe"
+            "plugins/craftflow/.cursor-plugin/marketplace.json": "b247b52298ceae1ed12dafec6e9ae174bc67115a"
           }
         },
         "plugin:plugins/craftflow/.claude-plugin/plugin.json": {
@@ -588,13 +589,13 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.64.0",
-          "hash": "02c32d122b1df891e59bbb9a048ed85047ba92c738a4ed7dc9c7691617bbffc9",
+          "version": "1.65.0",
+          "hash": "990a33253490922a4d8652166df933e62ea1bfcd893030b140a71530a61b32a9",
           "files": [
             "plugins/craftflow/.claude-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.claude-plugin/plugin.json": "2426b35fdc5232c0823cdc6db88fdf727a85394d"
+            "plugins/craftflow/.claude-plugin/plugin.json": "73266d6cc69e513eb906107dedfb7f4fce7e1f12"
           },
           "license": "MIT"
         },
@@ -604,13 +605,13 @@
           "path": "plugins/craftflow",
           "name": "craftflow",
           "description": "Craftflow — David's owned AI-development orchestration plugin. Router-kernel routing, adversarial review, intent-interview gate, doubt-verifier agent, memory-protect hooks, SDD URL caching, TDD-first execution, and proof-of-work workflow artifacts. Continuously extended as part of ai-craft.",
-          "version": "1.64.0",
-          "hash": "d9a56ee0d5556c8d44cbfb3099b458184772edd26b0a8f93a94a31ff92f929c4",
+          "version": "1.65.0",
+          "hash": "d2e33a14fe136eb808cf5db54af2ae5ee9d194bb362ba6f857b2cb2baf2f5e0f",
           "files": [
             "plugins/craftflow/.cursor-plugin/plugin.json"
           ],
           "fileShas": {
-            "plugins/craftflow/.cursor-plugin/plugin.json": "9cb2f8486b75e45bcca86f62a1fa21cad505dca9"
+            "plugins/craftflow/.cursor-plugin/plugin.json": "2b91b5c549d23cea74637d21b5e8dc050bee1d14"
           },
           "license": "MIT"
         },
@@ -1443,7 +1444,7 @@
       "sourceId": "cc10x",
       "repo": "romiluz13/cc10x",
       "commit": "36c7b06a7c846d18cfbf33969ee0a7a2483985af",
-      "scannedAt": "2026-12-14T23:59:56.065Z",
+      "scannedAt": "2026-12-16T01:46:43.335Z",
       "tags": [
         "v12.10.0",
         "v12.9.1",
@@ -2235,7 +2236,7 @@
       "sourceId": "caldoai-skills",
       "repo": "caldoai/skills",
       "commit": "d5b68dace378219890d821adb3685538e2c69b04",
-      "scannedAt": "2026-12-14T23:59:56.508Z",
+      "scannedAt": "2026-12-16T01:46:43.928Z",
       "tags": [],
       "releases": [],
       "resources": {
@@ -2288,7 +2289,7 @@
       "sourceId": "testectomy",
       "repo": "felipebasurto/testectomy",
       "commit": "e0e12c6a2ba78f261c9456b87b04976b60fc2abf",
-      "scannedAt": "2026-12-14T23:59:57.255Z",
+      "scannedAt": "2026-12-16T01:46:45.036Z",
       "tags": [
         "v1.4.1"
       ],
@@ -2377,8 +2378,8 @@
     "mattpocock-skills": {
       "sourceId": "mattpocock-skills",
       "repo": "mattpocock/skills",
-      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
-      "scannedAt": "2026-12-14T23:59:57.798Z",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "scannedAt": "2026-12-16T01:46:45.878Z",
       "tags": [
         "v1.3.2",
         "v1.3.1",
@@ -2611,13 +2612,13 @@
           "path": "skills/engineering/implement",
           "name": "implement",
           "description": "Implement a piece of work based on a spec or set of tickets.",
-          "hash": "643c68693d1cea156bd091150431136141ca54a8fab297a9293a9d20610f4830",
+          "hash": "d5ad8018aba23d5a0c4a0e43fbfa303c1140c1da5fd3e96480cc7397e9785150",
           "files": [
             "skills/engineering/implement/SKILL.md",
             "skills/engineering/implement/agents/openai.yaml"
           ],
           "fileShas": {
-            "skills/engineering/implement/SKILL.md": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
+            "skills/engineering/implement/SKILL.md": "b67dbe22d62b6cf90d74315d176c4d42db2cc099",
             "skills/engineering/implement/agents/openai.yaml": "f8794dc153b409052a9167baf10858cf01b36175"
           }
         },
@@ -2857,22 +2858,6 @@
             "skills/engineering/wizard/template.sh": "3373dc8f7d7b178381d58ce4b2fb48f00e2ff3e0"
           }
         },
-        "skill:skills/in-progress/chief-of-staff": {
-          "key": "skill:skills/in-progress/chief-of-staff",
-          "type": "skill",
-          "path": "skills/in-progress/chief-of-staff",
-          "name": "chief-of-staff",
-          "description": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
-          "hash": "d141e6df27fd91780297a2b1de6806af97da2298d5650a44f4d4aa78cf69cd47",
-          "files": [
-            "skills/in-progress/chief-of-staff/SKILL.md",
-            "skills/in-progress/chief-of-staff/agents/openai.yaml"
-          ],
-          "fileShas": {
-            "skills/in-progress/chief-of-staff/SKILL.md": "d823bf86956c570f74545e93b77b25338b437671",
-            "skills/in-progress/chief-of-staff/agents/openai.yaml": "d9358ad457d46f6ee33d9bbc6897216a24b25d25"
-          }
-        },
         "skill:skills/in-progress/claude-handoff": {
           "key": "skill:skills/in-progress/claude-handoff",
           "type": "skill",
@@ -2887,6 +2872,22 @@
           "fileShas": {
             "skills/in-progress/claude-handoff/SKILL.md": "77f82fc59c89c3a83ed5a92521dc2869f0533724",
             "skills/in-progress/claude-handoff/agents/openai.yaml": "0a7aa5da50d0e73248fc17fb8fe82409ec071eaf"
+          }
+        },
+        "skill:skills/in-progress/ea": {
+          "key": "skill:skills/in-progress/ea",
+          "type": "skill",
+          "path": "skills/in-progress/ea",
+          "name": "ea",
+          "description": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context.",
+          "hash": "1ccec8ef57bc98878c35402f0c60418ed37eb88fc8719aa5fde9e8304e372979",
+          "files": [
+            "skills/in-progress/ea/SKILL.md",
+            "skills/in-progress/ea/agents/openai.yaml"
+          ],
+          "fileShas": {
+            "skills/in-progress/ea/SKILL.md": "b71e11233f802f452732cc88b2c96202ffaabaaf",
+            "skills/in-progress/ea/agents/openai.yaml": "bf15bf89a371260b13b2246c57e39b052d5ee6ef"
           }
         },
         "skill:skills/in-progress/loop-me": {
@@ -3200,7 +3201,7 @@
       "sourceId": "unslop-ui",
       "repo": "felipebasurto/unslop-ui",
       "commit": "78cf65d311da128c7f0a9ea25f62731056834251",
-      "scannedAt": "2026-12-14T23:59:58.262Z",
+      "scannedAt": "2026-12-16T01:46:46.749Z",
       "tags": [
         "v1.0.2",
         "v1.0.1",
