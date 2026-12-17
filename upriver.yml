@@ -2,18 +2,18 @@
 # Private repos work with UPRIVER_GITHUB_TOKEN (fine-grained, read-only Contents + Metadata).
 
 # Who owns what. Order: lineage owners, then source owners, then the repo's CODEOWNERS, then this.
-owners: ["@volkz"]
+owners: [ "@volkz" ]
 
 sources:
   - id: craftflow
     repo: aicraft-sdk/craftflow
     kind: owned
-    owners: ["@volkz"]   # requested as reviewers on review PRs for craftflow's borrowed resources
+    owners: [ "@volkz" ] # requested as reviewers on review PRs for craftflow's borrowed resources
   - id: cc10x
     repo: romiluz13/cc10x
     kind: watched
     # only: [skill, agent, plugin]   # optional: limit which resource types are reported
-  # Upstreams craftflow borrowed from (see craftflow NOTICE). Pinned commits are in lineage below.
+    # Upstreams craftflow borrowed from (see craftflow NOTICE). Pinned commits are in lineage below.
   - id: caldoai-skills
     repo: caldoai/skills
     kind: watched
@@ -90,7 +90,7 @@ lineage:
     note: references/feedback-loops.md (NOTICE)
   - local: craftflow:plugins/craftflow/agents/code-reviewer.md
     upstream: mattpocock-skills:skills/engineering/code-review
-    commit: abeeaf95660ba9e8b7c753eb38f441ca707a8823
+    commit: 61703f8f71d668e40369940cc95e0d758d02e67b
     note: Spec and Standards review axes (NOTICE)
   - local: craftflow:plugins/craftflow/skills/frontend-design-critique
     upstream: unslop-ui:skills/unslop-ui
@@ -100,7 +100,7 @@ lineage:
 
 notify:
   markdownPath: digest.md
-  githubIssueRepo: aicraft-sdk/upriver   # post each digest as an issue here (Actions GITHUB_TOKEN can do this)
+  githubIssueRepo: aicraft-sdk/upriver # post each digest as an issue here (Actions GITHUB_TOKEN can do this)
   # slackWebhookEnv: SLACK_WEBHOOK_URL
   # Routes send matching changes to a team's own channel, besides the main digest:
   # routes:
@@ -111,16 +111,16 @@ notify:
   #     githubIssueRepo: aicraft-sdk/upriver
   #     assignees: ["volkz"]
 
-# `upriver check` fails CI when one of these rules is broken.
+  # `upriver check` fails CI when one of these rules is broken.
 policy:
-  allowedHosts: [github.com]
-  allowedLicenses: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC]   # for copied and adapted upstreams
-  requirePinned: true     # every lineage link records the upstream commit it came from
-  requireOwners: true     # every owned source and link has someone to review upstream changes
-  maxReviewDays: 30       # an upstream change waits at most this long for adopt or decline
+  allowedHosts: [ github.com ]
+  allowedLicenses: [ MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC ] # for copied and adapted upstreams
+  requirePinned: true # every lineage link records the upstream commit it came from
+  requireOwners: true # every owned source and link has someone to review upstream changes
+  maxReviewDays: 30 # an upstream change waits at most this long for adopt or decline
   # allowedOwners: [romiluz13, caldoai, felipebasurto, mattpocock]
 
-# `upriver review` opens one PR per borrowed resource whose upstream moved, here.
+  # `upriver review` opens one PR per borrowed resource whose upstream moved, here.
 review:
   repo: aicraft-sdk/upriver
   # reviewers: ["@aicraft-sdk/security"]   # also requested on every review PR
