@@ -1,14 +1,17 @@
+# Example upriver.yml: a real config that tracks the craftflow plugin and the upstreams it borrowed from.
+# Copy it to the root of your repo as upriver.yml and replace the sources, owners and repos with yours.
+#
 # What upriver watches. "owned" = repos you publish; "watched" = upstreams you borrow ideas from.
 # Private repos work with UPRIVER_GITHUB_TOKEN (fine-grained, read-only Contents + Metadata).
 
 # Who owns what. Order: lineage owners, then source owners, then the repo's CODEOWNERS, then this.
-owners: ["@volkz"]
+owners: ["@your-github-handle"]
 
 sources:
   - id: craftflow
     repo: aicraft-sdk/craftflow
     kind: owned
-    owners: ["@volkz"]   # requested as reviewers on review PRs for craftflow's borrowed resources
+    owners: ["@your-github-handle"]   # requested as reviewers on review PRs for craftflow's borrowed resources
   - id: cc10x
     repo: romiluz13/cc10x
     kind: watched
@@ -100,7 +103,7 @@ lineage:
 
 notify:
   markdownPath: digest.md
-  githubIssueRepo: aicraft-sdk/upriver   # post each digest as an issue here (Actions GITHUB_TOKEN can do this)
+  githubIssueRepo: your-org/your-tracking-repo   # post each digest as an issue here (Actions GITHUB_TOKEN can do this)
   # slackWebhookEnv: SLACK_WEBHOOK_URL
   # Routes send matching changes to a team's own channel, besides the main digest:
   # routes:
@@ -108,8 +111,8 @@ notify:
   #     owners: ["@aicraft-sdk/platform"]   # changes owned by this team
   #     borrowedOnly: true                  # only upstream changes to things they borrowed
   #     slackWebhookEnv: SLACK_PLATFORM_WEBHOOK_URL
-  #     githubIssueRepo: aicraft-sdk/upriver
-  #     assignees: ["volkz"]
+  #     githubIssueRepo: your-org/platform-repo
+  #     assignees: ["alice"]
 
 # `upriver check` fails CI when one of these rules is broken.
 policy:
@@ -122,5 +125,5 @@ policy:
 
 # `upriver review` opens one PR per borrowed resource whose upstream moved, here.
 review:
-  repo: aicraft-sdk/upriver
+  repo: your-org/your-tracking-repo
   # reviewers: ["@aicraft-sdk/security"]   # also requested on every review PR

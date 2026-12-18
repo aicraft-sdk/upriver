@@ -3,3 +3,5 @@ node_modules/
 digest.md
 .demo/
 site/
+state/
+upriver.yml

@@ -1,10 +1,14 @@
 # upriver
 
+[![CI](https://github.com/aicraft-sdk/upriver/actions/workflows/ci.yml/badge.svg)](https://github.com/aicraft-sdk/upriver/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Watch the AI resources you own and the ones you borrowed ideas from (Claude Code / Cursor plugins, skills, agents, commands, hooks, MCP configs, APM manifests). upriver tells you **which resource changed**, even when nobody cut a release, and flags changes to upstream resources you adapted.
 
 It does not install anything. Claude Code and Cursor marketplaces, Microsoft APM and JFrog already do that; upriver is the awareness layer above them.
 
-## What it does today (prototype)
+![upriver ui: every borrowed resource, grouped by upstream, with what changed since you adopted it](docs/images/dashboard.png)
+
+## What it does
 
 - **Sources**: a YAML list of git repos, each `owned` (you publish it) or `watched` (an upstream you borrow from). Public or private (token), GitHub or any git host.
 - **Discovery**: indexes resources by their manifest files: `.claude-plugin/` and `.cursor-plugin/` `plugin.json` / `marketplace.json`, `SKILL.md` directories, `agents/*.md`, `commands/*.md`, `hooks.json`, `rules/*.mdc`, `.mcp.json`, `server.json`, `apm.yml`.
@@ -49,6 +53,7 @@ Requires Node 22.18+ (runs TypeScript directly, no build step) and git.
 
 ```bash
 npm ci
+cp examples/upriver.yml upriver.yml  # or write your own; see Configure
 node src/cli.ts list                 # inventory of every source
 node src/cli.ts scan --dry-run       # print the digest, change nothing
 node src/cli.ts scan                 # save state, write digest.md, notify
@@ -62,7 +67,7 @@ The first scan records a baseline; later scans report differences against `state
 
 ## Run it daily (GitHub Actions)
 
-`.github/workflows/upriver.yml` runs every day at 06:00 UTC, posts the digest as an issue in this repo, and commits the updated state. Optional repository secrets:
+Copy [`examples/workflows/upriver.yml`](examples/workflows/upriver.yml) to `.github/workflows/` in the repo that holds your `upriver.yml` (a private tracking repo works well). It installs upriver from this repo, runs every day at 06:00 UTC, posts the digest as an issue (or to Slack, per `notify:`), opens review PRs, and commits the updated `state/`. Optional repository secrets:
 
 | Secret | Why |
 | --- | --- |
@@ -116,32 +121,25 @@ Everything stays in `upriver.yml`; no server. Full reference: [docs/agents/gover
 - **Owners.** `owners: ["@alice", "@org/team"]` on a lineage link, a source, or the whole file; otherwise the source repo's CODEOWNERS for the resource path. Each change in the digest carries its owners.
 - **Licenses.** Each scan records the SPDX license of every source (repo-root LICENSE) and of resources with a `license:` field, and reports license changes. Lineage links say how much was taken: `kind: copied | adapted | inspired`.
 - **Routes.** `notify.routes` sends a team only its changes (by owner, source, change kind or "borrowed only"), to its own Slack webhook or GitHub issue.
-- **Policy check.** A `policy:` block (allowed hosts, owners and licenses, pinned links, owners required, max days an upstream change may wait) checked by `upriver check`, which exits 1 on errors. `.github/workflows/upriver-check.yml` runs it on PRs that change `upriver.yml`.
+- **Policy check.** A `policy:` block (allowed hosts, owners and licenses, pinned links, owners required, max days an upstream change may wait) checked by `upriver check`, which exits 1 on errors. [`examples/workflows/upriver-check.yml`](examples/workflows/upriver-check.yml) runs it on PRs that change `upriver.yml`.
 - **Review PRs.** `upriver review` opens one PR per borrowed resource whose upstream moved: it moves the link's pinned commit and shows the upstream diff, license, owners and an optional AI summary, with the owners requested as reviewers. Merge to adopt; close to decline (the next run records `declined:` and stays quiet until the upstream moves again). The daily Action runs it; it needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
 - **NOTICE.** `upriver notice` writes the attribution file from lineage.
 
 ## Configure
 
-See `upriver.yml`, or edit it from `upriver ui`. Find resource paths for lineage with `node src/cli.ts list` (the UI suggests them in Add link after a Sync). Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
+See the annotated [`examples/upriver.yml`](examples/upriver.yml), or edit your `upriver.yml` from `upriver ui`. Find resource paths for lineage with `node src/cli.ts list` (the UI suggests them in Add link after a Sync). Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
 
-## Prototype defaults (open questions from the plan)
+## Status and roadmap
 
-| Question | Default chosen | Revisit when |
-| --- | --- | --- |
-| Is craftflow private, does it tag? | It is in `aicraft-sdk`, tags releases (latest v1.49.0). upriver still hashes content so untagged changes are caught. | n/a |
-| Upstreams on day one | cc10x only; add more in `upriver.yml`. | You list more |
-| Where alerts land | GitHub issue in this repo (zero setup), Slack when a webhook secret is set, `digest.md` artifact always. | Slack/email/Claude Code session-start hook is preferred |
-| Personal vs company | Personal-first, but multi-source, private-repo tokens and per-source filters work for a team today. | Phase 2 (team) |
-| Self-hosted vs hosted | Local-first: `upriver ui` on each machine, per repo, plus the optional daily GitHub Action. No hosted page. | Team catalog (Phase 2) |
-| APM for Cursor / custom apps | Out of prototype scope; discovery already indexes `apm.yml`. The update action will target Claude marketplaces + APM. | Act button (Phase 1) |
+upriver is early (0.x) but complete for one person or one team repo: everything above is covered by tests that run on every push. The `upriver.yml` format may still change before 1.0; changes will be noted in the release notes.
 
-## Roadmap
+Next:
 
-- **Phase 0 (this)**: scheduled scan, digest, lineage, AI summaries.
-- **Phase 1**: small service + dashboard (catalog, version timeline, "N versions behind"), GitHub webhooks for owned repos, one-click update PRs (marketplace entry, `apm.yml` pin, `borrowed_from` commit), instant alerts and per-source rules.
-- **Phase A (team-ready repo, done)**: owners, licenses, routes, `upriver check`, review PRs, NOTICE.
-- **Phase B (org hub)**: an org hub repo with a GitHub App that discovers every repo and aggregates one catalog; risk scan of borrowed hooks/MCP/scripts; who consumes which plugin.
-- **Phase 2/3**: team and company catalog (GitHub App for org repos, SSO), MCP Registry-shaped read API.
+- **Org hub**: one hub repo with a GitHub App that discovers every repo in an organization and aggregates one catalog, a risk scan of borrowed hooks, MCP servers and scripts, and who consumes which plugin.
+- **Act on changes**: one-click update PRs for marketplace entries and `apm.yml` pins, not only for lineage links.
+- **npm package**: install with `npm i -g` instead of clone + `npm link` (needs a build step, since Node does not strip types inside `node_modules`).
+
+Issues and pull requests are welcome. Before a PR, run `npm test` and `npm run typecheck`; [AGENTS.md](AGENTS.md) describes the layout and rules for changing upriver.
 
 ## Layout
 

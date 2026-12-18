@@ -1,7 +1,8 @@
-name: upriver check
-
 # Blocks a pull request that breaks the policy in upriver.yml (unpinned or unowned links,
 # disallowed upstream hosts or licenses, upstream changes left unreviewed too long).
+# Copy this file to .github/workflows/upriver-check.yml in the repo that holds your upriver.yml.
+name: upriver check
+
 on:
   pull_request:
     paths:
@@ -11,6 +12,9 @@ on:
 permissions:
   contents: read
 
+env:
+  UPRIVER_REF: main # a branch, tag or commit of aicraft-sdk/upriver
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -19,9 +23,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - name: Install upriver
+        run: |
+          git clone --quiet https://github.com/aicraft-sdk/upriver "$RUNNER_TEMP/upriver"
+          git -C "$RUNNER_TEMP/upriver" checkout --quiet "$UPRIVER_REF"
+          (cd "$RUNNER_TEMP/upriver" && npm ci --omit=dev)
       - name: Policy check
         env:
           UPRIVER_GITHUB_TOKEN: ${{ secrets.UPRIVER_GITHUB_TOKEN }}
-        run: node src/cli.ts check
+        run: node "$RUNNER_TEMP/upriver/src/cli.ts" check
