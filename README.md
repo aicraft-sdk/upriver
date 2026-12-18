@@ -1,10 +1,14 @@
 # upriver
 
+[![CI](https://github.com/aicraft-sdk/upriver/actions/workflows/ci.yml/badge.svg)](https://github.com/aicraft-sdk/upriver/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Watch the AI resources you own and the ones you borrowed ideas from (Claude Code / Cursor plugins, skills, agents, commands, hooks, MCP configs, APM manifests). upriver tells you **which resource changed**, even when nobody cut a release, and flags changes to upstream resources you adapted.
 
 It does not install anything. Claude Code and Cursor marketplaces, Microsoft APM and JFrog already do that; upriver is the awareness layer above them.
 
-## What it does today (prototype)
+![upriver ui: every borrowed resource, grouped by upstream, with what changed since you adopted it](docs/images/dashboard.png)
+
+## What it does
 
 - **Sources**: a YAML list of git repos, each `owned` (you publish it) or `watched` (an upstream you borrow from). Public or private (token), GitHub or any git host.
 - **Discovery**: indexes resources by their manifest files: `.claude-plugin/` and `.cursor-plugin/` `plugin.json` / `marketplace.json`, `SKILL.md` directories, `agents/*.md`, `commands/*.md`, `hooks.json`, `rules/*.mdc`, `.mcp.json`, `server.json`, `apm.yml`.
@@ -124,24 +128,17 @@ Everything stays in `upriver.yml`; no server. Full reference: [docs/agents/gover
 
 See `upriver.yml`, or edit it from `upriver ui`. Find resource paths for lineage with `node src/cli.ts list` (the UI suggests them in Add link after a Sync). Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
 
-## Prototype defaults (open questions from the plan)
+## Status and roadmap
 
-| Question | Default chosen | Revisit when |
-| --- | --- | --- |
-| Is craftflow private, does it tag? | It is in `aicraft-sdk`, tags releases (latest v1.49.0). upriver still hashes content so untagged changes are caught. | n/a |
-| Upstreams on day one | cc10x only; add more in `upriver.yml`. | You list more |
-| Where alerts land | GitHub issue in this repo (zero setup), Slack when a webhook secret is set, `digest.md` artifact always. | Slack/email/Claude Code session-start hook is preferred |
-| Personal vs company | Personal-first, but multi-source, private-repo tokens and per-source filters work for a team today. | Phase 2 (team) |
-| Self-hosted vs hosted | Local-first: `upriver ui` on each machine, per repo, plus the optional daily GitHub Action. No hosted page. | Team catalog (Phase 2) |
-| APM for Cursor / custom apps | Out of prototype scope; discovery already indexes `apm.yml`. The update action will target Claude marketplaces + APM. | Act button (Phase 1) |
+upriver is early (0.x) but complete for one person or one team repo: everything above is covered by tests that run on every push. The `upriver.yml` format may still change before 1.0; changes will be noted in the release notes.
 
-## Roadmap
+Next:
 
-- **Phase 0 (this)**: scheduled scan, digest, lineage, AI summaries.
-- **Phase 1**: small service + dashboard (catalog, version timeline, "N versions behind"), GitHub webhooks for owned repos, one-click update PRs (marketplace entry, `apm.yml` pin, `borrowed_from` commit), instant alerts and per-source rules.
-- **Phase A (team-ready repo, done)**: owners, licenses, routes, `upriver check`, review PRs, NOTICE.
-- **Phase B (org hub)**: an org hub repo with a GitHub App that discovers every repo and aggregates one catalog; risk scan of borrowed hooks/MCP/scripts; who consumes which plugin.
-- **Phase 2/3**: team and company catalog (GitHub App for org repos, SSO), MCP Registry-shaped read API.
+- **Org hub**: one hub repo with a GitHub App that discovers every repo in an organization and aggregates one catalog, a risk scan of borrowed hooks, MCP servers and scripts, and who consumes which plugin.
+- **Act on changes**: one-click update PRs for marketplace entries and `apm.yml` pins, not only for lineage links.
+- **npm package**: install with `npm i -g` instead of clone + `npm link` (needs a build step, since Node does not strip types inside `node_modules`).
+
+Issues and pull requests are welcome. Before a PR, run `npm test` and `npm run typecheck`; [AGENTS.md](AGENTS.md) describes the layout and rules for changing upriver.
 
 ## Layout
 
