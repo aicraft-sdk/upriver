@@ -17,7 +17,7 @@ upriver is a Node CLI that watches AI resources (skills, agents, plugins, MCP co
    upriver --help
    ```
    If `npm link` fails on permissions, do not use sudo: use `node ~/.upriver/src/src/cli.ts` in place of `upriver` from then on.
-3. **Where.** Default: `upriver.yml` in the root of the repo that holds the user's resources, with that repo as `repo: .`, `kind: owned`. Only if the user wants a scheduled scan of many repos from one place, use a fork of upriver instead (see the `upriver-notify` skill).
+3. **Where.** Default: `upriver.yml` in the root of the repo that holds the user's resources, with that repo as `repo: .`, `kind: owned`. Only if the user wants a scheduled scan of many repos from one place, use a dedicated tracking repo with its own `upriver.yml` instead (see the `upriver-notify` skill).
 4. **Write `upriver.yml`** (if it exists, skip to step 6):
    ```yaml
    sources:

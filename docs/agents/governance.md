@@ -50,7 +50,7 @@ upriver check --offline    # uses the last saved scan instead (state/ and state/
 upriver check --json       # findings as JSON
 ```
 
-Errors fail the command; warnings (for example `review-pending`, or a license problem on an `inspired` link) only print. Unset rules are not checked. `.github/workflows/upriver-check.yml` runs it on pull requests that change `upriver.yml`.
+Errors fail the command; warnings (for example `review-pending`, or a license problem on an `inspired` link) only print. Unset rules are not checked. [`examples/workflows/upriver-check.yml`](../../examples/workflows/upriver-check.yml) runs it on pull requests that change `upriver.yml`; copy it to `.github/workflows/`.
 
 ## Review PRs: `upriver review`
 
@@ -75,7 +75,7 @@ review:
   reviewers: ["@acme/security"]   # optional: also requested on every review PR
 ```
 
-In the daily Action the step is already there. The repo needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** turned on, and the Action commits recorded declines in `upriver.yml` together with `state/`. PRs opened with the Action's `GITHUB_TOKEN` do not trigger other workflows (a GitHub rule).
+In the daily Action template ([`examples/workflows/upriver.yml`](../../examples/workflows/upriver.yml)) the step is already there. The repo needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** turned on, and the Action commits recorded declines in `upriver.yml` together with `state/`. PRs opened with the Action's `GITHUB_TOKEN` do not trigger other workflows (a GitHub rule).
 
 ## NOTICE: `upriver notice`
 

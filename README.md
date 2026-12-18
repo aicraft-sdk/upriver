@@ -53,6 +53,7 @@ Requires Node 22.18+ (runs TypeScript directly, no build step) and git.
 
 ```bash
 npm ci
+cp examples/upriver.yml upriver.yml  # or write your own; see Configure
 node src/cli.ts list                 # inventory of every source
 node src/cli.ts scan --dry-run       # print the digest, change nothing
 node src/cli.ts scan                 # save state, write digest.md, notify
@@ -66,7 +67,7 @@ The first scan records a baseline; later scans report differences against `state
 
 ## Run it daily (GitHub Actions)
 
-`.github/workflows/upriver.yml` runs every day at 06:00 UTC, posts the digest as an issue in this repo, and commits the updated state. Optional repository secrets:
+Copy [`examples/workflows/upriver.yml`](examples/workflows/upriver.yml) to `.github/workflows/` in the repo that holds your `upriver.yml` (a private tracking repo works well). It installs upriver from this repo, runs every day at 06:00 UTC, posts the digest as an issue (or to Slack, per `notify:`), opens review PRs, and commits the updated `state/`. Optional repository secrets:
 
 | Secret | Why |
 | --- | --- |
@@ -120,13 +121,13 @@ Everything stays in `upriver.yml`; no server. Full reference: [docs/agents/gover
 - **Owners.** `owners: ["@alice", "@org/team"]` on a lineage link, a source, or the whole file; otherwise the source repo's CODEOWNERS for the resource path. Each change in the digest carries its owners.
 - **Licenses.** Each scan records the SPDX license of every source (repo-root LICENSE) and of resources with a `license:` field, and reports license changes. Lineage links say how much was taken: `kind: copied | adapted | inspired`.
 - **Routes.** `notify.routes` sends a team only its changes (by owner, source, change kind or "borrowed only"), to its own Slack webhook or GitHub issue.
-- **Policy check.** A `policy:` block (allowed hosts, owners and licenses, pinned links, owners required, max days an upstream change may wait) checked by `upriver check`, which exits 1 on errors. `.github/workflows/upriver-check.yml` runs it on PRs that change `upriver.yml`.
+- **Policy check.** A `policy:` block (allowed hosts, owners and licenses, pinned links, owners required, max days an upstream change may wait) checked by `upriver check`, which exits 1 on errors. [`examples/workflows/upriver-check.yml`](examples/workflows/upriver-check.yml) runs it on PRs that change `upriver.yml`.
 - **Review PRs.** `upriver review` opens one PR per borrowed resource whose upstream moved: it moves the link's pinned commit and shows the upstream diff, license, owners and an optional AI summary, with the owners requested as reviewers. Merge to adopt; close to decline (the next run records `declined:` and stays quiet until the upstream moves again). The daily Action runs it; it needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
 - **NOTICE.** `upriver notice` writes the attribution file from lineage.
 
 ## Configure
 
-See `upriver.yml`, or edit it from `upriver ui`. Find resource paths for lineage with `node src/cli.ts list` (the UI suggests them in Add link after a Sync). Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
+See the annotated [`examples/upriver.yml`](examples/upriver.yml), or edit your `upriver.yml` from `upriver ui`. Find resource paths for lineage with `node src/cli.ts list` (the UI suggests them in Add link after a Sync). Each scan also writes `state/upriver-history.json`: recent change events plus, for each lineage link, the upstream files changed since its pinned `commit`.
 
 ## Status and roadmap
 

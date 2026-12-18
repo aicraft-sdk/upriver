@@ -22,20 +22,10 @@ Secrets go in the shell environment or in repository secrets, never in files: `U
 
 ## Daily scan with GitHub Actions
 
-Easiest: a fork of `aicraft-sdk/upriver` used as the tracking repo. Its `.github/workflows/upriver.yml` runs at 06:00 UTC, scans, posts the issue or Slack message, and commits `state/` back.
+Use the template `examples/workflows/upriver.yml` from `aicraft-sdk/upriver` in the repo that holds `upriver.yml` (the resource repo, or a dedicated tracking repo, private is fine). It installs upriver from GitHub (`UPRIVER_REF` pins a version), runs at 06:00 UTC, scans, posts the issue or Slack message, opens review PRs, and commits `state/` back.
 
-1. Fork, edit `upriver.yml` there, and set `notify.githubIssueRepo` to the fork.
+1. Copy it to `.github/workflows/upriver.yml`: `curl -fsSL https://raw.githubusercontent.com/aicraft-sdk/upriver/main/examples/workflows/upriver.yml -o .github/workflows/upriver.yml`. Set `notify.githubIssueRepo` to that repo.
 2. Add the secrets the user needs.
-3. Enable Actions on the fork and run it once: `gh workflow run upriver.yml --repo <owner>/<fork>`. The first run takes the baseline.
+3. Commit, push, and run it once: `gh workflow run upriver.yml --repo <owner>/<repo>`. The first run takes the baseline.
 
-To run it in the user's own repo instead, copy that workflow there, remove its `npm ci` and `npm test` steps (they test upriver itself), and replace the scan step's command with:
-
-```yaml
-      - run: git clone --depth=1 https://github.com/aicraft-sdk/upriver /tmp/upriver && (cd /tmp/upriver && npm ci)
-      - run: node /tmp/upriver/src/cli.ts scan
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-```
-
-Keep `permissions` (`contents: write`, `issues: write`) and the "Commit state" step. The schedule is the `cron` line, in UTC.
+Keep `permissions` (`contents: write`, `issues: write`, `pull-requests: write`) and the "Commit state" step. Review PRs need Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"; otherwise delete that step. A PR policy gate: `examples/workflows/upriver-check.yml`. The schedule is the `cron` line, in UTC.

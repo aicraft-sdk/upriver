@@ -33,7 +33,7 @@ To update later: `git -C ~/.upriver/src pull && (cd ~/.upriver/src && npm ci)`.
 
 Default (pick this unless the user says otherwise): **in the repo that holds the user's AI resources** (skills, agents, plugins). That repo is the `owned` source, written `repo: .`.
 
-Alternative: a **dedicated tracking repo** (a fork of `aicraft-sdk/upriver`) that watches many repos and runs the daily GitHub Action. Use it when the user wants scheduled notifications for several repos from one place; see [notifications.md](notifications.md).
+Alternative: a **dedicated tracking repo** (any repo, private is fine, with its own `upriver.yml`) that watches many repos and runs the daily GitHub Action. Use it when the user wants scheduled notifications for several repos from one place; see [notifications.md](notifications.md).
 
 ## 4. Write upriver.yml
 

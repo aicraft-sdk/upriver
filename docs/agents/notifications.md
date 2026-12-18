@@ -39,25 +39,15 @@ Never write a token into `upriver.yml` or commit it. Ask the user to set it in t
 
 ## Daily GitHub Action
 
-The workflow in this repo, [`.github/workflows/upriver.yml`](../../.github/workflows/upriver.yml), runs every day at 06:00 UTC: tests, `node src/cli.ts scan`, commits `state/` back, uploads `digest.md` as an artifact. It is meant for a **tracking repo that is a fork of upriver** (it runs `src/cli.ts` from the checkout).
+Use the template [`examples/workflows/upriver.yml`](../../examples/workflows/upriver.yml). It installs upriver from `aicraft-sdk/upriver` (pin a tag or commit with `UPRIVER_REF`), runs every day at 06:00 UTC, runs `upriver scan`, `upriver review` and a report-only `upriver check --offline`, commits `state/` (and recorded declines in `upriver.yml`) back, and uploads `digest.md` as an artifact.
 
-Steps for the user's fork:
+Steps, in the repo that holds the user's `upriver.yml` (their resource repo, or a dedicated tracking repo, which can be private, when one place should watch many repos):
 
-1. Fork `aicraft-sdk/upriver` (or use it as a template) and edit `upriver.yml` there; set `notify.githubIssueRepo` to the fork.
-2. Add repository secrets as needed (Settings → Secrets and variables → Actions): `UPRIVER_GITHUB_TOKEN`, `SLACK_WEBHOOK_URL`, `ANTHROPIC_API_KEY`. With `gh`: `gh secret set SLACK_WEBHOOK_URL --repo <owner>/<fork>`.
-3. Enable Actions on the fork, then run it once by hand: Actions → "upriver daily scan" → Run workflow (or `gh workflow run upriver.yml --repo <owner>/<fork>`). The first run takes the baseline.
+1. Copy the template to `.github/workflows/upriver.yml` there. Set `notify.githubIssueRepo` (and `review.repo`, if used) to that repo.
+2. Add repository secrets as needed (Settings → Secrets and variables → Actions): `UPRIVER_GITHUB_TOKEN`, `SLACK_WEBHOOK_URL`, `ANTHROPIC_API_KEY`. With `gh`: `gh secret set SLACK_WEBHOOK_URL --repo <owner>/<repo>`.
+3. Commit, then run it once by hand: Actions → "upriver daily scan" → Run workflow (or `gh workflow run upriver.yml --repo <owner>/<repo>`). The first run takes the baseline.
 
-To scan a different repo's `upriver.yml` from Actions instead, copy the workflow there, remove its `npm ci` and `npm test` steps (they test upriver itself), and replace the scan step with:
-
-```yaml
-      - run: git clone --depth=1 https://github.com/aicraft-sdk/upriver /tmp/upriver && (cd /tmp/upriver && npm ci)
-      - run: node /tmp/upriver/src/cli.ts scan
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-```
-
-Keep the `permissions` (`contents: write`, `issues: write`, `pull-requests: write`) and the "Commit state" step.
+Keep the `permissions` (`contents: write`, `issues: write`, `pull-requests: write`) and the "Commit state" step. For a policy gate on pull requests, also copy [`examples/workflows/upriver-check.yml`](../../examples/workflows/upriver-check.yml).
 
 The workflow also runs `upriver review` (one PR per borrowed resource whose upstream moved; see [governance.md](governance.md#review-prs-upriver-review)) and a report-only `upriver check --offline` into the run summary. For the review step, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**, or delete the step.
 
